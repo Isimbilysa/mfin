@@ -7,6 +7,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PrincipalDto } from 'src/app/common/dto/principal-dto';
 import { Modal } from 'bootstrap';
 import { AccessTokenResponseDto } from 'src/app/common/dto/access-token-response-dto';
+import { environment } from 'src/environments/environment';
 
 
 /**
@@ -27,6 +28,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   principal: PrincipalDto | undefined;
   token: AccessTokenResponseDto | undefined;
   usernameExist: boolean = false;
+  serviceName : string | undefined = `${environment.applicationName}`
 
   defaultAuth: any = {
     username: '',

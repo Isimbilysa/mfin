@@ -13,12 +13,6 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./pages/errors/errors.module').then((m) => m.ErrorsModule),
   },
-
-  {
-    path: 'citizen/facing',
-    loadChildren: () => import('./pages/citizen-facing-tool/citizen-facing-tool.module').then((m) => m.CitizenFacingToolModule),
-  },
-
   {
     path: '',
     canActivate: [AuthGuard],

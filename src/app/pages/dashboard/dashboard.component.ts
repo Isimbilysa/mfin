@@ -5,9 +5,7 @@ import { UserCostCenterView } from 'src/app/common/view/user-cost-center-view';
 import { ModalConfig, ModalComponent, PageLink, PageInfoService } from 'src/app/ifmis/layout';
 import { AuthService } from 'src/app/modules/auth';
 import { LoaderService } from 'src/app/shared/service/loader.service';
-import { ExpropriationService } from '../expropriation/expropriation-services/expropriation.service';
 import { GenericDeserializer } from 'src/app/common/utils/generic-deserializer';
-import { ExpropriationStatisticsDto } from 'src/app/common/dto/expropriation/expropriation-statistics-dto';
 import { AlertComponent } from 'src/app/shared/components/alert/alert.component';
 import { CurrencyFormatterUtil } from 'src/app/common/utils/currency-formatter-util';
 
@@ -22,7 +20,6 @@ export class DashboardComponent implements OnInit {
 
   isLoading = true;
   isFetchingValuerPerformanceLoading = true;
-  statisticsData: ExpropriationStatisticsDto;
   valuePerfomanceData : any
   userCostCenterView: UserCostCenterView | undefined;
 
@@ -46,7 +43,6 @@ export class DashboardComponent implements OnInit {
     private currencyFormatter: CurrencyFormatterUtil,
     private auth: AuthService,
     private pageInfo: PageInfoService,
-    private expropriationService: ExpropriationService,
     private cdr :ChangeDetectorRef
   ) { }
 
@@ -79,21 +75,6 @@ export class DashboardComponent implements OnInit {
 
   fetchStatisticsData() {
     this.isLoading = true;
-    if (this.userCostCenterView)
-      this.expropriationService.getExpropriationsStatistics(this.userCostCenterView.costCenterCode.toString())
-        .subscribe({
-          next: (response) => {
-            this.statisticsData = this.genericDeserializer.deserializeJson(response.result, ExpropriationStatisticsDto);
-            // console.log(this.statisticsData)
-            this.isLoading = false;
-            this.cdr.detectChanges();
-          },
-          error: (error) => {
-            this.callNotificationAlert("danger", this.extractText(error.error));
-            this.isLoading = false;
-            this.cdr.detectChanges();
-          },
-        });
   }
 
   callNotificationAlert(alertType: string, alertMessage: string): void {

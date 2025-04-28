@@ -6,7 +6,6 @@ import { ModalsModule } from 'src/app/ifmis/layout/core/modals/modals.module';
 import { NgChartsModule } from 'ng2-charts';
 import { SpinnerModule } from 'src/app/shared/components/spinner/spinner.module';
 import { AlertModule } from 'src/app/shared/components/alert/alert.module';
-import { ExpropriationRwandaMapModule } from './expropriation-rwanda-map-data/expropriation-rwanda-map-data.module';
 @NgModule({
   declarations: [DashboardComponent],
   imports: [
@@ -20,8 +19,7 @@ import { ExpropriationRwandaMapModule } from './expropriation-rwanda-map-data/ex
     ModalsModule,
     NgChartsModule,
     SpinnerModule,
-    AlertModule,
-    ExpropriationRwandaMapModule
+    AlertModule
   ],
 })
 export class DashboardModule {

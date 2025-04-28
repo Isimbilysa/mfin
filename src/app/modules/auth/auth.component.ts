@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { environment } from 'src/environments/environment';
 
 // const BODY_CLASSES = ['bgi-size-cover', 'bgi-position-center', 'bgi-no-repeat'];
 
@@ -11,6 +12,9 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 export class AuthComponent implements OnInit, OnDestroy {
   today: Date = new Date();
   currentDateStr: string = new Date().getFullYear().toString();
+
+  serviceName : string | undefined = `${environment.applicationName}`
+
   constructor() {}
 
   ngOnInit(): void {
