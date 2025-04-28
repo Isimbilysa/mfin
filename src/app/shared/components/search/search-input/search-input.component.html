@@ -1,0 +1,16 @@
+<!-- <div class="search-container"> -->
+  <!-- <app-keenicon name="filter" class="icon"></app-keenicon> -->
+  <!-- <span><i class="fa-solid fa-magnifying-glass"></i></span>
+  <input
+    type="text"
+    [placeholder]="placeholder"
+    [(ngModel)]="searchInput"
+    (input)="onInputChange()"
+    class="search-input"
+  />
+</div> -->
+
+<div class="align-items-center position-relative my-1">
+  <app-floating-label label="{{placeholder}}" id="username" icon="magnifier" (keyup)="onSearchFilter($event)"
+      customClass="form-control form-control-sm w-350px ps-12"></app-floating-label>
+</div>

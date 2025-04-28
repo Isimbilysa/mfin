@@ -1,0 +1,28 @@
+<div class="card container position-relative" style="padding: 0;">
+  <!-- Search Input -->
+  <div>
+    <input
+      id="car"
+      #itemSearchInput
+      placeholder="Search..."
+      class="form-control"
+      type="text"
+      autocomplete="off"
+      (click)="showSearches = true"
+    />
+  </div>
+
+  <!-- Dropdown list -->
+  <div class="card dropdown-menu show w-100" *ngIf="showSearches">
+    <div class="search">
+      <div 
+        *ngFor="let item of searchedItems; trackBy: trackByFn"
+        class="search-result dropdown-item"
+        (click)="setSelectedItem(item)">
+        {{ formatDisplayValue(item) }}
+      </div>
+    </div>
+    <p class="search text-muted px-3" *ngIf="searchedItems.length === 0 && !isSearching">No results found</p>
+    <p class="search text-muted px-3" *ngIf="isSearching">Searching...</p>
+  </div>
+</div>

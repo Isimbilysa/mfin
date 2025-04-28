@@ -1,0 +1,46 @@
+<div class="d-flex justify-content-between align-items-center px-5" style="background: #fff; height: 75px;">
+  <div class="text-gray-900">
+    <a routerLink="/dashboard" style="font-size: 40px;">
+      <img alt="Logo" src="../../../assets/media/logos/rwanda-gov-logo.png" class="h-50px" />
+      <span class="logo-description">SmartIFMIS</span>
+    </a>
+  </div>
+
+  <div class="text-gray-900">
+    <ul class="nav d-flex flex-row gap-3">
+      <li class="nav-item"><a class="nav-link external-help-link" target="_blank" href="https://elearning.minecofin.gov.rw/home/">ELearning</a></li>
+      <li class="nav-item"><a class="nav-link external-help-link" target="_blank" href="https://smartifmis.minecofin.gov.rw/otrs/customer.pl">Help Desk</a></li>
+    </ul>
+  </div>
+  
+</div>
+
+
+<div class="d-flex flex-column flex-lg-row flex-column-fluid">
+
+  <!--begin::Body-->
+  <div class="d-flex flex-column flex-lg-row-fluid w-lg-50 order-2 order-lg-1" style="background-color: aliceblue;">
+    <!--begin::Form-->
+    <div class="d-flex flex-center flex-column flex-lg-row-fluid">
+      <!--begin::Wrapper-->
+      <div class="p-10 login-widget">
+        <router-outlet></router-outlet>
+      </div>
+      <!--end::Wrapper-->
+    </div>
+    <!--end::Form-->
+
+
+    <!--begin::Footer-->
+
+
+    <div class="d-flex flex-center flex-wrap px-5" style="background: #438eb9 !important; z-index: 1000; height: 38px;">
+      <div class="text-gray-900 order-2 order-md-1">
+        <span class="text-white fw-semibold me-1">2014-{{currentDateStr}}&copy;</span>
+        <span class="text-white">Smart IFMIS Expropriation Service Rwanda Version 1.0</span>
+      </div>
+    </div>
+    <!--end::Footer-->
+  </div>
+  <!--end::Body-->
+</div>

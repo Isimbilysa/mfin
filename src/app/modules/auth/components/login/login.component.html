@@ -1,0 +1,183 @@
+<!--begin::Form-->
+<form class="form w-100" [formGroup]="loginForm" novalidate="novalidate" id="ifmis_login_signin_form"
+  (ngSubmit)="submit()">
+  <!--begin::Heading-->
+  <div class="text-center mb-11">
+    <img alt="Logo" src="../../../../../assets/media/logos/ifmis.png"
+      style="margin-top: -1.75rem !important; margin-bottom: 0.75rem !important;" class="h-75px" />
+    <hr />
+    <h1 class=" login-form-label login-form-title fw-bolder mb-3">
+      Expropriation Managemnt Login
+    </h1>
+    <hr />
+  </div>
+  <!--end::Heading-->
+
+  <!-- begin::Alert error-->
+  <ng-container *ngIf="hasError || hasUsernameError">
+    <div class="mb-lg-15 alert alert-danger">
+      <div class="alert-text font-weight-bold" *ngIf="hasError">
+        The username and password details are incorrect
+      </div>
+      <div class="alert-text font-weight-bold" *ngIf="hasUsernameError">
+        Your username is not registered here. Check again or contact Administrator
+      </div>
+    </div>
+  </ng-container>
+  <!-- end::Alert error-->
+
+  <!--begin::Form group-->
+  <div class="fv-row mb-8">
+    <div class="input-group flex-nowrap">
+      <span class="input-group-text">
+        <i class="ki-duotone ki-security-user fs-1">
+          <span class="path1"></span>
+          <span class="path2"></span>
+        </i>
+      </span>
+      <div class="overflow-hidden flex-grow-1">
+        <input class="form-control bg-transparent" type="text" name="username" placeholder="username"
+          formControlName="username" autocomplete="off" [ngClass]="{
+          'is-invalid': loginForm.controls['username'].invalid,
+          'is-valid': loginForm.controls['username'].valid
+        }" />
+      </div>
+    </div>
+  </div>
+  <!--end::Form group-->
+
+  <!--begin::Form group-->
+  <div class="fv-row mb-3" *ngIf="usernameExist">
+
+    <div class="input-group flex-nowrap">
+      <span class="input-group-text">
+        <i class="ki-duotone ki-lock fs-2">
+          <span class="path1"></span>
+          <span class="path2"></span>
+          <span class="path3"></span>
+        </i>
+      </span>
+      <div class="overflow-hidden flex-grow-1">
+        <input class="form-control bg-transparent" type="password" name="password" autocomplete="off"
+          placeholder="Password" formControlName="password" [ngClass]="{
+        'is-invalid': loginForm.controls['password'].invalid,
+        'is-valid': loginForm.controls['password'].valid
+      }" />
+      </div>
+    </div>
+  </div>
+  <!-- Error div -->
+  <div>
+    <!-- Email Error handling -->
+    <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+      validation: 'required',
+      message: 'Username is required',
+      control: loginForm.controls['username']
+    }"></ng-container>
+    <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+      validation: 'minlength',
+      message: 'Username should have at least 3 symbols',
+      control: loginForm.controls['username']
+    }"></ng-container>
+    <!-- Password error handling -->
+    <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+      validation: 'required',
+      message: 'Password is required',
+      control: loginForm.controls['password']
+    }"></ng-container>
+    <ng-container [ngTemplateOutlet]="formError" [ngTemplateOutletContext]="{
+      validation: 'minlength',
+      message: 'Password should have at least 3 symbols',
+      control: loginForm.controls['password']
+    }"></ng-container>
+  </div>
+  <!-- end:: error div -->
+
+  <!--end::Form group-->
+  <!--begin::Login action-->
+  <div class="d-flex justify-content-end mb-10" *ngIf="!usernameExist">
+    <button type="button" id="ifmis_check_username_submit" style="background-color: #5bc0de; " class="btn btn-primary"
+      [disabled]="loginForm.controls['username'].invalid" (click)="checkIfUserNameExist()">
+      <ng-container *ngIf="isLoading$ | async">
+        <span class="indicator-progress" [style.display]="'block'">
+          Please wait...
+          <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+        </span>
+      </ng-container>
+      <ng-container>
+        <span class="indicator-label">Next</span>
+      </ng-container>
+    </button>
+  </div>
+  <!--end::Login action-->
+
+  <div class="d-grid mb-10" *ngIf="usernameExist">
+    <button type="submit" id="ifmis_sign_in_submit" style="background-color: #5bc0de;" class="btn btn-primary"
+      [disabled]="loginForm.invalid">
+      <ng-container *ngIf="isLoading$ | async">
+        <span class="indicator-progress" [style.display]="'block'">
+          Please wait...
+          <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+        </span>
+      </ng-container>
+      <ng-container>
+        <span class="indicator-label">Login</span>
+      </ng-container>
+    </button>
+  </div>
+  <!--end::Login action-->
+
+  <!--begin::Wrapper-->
+  <div class="d-flex flex-stack flex-wrap gap-3 fs-base fw-semibold mb-8">
+    <div class="d-flex flex-row gap-3">
+      <a (click)="showSecurityTipModal()" style="cursor: pointer; display: flex; align-items: center;"
+        class="link-primary login-form-label">
+        <i class="ki-duotone ki-question-2 fs-2" style="color: #00b9ff !important;">
+          <span class="path1"></span>
+          <span class="path2"></span>
+          <span class="path3"></span>
+        </i>
+        <span>Security tips</span>
+      </a>
+      <!--end::Link-->
+      <a (click)="showPasswordRecoveryTipModal()" style="cursor: pointer; display: flex; align-items: center;"
+        class="link-primary login-form-label">
+        <i class="ki-duotone ki-question-2 fs-2" style="color: #00b9ff !important;">
+          <span class="path1"></span>
+          <span class="path2"></span>
+          <span class="path3"></span>
+        </i>
+        <span>Password Recovery tips</span>
+      </a>
+    </div>
+
+    <!--end::Link-->
+    <!--begin::Link-->
+    <a (click)="showForgotPasswordModal()" class="link-primary login-form-label" style="cursor: pointer;">
+      Forgot Password ?
+    </a>
+    <!--end::Link-->
+  </div>
+  <!--end::Wrapper-->
+</form>
+<!--end::Form-->
+
+<ng-template #formError let-control="control" let-message="message" let-validation="validation">
+  <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+    <div class="fv-plugins-message-container">
+      <span role="alert">
+        {{ message }}
+      </span>
+    </div>
+  </ng-container>
+</ng-template>
+
+<app-otp [principal]="principal" [token]="token"></app-otp>
+
+<!-- Adding Security Tip App Module component -->
+<app-security-tips></app-security-tips>
+
+<!-- Adding Password Recovery Tip App Module component -->
+<app-password-recovery-tips></app-password-recovery-tips>
+
+<app-forgot-password></app-forgot-password>

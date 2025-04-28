@@ -1,0 +1,62 @@
+stages:
+  - build
+  - docker-push
+variables:
+  DOCKER_REGISTRY: "192.168.5.29:5000"  # Remove "http://" from registry URL
+  DOCKER_USERNAME: "lwanga"
+  DOCKER_PASSWORD: "#ARCH@2023#"
+  IMAGE_NAME: "angular-ui"
+  REPO_NAME: "angular"
+  BASE_VERSION: "1.0.0"  # Start with an initial version
+  REMOTE_USER: "lwanga"
+  REMOTE_SERVER: "192.168.5.59"
+  SSH_PASSWORD: "#ARCH@2023#"
+  SUDO_PASSWORD: "#ARCH@2023#"
+
+build:
+  stage: build
+  before_script:
+    - export PATH=/home/gitlab-runner/.nvm/versions/node/v18.20.5/bin:$PATH
+    #- echo "Using npm from: $(which npm)"  # Optional: Verify the npm path
+  script:
+    - echo "Starting build process"
+    #- npm install  # This will use the npm installed at the specified path
+    - npm install --legacy-peer-deps
+    #- ng serve --open
+    #- ng build
+    #- ng development
+    #- ng serve
+    #- ng test
+    #- ng test --watch=false --browsers=ChromeHeadless --single-run
+    - ng test --watch=false --browsers=ChromeHeadless
+
+
+  artifacts:
+    paths:
+      - dist/        # Specify the directory that contains your build artifacts (e.g., `dist` for Vite projects)
+    expire_in: 1 week # Optional: Set how long the artifacts should be kept (default is 1 week)
+  rules:
+    # This job runs only when triggered or scheduled
+    - if: '$CI_PIPELINE_SOURCE == "trigger"'
+    - if: '$CI_PIPELINE_SOURCE == "schedule"'
+    # Default rule to always allow the job if no other rules match
+    - when: always
+
+docker-push:
+  stage: docker-push
+  services:
+    - docker:dind  # Docker-in-Docker to run Docker commands
+  before_script:
+    - echo "DOCKER_REGISTRY=$DOCKER_REGISTRY"
+    - echo "REPO_NAME=$REPO_NAME"
+    - echo "IMAGE_NAME=$IMAGE_NAME"
+    - echo "$DOCKER_PASSWORD" | docker login $DOCKER_REGISTRY -u "$DOCKER_USERNAME" --password-stdin
+    - echo "BASE_VERSION=$BASE_VERSION"
+  script:
+    - echo "Building Docker image..."
+    # Generate a new version based on the current pipeline ID and the base version
+    - VERSION="${BASE_VERSION}-${CI_PIPELINE_ID}"
+    - docker build -t "$DOCKER_REGISTRY/$REPO_NAME/$IMAGE_NAME:$VERSION" .
+    - docker images  # List images to verify if the image exists
+    - echo "Pushing Docker image to registry..."
+    - docker push "$DOCKER_REGISTRY/$REPO_NAME/$IMAGE_NAME:$VERSION"

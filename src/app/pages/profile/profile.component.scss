@@ -1,0 +1,36 @@
+.profile-picture {
+    height: 100px;
+    min-width: 100px;
+    max-width: 120px;
+    border: 1px solid #8080802b;
+    border-radius: 50%;
+}
+
+.user-names{
+    font-weight: bolder !important;
+    color: #438eb9;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+    transition: all 0.15s ease;
+    background-color: #e7e7e7 !important;
+    font-size: 15px;
+    width: 64%;
+    justify-content: center;
+
+}
+
+
+.user-signature {
+    min-width: 200px;
+    height: 75px !important;
+    padding: 5px;
+    border: 1px solid !important;
+}
+
+.scroll-y {
+    overflow-y: visible;
+    position: relative;
+}

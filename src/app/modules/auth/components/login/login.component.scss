@@ -1,0 +1,32 @@
+:host {
+  width: 100%;
+
+  .login-form-label{
+    color: #5bc0de !important;
+  }
+
+  .login-form-title{
+    font-weight: bold !important;
+  }
+
+  .form-control{
+    border-radius: 0px !important;
+  }
+  @media (min-width: 992px) {
+    .login-form {
+      width: 100%;
+      max-width: 450px;
+
+      .mat-form-field {
+        width: 100%;
+      }
+    }
+  }
+  .form-control.is-valid{
+    background-image: none !important;
+  }
+
+  .fv-plugins-message-container{
+    color: #F8285A !important
+  }
+}

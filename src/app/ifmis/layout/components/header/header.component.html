@@ -1,0 +1,84 @@
+<!--begin::Header container-->
+<div class="app-container" id="ifmis_app_header_container" [ngClass]="headerContainerCssClass">
+  <ng-container *ngIf="appSidebarDefaultCollapseDesktopEnabled">
+    <div class="app-sidebar-collapse-d-flex align-items-center me-3">
+      <!--begin::sidebar toggle-->
+      <div class="btn btn-icon w-auto px-0 btn-color-muted btn-active-icon-primary" data-ifmis-toggle="true"
+        data-ifmis-toggle-target="body" data-ifmis-toggle-mode="on" data-ifmis-toggle-name="app-sidebar-collapse">
+        <app-keenicon name="double-right" class="fs-1"></app-keenicon>
+      </div>
+      <!--end::sidebar toggle-->
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="appSidebarDisplay">
+    <!--begin::sidebar mobile toggle-->
+    <div class="d-flex align-items-center d-lg-none ms-n2 me-2" title="Show sidebar menu">
+      <div class="btn btn-icon btn-active-color-primary w-35px h-35px" id="ifmis_app_sidebar_mobile_toggle">
+        <app-keenicon name="abstract-14" class="fs-1"></app-keenicon>
+      </div>
+    </div>
+    <!--end::sidebar mobile toggle-->
+    <!--begin::Mobile logo-->
+    <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">
+      <a routerLink="/dashboard" class="d-lg-none">
+        <img alt="Logo" src="./assets/media/logos/rwanda-gov-logo.png" class="h-30px" />
+        <img alt="Logo" src="./assets/media/logos/ifmis.png" class="h-30px m-5" />
+      </a>
+    </div>
+    <!--end::Mobile logo-->
+  </ng-container>
+
+  <ng-container *ngIf="!appSidebarDisplay">
+    <!--begin::Logo-->
+    <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0 me-lg-15">
+      <a routerLink="/dashboard">
+        <ng-container *ngIf="currentLayoutType === 'light-header'">
+          <img alt="Logo" src="./assets/media/logos/rwanda-gov-logo.png"
+            class="h-20px h-lg-30px app-sidebar-logo-default theme-light-show" />
+          <img alt="Logo" src="./assets/media/logos/rwanda-gov-logo.png"
+            class="h-20px h-lg-30px app-sidebar-logo-default theme-dark-show" />
+        </ng-container>
+      </a>
+    </div>
+    <!--end::Logo-->
+  </ng-container>
+
+  <!--begin::Header wrapper-->
+  <div class="d-flex align-items-stretch justify-content-between flex-lg-grow-1" id="ifmis_app_header_wrapper">
+    <ng-container *ngIf="appHeaderDefaultContent === 'menu' && appHeaderDefaulMenuDisplay">
+      <!--begin::Menu wrapper-->
+      <div class="
+    app-header-menu
+    app-header-mobile-drawer
+    align-items-stretch
+" data-ifmis-drawer="true" data-ifmis-drawer-name="app-header-menu" data-ifmis-drawer-activate="{default: true, lg: false}"
+        data-ifmis-drawer-overlay="true" data-ifmis-drawer-width="225px" data-ifmis-drawer-direction="end"
+        data-ifmis-drawer-toggle="#ifmis_app_header_menu_toggle" data-ifmis-swapper="true"
+        data-ifmis-swapper-mode="{default: 'append', lg: 'prepend'}"
+        data-ifmis-swapper-parent="{default: '#ifmis_app_body', lg: '#ifmis_app_header_wrapper'}">
+        <!--begin::Menu-->
+        <app-header-menu class="
+        menu
+        menu-rounded
+        menu-column
+        menu-lg-row
+        my-5
+        my-lg-0
+        align-items-stretch
+        fw-semibold
+        px-2 px-lg-0
+    " id="ifmis_app_header_menu" data-ifmis-menu="true"></app-header-menu>
+        <!--end::Menu-->
+      </div>
+      <!--end::Menu wrapper-->
+    </ng-container>
+    <!-- <ng-container *ngIf="appHeaderDefaultContent === 'page-title' && appPageTitleDisplay">
+      <app-page-title #ktPageTitle class="page-title d-flex"></app-page-title>
+    </ng-container> -->
+    <app-navbar class="app-navbar flex-shrink-0" [appHeaderDefaulMenuDisplay]="appHeaderDefaulMenuDisplay"
+      [isRtl]="false"></app-navbar>
+  </div>
+  <!--end::Header wrapper-->
+</div>
+<!--end::Header container-->

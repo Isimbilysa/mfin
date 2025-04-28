@@ -1,0 +1,56 @@
+<div class="app-navbar-item" [ngClass]="itemClass">
+  <table style="height:30px;" class="pull-right" cellpadding="0" cellspacing="0">
+    <tbody>
+      <tr valign="top">
+        <td style="width:100%;height:100%" class="preference-summary">
+          <table cellpadding="0" cellspacing="0" style="text-align:left;width:100%">
+            <tbody>
+              <tr valign="top">
+                <td class="preference-summary" *ngIf="currentPreferenceBA">
+                  <span class="smaller"
+                    title="Budget Agency: {{currentPreferenceBA.costCenterCode}} - {{currentPreferenceBA.costCenter}}">Budget
+                    Agency:
+                    <span> {{currentPreferenceBA.costCenterCode}}</span>
+                  </span>
+                </td>
+                <td class="preference-summary" *ngIf="!currentPreferenceBA">
+                  <span class="smaller" title="Budget Agency: ">Budget Agency:
+                    <span> undefined</span>
+                  </span>
+                </td>
+              </tr>
+              <tr valign="top">
+                <td class="preference-summary">
+                  <span class="smaller" *ngIf="currentPreferenceFY" title="Fiscal Year: {{currentPreferenceFY.name}}">
+                    Fiscal Year: {{currentPreferenceFY.name}}
+                  </span>
+                  <span class="smaller" *ngIf="!currentPreferenceFY" title="Fiscal Year: ">
+                    Fiscal Year: --
+                  </span>
+                </td>
+              </tr>
+              <tr valign="top">
+                <td class="preference-summary">
+                  <span class="smaller" title="System: {{applicationName}}">System: {{applicationName}}</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!--begin::User menu-->
+<div class="app-navbar-item" [ngClass]="itemClass">
+  <!--begin::Menu wrapper-->
+  <div class="cursor-pointer symbol" [ngClass]="userAvatarClass" data-ifmis-menu-trigger="{default: 'click'}"
+    data-ifmis-menu-attach="parent" data-ifmis-menu-placement="bottom-end">
+    <img [ngClass]="userAvatarImageClass" src="./assets/media/avatars/blank.png" />
+  </div>
+  <app-user-inner data-ifmis-menu='true'></app-user-inner>
+  <!--end::Menu wrapper-->
+</div>
+<!--end::User menu-->
+<!--end::Header menu toggle-->

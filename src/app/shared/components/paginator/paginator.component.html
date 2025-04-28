@@ -1,0 +1,53 @@
+<div class="container mt-3">
+    <nav class="d-flex justify-content-between align-items-center">
+      <ul class="pagination mb-0">
+        <!-- First Page Button -->
+        <li class="page-item">
+          <button class="page-link" aria-label="First" 
+            [disabled]="activePage === 0"
+            (click)="changePageToFirst()">
+            <i class="bi bi-chevron-double-left" aria-hidden="true"></i>
+          </button>
+        </li>
+  
+        <!-- Previous Page Button -->
+        <li class="page-item">
+          <button class="page-link" aria-label="Prev" 
+            [disabled]="activePage === 0"
+            (click)="changePage(false)">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+        </li>
+  
+        <!-- Current Page Input -->
+        <li class="page-item d-flex align-items-center">
+          <!-- <input class="form-control text-center mx-2" type="number" value="activePage" size="totalPages"> -->
+          <span class="text-muted"> {{activePage + 1}} / {{getTotalPages()}}</span>
+        </li>
+  
+        <!-- Next Page Button -->
+        <li class="page-item">
+          <button class="page-link" aria-label="Next" 
+            [disabled]="(activePage + 1) * pageSize >= totalSize"
+            (click)="changePage(true)" >
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </li>
+  
+        <!-- Last Page Button -->
+        <li class="page-item">
+          <button class="page-link" aria-label="Last" 
+            [disabled]="(activePage + 1) * pageSize >= totalSize"
+            (click)="changePageToLast()">
+            <i class="bi bi-chevron-double-right" aria-hidden="true"></i>
+          </button>
+        </li>
+      </ul>
+  
+      <!-- Pagination Info -->
+      <div class="pagination-info">
+        <span class="text-muted">[{{ getRangeLabel() }} ]</span>
+      </div>
+    </nav>
+  </div>
+  

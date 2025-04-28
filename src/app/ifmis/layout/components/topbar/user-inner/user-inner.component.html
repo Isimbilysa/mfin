@@ -1,0 +1,244 @@
+<ng-container *ngIf="user$ | async as _user">
+  <div class="menu-item px-3">
+    <div class="menu-content d-flex align-items-center px-3">
+      <!-- <div class="symbol symbol-50px me-5">
+        <img alt="Logo" [src]="_user.pic" />
+      </div> -->
+
+      <div class="d-flex flex-column">
+        <div class="fw-bolder d-flex align-items-center fs-5">
+          {{ _user.firstName }} {{ _user.lastName }}
+        </div>
+        <a class="fw-bold text-muted text-hover-primary fs-7 cursor-pointer">
+          {{ _user.email }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="separator my-2"></div>
+
+  <div class="menu-item px-5 my-1">
+    <button type="button" data-action="user-preference" class="user-inner-btn btn">
+      <i class="ki-duotone ki-setting-2 fs-2">
+        <span class="path1"></span>
+        <span class="path2"></span>
+      </i>
+      <span class="indicator-label">
+        Settings
+      </span>
+      <span class="indicator-progress">
+        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+      </span>
+    </button>
+  </div>
+
+  <div class="menu-item px-5 my-1">
+    <button type="button" data-action="change-password" class="user-inner-btn btn">
+      <i class="ki-duotone ki-lock fs-2">
+        <span class="path1"></span>
+        <span class="path2"></span>
+        <span class="path3"></span>
+      </i>
+      <span class="indicator-label">
+        Change Password
+      </span>
+      <span class="indicator-progress">
+        Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+      </span>
+    </button>
+  </div>
+
+  <div class="menu-item px-5">
+    <a routerLink="/crafted/pages/profile" class="menu-link px-5">
+      <i class="ki-duotone ki-user fs-2">
+        <span class="path1"></span>
+        <span class="path2"></span>
+      </i>
+      <span class="px-2">
+        Profile
+      </span>
+    </a>
+  </div>
+
+  <div class="separator my-2"></div>
+
+  <div class="menu-item px-5">
+    <a (click)="logout()" class="menu-link px-5 cursor-pointer"> Sign Out </a>
+  </div>
+</ng-container>
+
+<!-- Change password Modal!! -->
+<ng-template #changePasswordFormModal let-modal>
+  <form #changePasswordForm="ngForm" (ngSubmit)="onChangePassword($event, changePasswordForm)">
+    <!-- <div class="modal-header" style="display: block; text-align: center;">
+      <h4 class="modal-title" id="modal-basic-title" *ngIf="user$ | async as _user">Change User Password [{{
+        _user.firstname }} {{ _user.lastname }}] </h4>
+    </div> -->
+    <div class="modal-body">
+      <div class="d-flex flex-column scroll-y me-n7 pe-7 mw-650px" id="kt_modal_comment_scroll" data-kt-scroll="true"
+        data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+        data-kt-scroll-dependencies="#kt_modal_comment_header" data-kt-scroll-wrappers="#kt_modal_comment_scroll"
+        data-kt-scroll-offset="300px">
+        <div class="card-body card-body-section">
+          <div>
+            <div class="row mb-1">
+              <!-- Current Password -->
+              <div class="col-lg-12">
+                <div class="row">
+                  <div class="col-lg-3">
+                    <label class="required fw-semibold">Current Password</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input type="password" class="form-control form-control-solid" name="currentPassword" required
+                      minlength="5" #currentPassword="ngModel" [(ngModel)]="currentPasswordValue" />
+                    <div *ngIf="changePasswordForm.submitted && currentPassword.invalid"
+                      class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback">
+                      <div *ngIf="currentPassword.errors?.['required']">
+                        Current Password is required</div>
+                      <div *ngIf="currentPassword.errors?.['minlength']">
+                        Current Password must be at least 5 characters long</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-1">
+              <!-- New Password -->
+              <div class="col-lg-12">
+                <div class="row">
+                  <div class="col-lg-3">
+                    <label class="required fw-semibold">New Password</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input type="password" class="form-control form-control-solid" name="newPassword" required
+                      minlength="5" #newPassword="ngModel" [(ngModel)]="newPasswordValue" />
+                    <div *ngIf="changePasswordForm.submitted && newPassword.invalid"
+                      class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback">
+                      <div *ngIf="newPassword.errors?.['required']">New Password is required
+                      </div>
+                      <div *ngIf="newPassword.errors?.['minlength']">
+                        New Password must be at least 5 characters long</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row mb-1">
+              <!-- Confirm Password -->
+              <div class="col-lg-12">
+                <div class="row">
+                  <div class="col-lg-3">
+                    <label class="required fw-semibold">Confirm Password</label>
+                  </div>
+                  <div class="col-lg-9">
+                    <input type="password" class="form-control form-control-solid" name="confirmPassword" required
+                      minlength="5" #confirmPassword="ngModel" [(ngModel)]="confirmPasswordValue" />
+                    <div *ngIf="changePasswordForm.submitted && confirmPassword.invalid"
+                      class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback">
+                      <div *ngIf="confirmPassword.errors?.['required']">
+                        Confirm Password is required</div>
+                      <div *ngIf="confirmPassword.errors?.['minlength']">
+                        Confirm Password must be at least 5 characters long</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer flex-center">
+      <button type="submit" id="kt_modal_update_customer_submit" class="btn btn-primary">
+        <span class="indicator-label">Submit</span>
+        <span class="indicator-progress">
+          Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+        </span>
+      </button>
+      <button type="button" type="reset" id="kt_modal_update_customer_cancel" class="btn btn-light me-3"
+        (click)="modal.dismiss('cancel')">
+        <span class="indicator-label">Close</span>
+      </button>
+    </div>
+  </form>
+</ng-template>
+
+
+<!-- user prefrence!! -->
+<ng-template #userPreferenceFormModal let-modal>
+  <!-- <form #userPreferenceForm="ngForm" (ngSubmit)="onSubmit($event, userPreferenceForm)"> -->
+    <div class="modal-header" style="display: block; text-align: center;">
+      <h4 class="modal-title" id="modal-basic-title" *ngIf="user$ | async as _user">Change User Preferences</h4>
+    </div>
+    <form #myForm="ngForm" (ngSubmit)="updateUserPreference($event, myForm)">
+      <div class="modal-body">
+        <div class="d-flex flex-column scroll-y me-n7 pe-7 mw-650px" id="kt_modal_comment_scroll" data-kt-scroll="true"
+          data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+          data-kt-scroll-dependencies="#kt_modal_comment_header" data-kt-scroll-wrappers="#kt_modal_comment_scroll"
+          data-kt-scroll-offset="300px">
+          <div class="card-body card-body-section">
+            <div>
+              <div class="row mb-1">
+                <div class="col-lg-12">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <label class="required fw-semibold">Fiscal Year</label>
+                    </div>
+                    <div class="col-lg-9">
+                      <app-searchable-dropdown
+                        [list]="fiscalYearOptions"
+                        [displayFormat]="'name'"
+                        [searchFields]="['name']"
+                        [idField]="'name'"
+                        [defaultValue]="{ name: currentPreferenceFY?.name}"
+                        (setValueEvent)="onFiscalYearSelect($event)">
+                      </app-searchable-dropdown>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row mb-1">
+                <div class="col-lg-12">
+                  <div class="row">
+                    <div class="col-lg-3">
+                      <label class="required fw-semibold">Budget Agency</label>
+                    </div>
+                    <div class="col-lg-9">
+                      <app-searchable-dropdown
+                        [list]="budgetAgencyOptions"
+                        [displayFormat]="'costCenterCode-costCenter'"
+                        [searchFields]="['costCenterCode', 'costCenter']"
+                        [idField]="'costCenterCode'"
+                        [defaultValue]="{ costCenterCode: currentPreferenceBA?.costCenterCode}"
+                        (setValueEvent)="onBudgetAgencySelect($event)">
+                      </app-searchable-dropdown>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer flex-center">
+        <button type="submit" 
+          id="kt_modal_update_customer_submit" 
+          class="btn btn-primary">
+          <span class="indicator-label">Submit</span>
+          <span class="indicator-progress">
+            Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+          </span>
+        </button>
+        <button type="button" type="reset" id="kt_modal_update_customer_cancel" class="btn btn-light me-3"
+          (click)="modal.dismiss('cancel')">
+          <span class="indicator-label">Close</span>
+        </button>
+      </div>
+    </form>
+</ng-template>
+
+<app-alert #alert></app-alert>

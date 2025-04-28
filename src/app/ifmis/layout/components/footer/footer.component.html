@@ -1,0 +1,22 @@
+<ng-container *ngIf="appFooterContainerCSSClass">
+  <!--begin::Footer container-->
+  <div class="app-container" [ngClass]="appFooterContainerCSSClass" style="justify-content: center;">
+    <ng-container *ngTemplateOutlet="footerView"></ng-container>
+  </div>
+  <!--end::Footer container-->
+</ng-container>
+
+<ng-container *ngIf="!appFooterContainerCSSClass">
+  <ng-container *ngTemplateOutlet="footerView"></ng-container>
+</ng-container>
+
+<ng-template #footerView>
+  <!--begin::Copyright-->
+  <div class="text-gray-900 order-2 order-md-1">
+    <span class="text-white fw-semibold me-1">Copyright &copy; 2024 - {{currentDateStr}},</span>
+    <span  class="text-white">Smart IFMIS Expropriation Service Rwanda Version {{version}}</span>
+    
+  </div>
+  <!--end::Copyright-->
+
+</ng-template>

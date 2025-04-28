@@ -1,0 +1,110 @@
+<div class="modal fade" id="documentModal" tabindex="-1" aria-labelledby="documentModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg document-modal-dialog" id="document-modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header document-modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="documentModalLabel" style="flex-grow: 1; text-align: center;">{{documentTitle}}</h5>
+        <div style="background: linear-gradient(to bottom, #fefefe 0%, #337ab7 100%);  width: 35px; margin-right: 2px;">
+          <button type="button" class="btn-expand" (click)="toggleFullScreen()"
+            style="margin: 0px; padding: 5px;"></button>
+        </div>
+
+        <div style="background: linear-gradient(to bottom, #fefefe 0%, #bc1f03 100%);  width: 35px;">
+          <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"
+            style="margin: 0px; padding: 5px;" (click)="removeDocumentViewModal()"></button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <ngx-extended-pdf-viewer *ngIf="pdfSrc" [src]="pdfSrc" height="500px" [showToolbar]="true"
+          [showSidebarButton]="true" [showFindButton]="true" [showPagingButtons]="true" [showDrawEditor]="false"
+          [showStampEditor]="false" [showTextEditor]="false" [showZoomButtons]="showZoomButtons"
+          [showPresentationModeButton]="false" [showOpenFileButton]="false" [showPrintButton]="true"
+          [showDownloadButton]="true" [showSecondaryToolbarButton]="false" [showRotateButton]="false"
+          [showRotateCwButton]="false" [showRotateCcwButton]="false" [showHandToolButton]="false"
+          [showSpreadButton]="false" [showPropertiesButton]="false" [showHighlightEditor]="false" [showUnverifiedSignatures]="true"
+          [height]="initialHeight">
+        </ngx-extended-pdf-viewer>
+      </div>
+      <div class="modal-footer document-modal-footer">
+        <!-- if document is awaiting to be signed then being uploaded will require this button -->
+        <button type="button" class="btn btn-primary" *ngIf="isDocumentSignable"
+          (click)="openCertificatePasswordModal()">
+          <i class="ki-duotone ki-notepad-edit fs-2">
+            <span class="path1"></span>
+            <span class="path2"></span>
+          </i>
+          <span class="indicator-label">
+            Sign
+          </span>
+        </button>
+
+        <button type="button" class="btn btn-primary" *ngIf="isDocumentAwaitingToBeUploaded"
+          (click)="saveUploadedDocument()">
+          <i class="ki-duotone ki-notepad-edit fs-2">
+            <span class="path1"></span>
+            <span class="path2"></span>
+          </i>
+          <span class="indicator-label">
+            Upload
+          </span>
+        </button>
+        
+        <!-- Button to close document view modal -->
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal" (click)="removeDocumentViewModal()">
+          <i class="ki-duotone ki-cross-circle fs-2">
+            <span class="path1"></span>
+            <span class="path2"></span>
+          </i>
+          <span class="indicator-label">
+            Close
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade high-zindex-modal" id="certificateSignModal" tabindex="-1" aria-labelledby="certificateSignModal"
+  style="z-index: 1060;" aria-hidden="true">
+  <form #myForm="ngForm" (ngSubmit)="onSubmit($event, myForm)">
+    <div class="modal-dialog modal-dialog-centered certificate-sign-custom-modal">
+      <div class="modal-content">
+        <div class="modal-header d-flex justify-content-between align-items-center" style="padding: 0.75rem 0.75rem">
+          <h2 class="modal-title" id="certificateSignModal" style="flex-grow: 1; text-align: center;">Signature User
+            Password
+          </h2>
+        </div>
+        <div class="modal-body" style="padding: 0.75rem 1.75rem;">
+          <div class="row">
+            <div class="col-lg-12 mb-7">
+              <div class="row">
+                <label class="required fs-6 mb-2">Certificate Password</label>
+              </div>
+              <div class="row">
+                <input type="password" class="form-control form-control-solid" name="sourceOfFund"
+                    [(ngModel)]="documentSigningRequestDto.certificatePassword" #certificatePassword="ngModel" required />
+                <div *ngIf="myForm.submitted && myForm.invalid"
+                    class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback">
+                    <div *ngIf="certificatePassword.errors?.['required']">Certificate Password is required</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer document-modal-footer">
+          <button type="submit" class="btn btn-primary">
+            <span class="indicator-label">
+              Sign
+            </span>
+          </button>
+          <button type="button" class="btn btn-danger" data-bs-dismiss="modal" (click)="disposeCertificateModal()">
+            <span class="indicator-label">
+              Close
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>
+
+<app-alert #alert></app-alert>

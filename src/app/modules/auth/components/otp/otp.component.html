@@ -1,0 +1,110 @@
+<div class="modal fade auth-container" id="otpModal" tabindex="-1" aria-labelledby="otpModal" aria-hidden="true">
+    <form #myForm="ngForm" (ngSubmit)="onSubmit($event, myForm)">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-between align-items-center"
+                    style="padding: 0.75rem 0.75rem">
+                    <h2 class="modal-title" id="otpModal" style="flex-grow: 1; text-align: center;">
+                        IDENTITY VERIFICATION
+                    </h2>
+                </div>
+                <div class="modal-body" style="padding: 0.75rem 1.75rem;">
+                    <div class="row">
+                        <div class="col-lg-12 mb-7">
+                            <div class="row p-2" *ngIf="infoMessage">
+                                <span>{{infoMessage}}</span>
+                            </div>
+                            <form #otpSendForm="ngForm" (ngSubmit)="onOtpSendSubmit($event, otpSendForm)">
+                                <div class="row">
+
+                                    <div class="col-lg-3">
+                                        <label class="required fw-semibold">Send Verification Code:</label>
+                                    </div>
+                                    <!-- Input Section -->
+                                    <div class="col-lg-6">
+                                        <!--begin::Row-->
+                                        <div class="row mw-500px mb-5" data-kt-buttons="true">
+                                            <!--begin::Email Option-->
+                                            <div class="col-4">
+                                                <label class="active">
+                                                    <div class="form-check form-check-custom form-check-solid">
+                                                        <input class="form-check-input" type="radio" checked
+                                                            [(ngModel)]="otpOption" value="email"
+                                                            name="verificationOption" />
+                                                        <span class="form-check-label">Email</span>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                            <!--end::Email Option-->
+
+                                            <!--begin::SMS Option-->
+                                            <div class="col-4">
+                                                <label class="form-check-image">
+                                                    <div class="form-check form-check-custom form-check-solid">
+                                                        <input class="form-check-input" type="radio" value="sms"
+                                                            [(ngModel)]="otpOption" name="verificationOption"
+                                                            id="smsOption" />
+                                                        <span class="form-check-label">SMS</span>
+                                                    </div>
+                                                </label>
+                                            </div>
+                                            <!--end::SMS Option-->
+                                        </div>
+                                        <!--end::Row-->
+                                    </div>
+                                    <!-- Submit Button -->
+                                    <div class="col-lg-3">
+                                        <button type="submit" class="btn btn-success">
+                                            <i class="fa-solid fa-share fs-2"></i>
+                                            <span class="indicator-label">Send</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+
+                            <div class="row">
+                                <div class="col-lg-3">
+                                    <label class="required fw-semibold">Enter Verification Code:</label>
+                                </div>
+                                <div class="col-lg-9 d-flex justify-content-start gap-3">
+                                    <input type="text" class="form-control opt-input text-center" maxlength="1"
+                                        (input)="moveToNextInput($event)" [(ngModel)]="otp[0]" id="otp-0" name="otp-0" >
+                                    <input type="text" class="form-control opt-input text-center" maxlength="1"
+                                        (input)="moveToNextInput($event)" [(ngModel)]="otp[1]" id="otp-1" name="otp-1" disabled>
+                                    <input type="text" class="form-control opt-input text-center" maxlength="1"
+                                        (input)="moveToNextInput($event)" [(ngModel)]="otp[2]" id="otp-2" name="otp-2" disabled>
+                                    <input type="text" class="form-control opt-input text-center" maxlength="1"
+                                        (input)="moveToNextInput($event)" [(ngModel)]="otp[3]" id="otp-3" name="otp-3" disabled>
+                                    <input type="text" class="form-control opt-input text-center" maxlength="1"
+                                        (input)="moveToNextInput($event)" [(ngModel)]="otp[4]" id="otp-4" name="otp-4" disabled>
+                                    <input type="text" class="form-control opt-input text-center" maxlength="1"
+                                        (input)="moveToNextInput($event)" [(ngModel)]="otp[5]" id="otp-5" name="otp-5" disabled>
+                                    <input type="hidden" id="otpnum" name="otpnum" [value]="otp.join('')">
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer document-modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        <ng-container *ngIf="isLoading$ | async">
+                            <span class="indicator-progress" [style.display]="'block'">
+                              Please wait...
+                              <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                            </span>
+                          </ng-container>
+                        <span class="indicator-label">
+                            Submit
+                        </span>
+                    </button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">
+                        <span class="indicator-label">
+                            Cancel
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

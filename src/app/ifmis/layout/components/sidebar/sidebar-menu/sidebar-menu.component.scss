@@ -1,0 +1,44 @@
+.menu-parent {
+    border-top: 1px solid #FCFCFC;
+    border-bottom: 1px solid #E5E5E5;
+    position: relative;
+    border-width: 0;
+    background-color: #62a8d1;
+    font-weight: bold;
+    text-shadow: none !important;
+    text-decoration: none;
+}
+
+.menu-item.menu-accordion {
+    background-color: rgba(218, 217, 218, 0.32) !important;
+    color: #616161 !important;
+}
+
+.menu-parent-data-color {
+    color: #fff !important;
+    font-size: 12px !important;
+}
+
+.menu-rounded .menu-link {
+    border-radius: 0px !important;
+}
+
+.menu-title:hover{
+    color: #4b88b7 !important;
+}
+
+.ki-duotone , .element-plus , .fa-gauge {
+    color: #fff !important;
+}
+
+.ki-duotone.active , .fa-gauge.active{
+    color: #62a8d1 !important;
+}
+
+.menu-title.menu-parent-data-color.active{
+    color: #000000 !important;
+}
+
+.menu-arrow.menu-parent-data-color::after{
+    background-color: #fff !important;
+}

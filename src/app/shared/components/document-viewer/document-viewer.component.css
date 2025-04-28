@@ -1,0 +1,68 @@
+@media (min-width: 992px) {
+    .modal-lg, .modal-xl {
+        --bs-modal-width: 80vw !important;
+    }
+    .fullscreen {
+        width: 100vw !important;
+        height: 100vh !important;
+        margin: 0 !important;
+        left: 25px !important;
+        top: 15px !important;
+      }
+      
+      .modal-dialog {
+        max-width: 97%;
+      }
+      
+}
+
+
+.certificate-sign-custom-modal {
+    max-width: 90vw; 
+    width: 100%; 
+  }
+  
+  @media (min-width: 768px) {
+    .certificate-sign-custom-modal {
+      max-width: 35vw;
+    }
+  }
+  
+  @media (min-width: 1200px) {
+    .certificate-sign-custom-modal {
+      max-width: 30vw;
+    }
+  }
+  
+  .high-zindex-modal {
+    z-index: 1060;
+  }
+  
+  .high-zindex-modal .modal-backdrop {
+    z-index: 1055;
+    background-color: rgba(0, 0, 0, 0.8);
+  }
+
+  .modal-content.certificate-sign-custom-modal {
+    width: 100%;
+  }
+  
+  .modal-dialog-centered.certificate-sign-custom-modal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  
+  .document-modal{
+    z-index: 1050 !important;
+  }
+
+  .unverified-signature-warning{
+    display: none !important;
+  }
+
+
+  ::ng-deep .textLayer .annotationLayer {
+    display: none !important;
+  }

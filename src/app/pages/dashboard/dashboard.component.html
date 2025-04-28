@@ -1,0 +1,130 @@
+<!--begin::Row-->
+<div class="row g-5 g-xl-10 mb-5 mb-xl-10">
+  <!--begin::Col-->
+
+</div>
+
+<!--end::Row-->
+<div class="card">
+  <div class="card-body">
+    <div class="row">
+      <!-- Chart Section -->
+      <div class="col-lg-7">
+        <div class="chart-section">
+          <h3>Expropriation Project Completion Rates by District in Rwanda</h3>
+          <div *ngIf="!isFetchingValuerPerformanceLoading" class="text-center mt-5 pt-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <div>
+              <span>Loading...</span>
+            </div>
+          </div>
+          <div style="height: 610px;" >
+            <app-expropriation-rwanda-map></app-expropriation-rwanda-map>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overview Statistics -->
+      <div class="col-lg-5 dashboard-container">
+        <div class="row g-3 overview">
+          <h3>Expropriation Performance Summary</h3>
+
+          <!-- Loading Spinner -->
+          <div *ngIf="isLoading ? !statisticsData : false" class="text-center mt-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <div>
+              <span>Loading...</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{'Initiated Expropriation' }}</span>
+              <h2 class="stat-value">{{ statisticsData.approvedExpropriation || '0' }}</h2>
+              <span class="badge badge-info">Approved</span>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{'Valuation Reports' }}</span>
+              <h2 class="stat-value">{{ statisticsData.inProgressExpropriation}}</h2>
+              <span class="badge badge-warning">In Progress</span>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{ 'Completed Expropriation' }}</span>
+              <h2 class="stat-value">{{ statisticsData.completedExpropriation}}</h2>
+              <span class="badge badge-success">Completed</span>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{ 'Payments Pending' }}</span>
+              <h2 class="stat-value">{{ currencyConverterRWF(statisticsData.totalPaymentAmount)}}</h2>
+              <span class="badge badge-danger">Pending</span>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="!isLoading && !statisticsData" class="text-center mt-5">
+            Unable to fetch statistics data.
+          </div>
+        </div>
+        <div class="row g-3 overview">
+          <h3>Valuer Performance Summary</h3>
+
+          <!-- Loading Spinner -->
+          <div *ngIf="isLoading ? !statisticsData : false" class="text-center mt-5">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">Loading...</span>
+            </div>
+            <div>
+              <span>Loading...</span>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{'Initiated Expropriation' }}</span>
+              <h2 class="stat-value">{{ statisticsData.approvedExpropriation || '0' }}</h2>
+              <span class="badge badge-info">Approved</span>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{'Valuation Reports' }}</span>
+              <h2 class="stat-value">{{ statisticsData.inProgressExpropriation}}</h2>
+              <span class="badge badge-warning">In Progress</span>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{ 'Completed Expropriation' }}</span>
+              <h2 class="stat-value">{{ statisticsData.completedExpropriation}}</h2>
+              <span class="badge badge-success">Completed</span>
+            </div>
+          </div>
+          <div class="col-12 col-lg-6" *ngIf="!isLoading && statisticsData">
+            <div class="stat-card">
+              <span class="stat-title">{{ 'Payments Pending' }}</span>
+              <h2 class="stat-value">{{ currencyConverterRWF(statisticsData.totalPaymentAmount)}}</h2>
+              <span class="badge badge-danger">Pending</span>
+            </div>
+          </div>
+
+          <!-- Error Message -->
+          <div *ngIf="!isLoading && !statisticsData" class="text-center mt-5">
+            Unable to fetch statistics data.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-alert #alert></app-alert>

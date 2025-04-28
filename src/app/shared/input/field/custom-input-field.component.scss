@@ -1,0 +1,66 @@
+.floating-label-container {
+    position: relative;
+    margin-bottom: 1rem;
+}
+
+
+.floating-input {
+    width: 100%;
+    padding: 0.75rem;
+    padding-left: 2.25rem;
+    /* Slightly reduced to account for smaller icon */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.floating-label {
+    position: absolute;
+    left: 3rem;
+    top: 0.79rem;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    color: #666;
+    background: white;
+    padding: 0 0.25rem;
+    font-size: 0.9rem;
+}
+
+.floating-input:focus,
+.floating-input.has-value {
+    border-color: #2196f3;
+}
+
+.floating-input:focus~.floating-label,
+.floating-input.has-value~.floating-label {
+    top: -0.5rem;
+    left: 0.5rem;
+    font-size: 0.85rem;
+    color: #2196f3;
+}
+
+.floating-input:focus~.input-icon,
+.floating-input.has-value~.input-icon {
+    color: #2196f3;
+}
+
+.custom-floating-label {
+    position: absolute;
+    left: 1.25rem;
+    top: 0.79rem;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    color: #666;
+    background: white;
+    padding: 0 0.25rem;
+    font-size: 0.9rem;
+}
+
+.floating-input:focus~.custom-floating-label,
+.floating-input.has-value~.custom-floating-label {
+    top: -0.5rem;
+    left: 0.5rem;
+    font-size: 0.85rem;
+    color: #2196f3;
+}

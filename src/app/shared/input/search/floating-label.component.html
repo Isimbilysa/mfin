@@ -1,0 +1,6 @@
+<div class="d-flex align-items-center position-relative my-1">
+    <app-keenicon name="{{icon}}" class="fs-3 position-absolute ms-5"></app-keenicon>
+    <input [type]="type" [id]="id" [ngModel]="value" (ngModelChange)="onInputChange($event)" (blur)="onTouched()"
+        [class.has-value]="value" class="floating-input" [class]="customClass" aria-label="Search">
+    <label [for]="id" class="floating-label">{{ label }}</label>
+</div>

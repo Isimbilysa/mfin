@@ -1,0 +1,40 @@
+:host {
+  height: 100%;
+
+  .logo-description {
+    color: #5bc0de;
+    font-weight: bold;
+  }
+
+  .logo-description:hover {
+    color: #666060;
+  }
+
+  .external-help-link {
+    font-size: 14px !important;
+    color: #777777 !important;
+  }
+
+  .external-help-link:hover {
+    color: #3f3d3d !important;
+  }
+
+  .login-widget{
+    background-color: #ffffff !important;
+    border-radius: 5px !important;
+    border: 0px solid #5bc0de;
+    color: #00a8da;
+    box-shadow: 0 2px 8px 2px rgb(179, 206, 230), 0 6px 22px 4px rgb(217, 215, 215), 0 6px 10px -4px rgb(224, 222, 222);
+  }
+
+  @media (min-width: 992px) {
+    .login-widget {
+      width: 500px;
+    }
+
+    .px-5 {
+      padding-right: 20.25rem !important;
+      padding-left: 20.25rem !important;
+    }
+  }
+}

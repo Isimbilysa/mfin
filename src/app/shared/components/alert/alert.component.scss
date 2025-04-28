@@ -1,0 +1,21 @@
+.alert {
+  position: fixed;
+  top: 80px;
+  right: 10px;
+  z-index: 2000;
+  width: 82vw;
+}
+
+
+.alert-success {
+  color: #fff;
+  border-color: #62a8d1 !important;
+  background-color: #62a8d1 !important;
+}
+
+.alert-danger {
+  color: #fff;
+  border-color: #B83B5E !important;
+  background-color: #B83B5E !important;
+  text-align: center;
+}

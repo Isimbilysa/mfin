@@ -1,0 +1,41 @@
+//
+// Hoverable
+//
+
+@mixin app-layout-minimize($class) {
+	// Desktop mode
+	@include media-breakpoint-up(lg) {
+		[data-ifmis-#{$class}-minimize="on"]:not([data-ifmis-#{$class}-hoverable="true"]) {
+			.#{$class} {           
+				@content;
+			}
+		}
+
+		[data-ifmis-#{$class}-minimize="on"][data-ifmis-#{$class}-hoverable="true"] {
+			.#{$class} {           
+				&:not(:hover) {
+					@content;
+				}
+			}
+		}
+	}
+}
+
+@mixin app-layout-minimize-mobile($class) {
+	// Tablet & mobile modes
+	@include media-breakpoint-down(lg) {
+		[data-ifmis-#{$class}-minimize-mobile="on"]:not[data-ifmis-#{$class}-hoverable-mobile="true"] {
+			.#{$class} {           
+				@content;
+			}
+		}
+
+		[data-ifmis-#{$class}-minimize-mobile="on"][data-ifmis-#{$class}-hoverable-mobile="true"] {
+			.#{$class} {           
+				&:not(:hover) {
+					@content;
+				}
+			}
+		}
+	}
+}

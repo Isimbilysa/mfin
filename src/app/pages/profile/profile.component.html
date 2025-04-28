@@ -1,0 +1,263 @@
+<div class="card-body pt-1 mb-3 " *ngIf="user$ | async as _user">
+    <div class="d-flex flex-column scroll-y me-n7 pe-7" data-kt-scroll="true"
+        data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+        data-kt-scroll-offset="300px">
+
+        <!-- Responsive Table -->
+        <div class="row g-0">
+            <!-- First Column (Merged Content) -->
+            <div class="col-12 col-lg-4">
+                <div class="card border" style="height: 100%; border-radius: 10px 0 0 10px;">
+                    <div class="card-body text-center">
+                        <!-- Profile Picture with Edit Icon -->
+                        <div class="position-relative d-inline-block">
+                            <!-- Profile Picture -->
+                            <img alt="Profile Picture" src="./assets/media/avatars/blank.png" class="rounded-circle"
+                                style="width: 150px; height: 150px; object-fit: cover; border: 2px solid #ddd;" />
+                            <!-- Edit Icon -->
+                            <button type="button" class="btn-light btn-sm position-absolute bottom-0 translate-middle"
+                                style="border-radius: 50%; margin-left: -15px;">
+                                <i class="ki-duotone ki-pencil fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                            </button>
+                        </div>
+
+                        <!-- User Name -->
+                        <div class="mt-4">
+                            <p class="card-text badge badge-light user-names px-3 py-2">
+                                {{ _user.firstName }} {{ _user.lastName }}
+                            </p>
+                        </div>
+
+                        <!-- Signature -->
+                        <div class="symbol mt-3">
+                            <div class="row">
+                                <div class="col-sm-12 mb-2 position-relative d-inline-block">
+                                    <img alt="Signature" [src]="userSignatureImage" class="user-signature"
+                                        style="max-width: 100px;" />
+                                    <button type="button"
+                                        class="btn-light btn-sm position-absolute bottom-0 translate-middle"
+                                        style="border-radius: 50%; margin-left: -5px;">
+                                        <i class="ki-duotone ki-pencil fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                    </button>
+                                </div>
+                                <div class="col-sm-12">
+                                    <span>Signature</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Second Column (Individual Rows) -->
+            <div class="col-12 col-lg-8">
+                <div class="row g-0">
+                    <div class="col-12">
+                        <div class="card border" style="border-radius: 0 10px 0 0;">
+                            <div class="card-body">
+                                <h5 class="card-title">User Profile</h5>
+                                <div class="row mb-1">
+                                    <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <label class="  fs-6">User Name</label>
+                                            </div>
+                                            <div class="col-lg-1">
+                                                <label class="fs-6">:</label>
+                                            </div>
+                                            <div class="col-lg-7">
+                                                <span class="text-primary">{{ _user.username }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <label class="  fs-6">First Name</label>
+                                            </div>
+                                            <div class="col-lg-1">
+                                                <label class="fs-6">:</label>
+                                            </div>
+                                            <div class="col-lg-8">
+                                                <span class="text-primary">{{ _user.firstName }}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <label class="  fs-6">Last Name</label>
+                                            </div>
+                                            <div class="col-lg-1">
+                                                <label class="fs-6">:</label>
+                                            </div>
+                                            <div class="col-lg-8">
+                                                <span class="text-primary">{{ _user.lastName}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card border" style="border-radius: 0;">
+                            <div class="card-body">
+                                <h5 class="card-title">User Contacts</h5>
+                                <div class="row mb-1">
+                                    <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <label class="  fs-6">Phone Number</label>
+                                            </div>
+                                            <div class="col-lg-1">
+                                                <label class="fs-6">:</label>
+                                            </div>
+                                            <div class="col-lg-7">
+                                                <span class="text-primary">{{ _user.phoneNumber}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <label class="  fs-6">Email Address</label>
+                                            </div>
+                                            <div class="col-lg-1">
+                                                <label class="fs-6">:</label>
+                                            </div>
+                                            <div class="col-lg-8">
+                                                <span class="text-primary">{{_user.email}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="card border" style="border-radius: 0 0 10px 0;">
+                            <div class="card-body">
+                                <h5 class="card-title">Identification</h5>
+                                <div class="row mb-1">
+                                    <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <label class="  fs-6">ID Number</label>
+                                            </div>
+                                            <div class="col-lg-1">
+                                                <label class="fs-6">:</label>
+                                            </div>
+                                            <div class="col-lg-7">
+                                                <span class="text-primary">{{_user.employeeNumber}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row mb-1">
+                                    <div class="col-lg-8">
+                                        <div class="row">
+                                            <div class="col-lg-3">
+                                                <label class="  fs-6">Sex</label>
+                                            </div>
+                                            <div class="col-lg-1">
+                                                <label class="fs-6">:</label>
+                                            </div>
+                                            <div class="col-lg-8">
+                                                <span class="text-primary">{{_user.gender}}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-body pt-1 mb-3 ">
+        <div class="d-flex flex-column scroll-y me-n7 pe-7" data-kt-scroll="true"
+            data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
+            data-kt-scroll-offset="300px">
+            <ul class="nav nav-tabs nav-line-tabs mb-5 fs-6">
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="tab">Digital
+                        Certificates</a>
+                </li>
+            </ul>
+
+            <div class="tab-content">
+                <div class="tab-pane fade show active" id="digital_certificate_pane_1" role="tabpanel">
+                    <div>
+                        <button *ngIf="isUploadCertificateAllowed()" class="btn btn-primary mb-1" style="float: right;" >
+                            <span>Upload Certificate</span>
+                        </button>
+                    </div>
+                    <table datatable class="table align-middle table-striped fs-6 gy-5 dataTable no-footer"
+                        style="border: 1px solid #cfcfcf">
+                        <thead>
+                            <tr class="text-start fw-bold fs-7 text-white text-uppercase gs-0">
+                                <th
+                                    style="padding-left: 5px; width: 40px; border-left: solid #fff 2px ; background-color: #62a8d1 !important;">
+                                    S/N</th>
+                                <th style="border-left: solid #fff 2px ; background-color: #62a8d1 !important;">
+                                    Certificate Name</th>
+                                <th style="border-left: solid #fff 2px ; background-color: #62a8d1 !important;">
+                                    Expiration Date</th>
+                                <th style="border-left: solid #fff 2px ; background-color: #62a8d1 !important;">
+                                    Status
+                                </th>
+                                <th
+                                    style="border-left: solid #fff 2px ; background-color: #62a8d1 !important; text-align: center;">
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngIf="certificates.length === 0">
+                                <td colspan="5" class="text-center">No data found</td>
+                            </tr>
+
+                            <tr *ngFor="let certificate of certificates; let i = index">
+                                <td style="text-align: center;">{{i+1}}</td>
+                                <td>{{certificate.certificateName}}</td>
+                                <td>{{ localDateFormatter(certificate.certificateExpiredDate)}}</td>
+                                <td>{{certificate.isActive()? 'True' : 'False' }}</td>
+                                <td>
+                                    <div>
+                                        <button *ngIf="!certificate.isActive()" class='btn btn-primary'
+                                            style="float: right;" type='button' (click)="activateCertificate(certificate)">
+                                            Activate
+                                        </button>
+                                        <button *ngIf="certificate.isActive()" class='btn btn-danger'
+                                            style="float: right;" type='button' (click)="deactivateCertificate(certificate)">
+                                            Deactivate
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-alert #alert></app-alert>

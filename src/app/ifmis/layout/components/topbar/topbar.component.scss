@@ -1,0 +1,42 @@
+/* General styling for the dropdown */
+.dropdown {
+    position: relative;
+  }
+  
+  /* Style the dropdown menu */
+  .dropdown-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    top: 100%; /* Aligns the dropdown below the input */
+    left: 0;
+    z-index: 1050; /* Ensures it is above other elements */
+    width: 100%; /* Matches the input width */
+    padding: 0.5rem 0;
+    margin: 0;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 0.25rem;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Ensure dropdown items are styled */
+  .dropdown-item {
+    padding: 0.5rem 1rem;
+    color: #212529;
+    text-decoration: none;
+    cursor: pointer;
+    display: block;
+    white-space: nowrap;
+  }
+  
+  /* Hover effect for dropdown items */
+  .dropdown-item:hover {
+    background-color: #f8f9fa;
+    color: #000;
+  }
+  
+  /* Show dropdown menu when .show class is added */
+  .dropdown.show .dropdown-menu {
+    display: block;
+  }
+  

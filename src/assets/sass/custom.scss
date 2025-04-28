@@ -1,0 +1,289 @@
+/***********************************************************************
+*
+*
+************************************************************************/
+
+.card-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    flex-wrap: wrap;
+    min-height: 30px !important;
+    padding: 0px 0.25rem !important;
+    color: var(--bs-card-cap-color);
+    background-color: var(--bs-card-cap-bg);
+    border-bottom: 1px solid var(--bs-card-border-color);
+}
+
+.card-body-section {
+    padding: 1rem 0.25rem !important;
+}
+
+/***********************************************************************
+*
+*                   button css customization
+*
+************************************************************************/
+
+.btn {
+    padding: 5px 8px 5px !important;
+    margin-right: 4px;
+    margin-left: 5px;
+    min-width: 100px;
+    zoom: 1;
+}
+
+.btn.btn-primary {
+    background-color: #5bc0de !important;
+}
+
+.btn.btn-primary:hover {
+    background-color: #3ea8c8 !important
+}
+
+.btn.btn-danger {
+    background: #d9534f !important;
+    background-color: #d9534f !important;
+}
+
+.btn.btn-success,
+.btn.btn-success:hover {
+    background-color: #5cb85c !important;
+    border-color: #4cae4c !important;
+}
+
+/***********************************************************************
+*
+*                   table css customization       
+*
+************************************************************************/
+
+.table th {
+    font-family: Arial, Sans-serif !important;
+    font-size: 12px !important;
+}
+
+.table {
+    font-size: 12px !important;
+}
+
+.file-input {
+    display: none;
+}
+
+
+.btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(.border-hover):not(.border-active):not(.btn-flush):not(.btn-icon):not(.btn-hover-outline).table-action-btn {
+    border: 0;
+    padding: 2px !important;
+    float: right;
+}
+
+/***********************************************************************
+*
+*                   Documnt modal customization
+*
+************************************************************************/
+
+.document-modal-dialog {
+    position: absolute !important;
+    width: 70% !important;
+    z-index: 1800 !important;
+    top: 100px !important;
+    left: 265px !important;
+}
+
+.document-modal-header {
+    background-color: #337ab7 !important;
+    border-color: #337ab7 !important;
+    padding: 10px 15px !important;
+    border-bottom: 1px solid transparent !important;
+    border-top-right-radius: 3px !important;
+    border-top-left-radius: 3px !important;
+    text-align: center !important;
+    display: block;
+    text-transform: uppercase;
+}
+
+.document-modal-header .modal-title {
+    color: #ffffff !important;
+}
+
+.document-modal-footer {
+    padding: 10px 15px !important;
+    background-color: #f5f5f5 !important;
+    border-top: 1px solid #dddddd !important;
+    border-bottom-right-radius: 3px !important;
+    border-bottom-left-radius: 3px !important;
+    display: flex;
+    justify-content: center;
+}
+
+
+/***********************************************************************
+*
+*                   User preference change password btn
+*
+************************************************************************/
+.user-inner-btn {
+    color: var(--bs-gray-600) !important;
+    border-radius: 0.475rem !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    padding: 0 !important;
+    flex: 0 0 100% !important;
+    padding: 0.65rem 1rem !important;
+    transition: none !important;
+    outline: none !important;
+    font-weight: 600 !important;
+    padding-right: 1.25rem !important;
+    padding-left: 1.25rem !important;
+    width: 100% !important;
+}
+
+.user-inner-btn:hover {
+    color: #1B84FF !important;
+    background-color: rgb(0 0 0 / 3%) !important;
+}
+
+
+// .btn-expand {
+//     --bs-btn-expand-color: #000000; /* Default color */
+//     --bs-btn-expand-bg: url(data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23000000'%3e%3cpath d='M1.5 1.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 0 1H2v3.5a.5.5 0 0 1-1 0v-4zm13 0a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 0 0 1H14v3.5a.5.5 0 0 0 1 0v-4zm-13 13a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 0-1H2v-3.5a.5.5 0 0 0-1 0v4zm13 0a.5.5 0 0 1-.5.5h-4a.5.5 0 0 1 0-1H14v-3.5a.5.5 0 0 1 1 0v4z'/%3e%3c/svg%3e); /* Icon for expand */
+//     --bs-btn-expand-opacity: 0.5;
+//     --bs-btn-expand-hover-opacity: 0.75;
+//     --bs-btn-expand-focus-shadow: none;
+//     --bs-btn-expand-focus-opacity: 1;
+//     --bs-btn-expand-disabled-opacity: 0.25;
+//     box-sizing: content-box;
+//     width: 0.75rem;
+//     height: 0.75rem;
+//     padding: 0.25em 0.25em;
+//     color: var(--bs-btn-expand-color);
+//     background: transparent var(--bs-btn-expand-bg) center / 0.75rem auto no-repeat;
+//     border: 0;
+//     border-radius: 0.475rem;
+//     opacity: var(--bs-btn-expand-opacity);
+//     cursor: pointer;
+//   }
+
+//   .btn-expand:hover {
+//     opacity: var(--bs-btn-expand-hover-opacity);
+//   }
+
+//   .btn-expand:focus {
+//     opacity: var(--bs-btn-expand-focus-opacity);
+//     outline: none;
+//   }
+
+//   .btn-expand:disabled {
+//     opacity: var(--bs-btn-expand-disabled-opacity);
+//     cursor: not-allowed;
+//   }
+
+.btn-expand {
+    --bs-btn-expand-color: #000000;
+    --bs-btn-expand-bg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M344 0L488 0c13.3 0 24 10.7 24 24l0 144c0 9.7-5.8 18.5-14.8 22.2s-19.3 1.7-26.2-5.2l-39-39-87 87c-9.4 9.4-24.6 9.4-33.9 0l-32-32c-9.4-9.4-9.4-24.6 0-33.9l87-87L327 41c-6.9-6.9-8.9-17.2-5.2-26.2S334.3 0 344 0zM168 512L24 512c-13.3 0-24-10.7-24-24L0 344c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2l39 39 87-87c9.4-9.4 24.6-9.4 33.9 0l32 32c9.4 9.4 9.4 24.6 0 33.9l-87 87 39 39c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8z'%3E%3C/path%3E%3C/svg%3E");
+    --bs-btn-expand-opacity: 0.5;
+    --bs-btn-expand-hover-opacity: 0.75;
+    --bs-btn-expand-focus-shadow: none;
+    --bs-btn-expand-focus-opacity: 1;
+    --bs-btn-expand-disabled-opacity: 0.25;
+    --bs-btn-expand-white-filter: invert(1) grayscale(100%) brightness(200%);
+    box-sizing: content-box;
+    width: 0.75rem;
+    height: 0.75rem;
+    padding: 0.25em 0.25em;
+    color: var(--bs-btn-expand-color);
+    background: transparent var(--bs-btn-expand-bg) center / 0.75rem auto no-repeat;
+    border: 0;
+    border-radius: 0.475rem;
+    opacity: var(--bs-btn-expand-opacity);
+}
+
+.btn-expand:hover {
+    opacity: var(--bs-btn-expand-hover-opacity);
+}
+
+.btn-expand:focus {
+    box-shadow: var(--bs-btn-expand-focus-shadow);
+    opacity: var(--bs-btn-expand-focus-opacity);
+}
+
+.btn-expand:disabled {
+    opacity: var(--bs-btn-expand-disabled-opacity);
+}
+
+
+// .btn-expand {
+//     background: none;
+//     border: none;
+//     cursor: pointer;
+//     padding: 0.25rem;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     border-radius: 0.475rem;
+//     transition: background-color 0.2s;
+//   }
+
+//   .btn-expand:hover {
+//     background-color: rgba(0, 0, 0, 0.1);
+//   }
+
+.select2-container {
+    box-sizing: border-box;
+    display: inline-block;
+    margin: 0;
+    position: relative;
+    vertical-align: middle;
+    z-index: 1060 !important;
+}
+
+.text-danger {
+    color: #A94442 !important;
+}
+
+
+/***********************************************************************
+*
+*                   search input customization       
+*
+************************************************************************/
+
+.search-container {
+    display: flex;
+    align-items: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 5px 10px;
+    margin: 10px 0px;
+    width: 100%;
+    max-width: 400px;
+}
+
+.icon {
+    font-size: 18px;
+    color: gray;
+    margin-right: 8px;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    flex-grow: 1;
+}
+
+
+/***********************************************************************
+*
+*                   Input Form Read only       
+*
+************************************************************************/
+
+input[readonly] {
+    background-color: #f5f5f5 !important;
+    color: #333 !important;
+    border: 1px solid #ccc;
+    cursor: not-allowed;
+}
