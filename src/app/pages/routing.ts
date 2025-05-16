@@ -9,6 +9,10 @@ const Routing: Routes = [
     path: 'crafted/pages/profile',
     loadChildren: () => import('./profile/profile.module').then((m) => m.ProfileModule),
   },
+    {
+    path: 'recieve-inventory',
+    loadChildren: () => import('./recieve-inventory/recieve-inventory/recieve-inventory.module').then((m) => m.RecieveInventoryModule),
+  },
   {
     path: '',
     redirectTo: '/dashboard',
