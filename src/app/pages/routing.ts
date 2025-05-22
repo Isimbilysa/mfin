@@ -14,7 +14,11 @@ const Routing: Routes = [
     loadChildren: () => import('./recieve-inventory/recieve-inventory/recieve-inventory.module').then((m) => m.RecieveInventoryModule),
   },{
     path: 'department-stock',
-    loadChildren: () => import('./department-stock/department-stock.component').then((m) => m.DepartmentStockComponent),
+    loadChildren: () => import('./department-stock/department-stock.module').then((m) => m.DepartmentStockModule),
+  },
+  {
+    path: 'stock',
+    loadChildren: () => import('./stock/stock.module').then((m) => m.StockModule),
   },
   {
     path: '',

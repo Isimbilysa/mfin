@@ -1,0 +1,18 @@
+<lib-ifmis-bread-crumb [items]="binCardBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-end">
+     
+      <lib-ifmis-button 
+        [label]="'CREATE'"
+        [buttonClass]="'btn btn-primary'"
+        (click)="onCreateBinCard()"
+        ></lib-ifmis-button>
+    </div>
+    <lib-ifmis-search-input></lib-ifmis-search-input>
+    <lib-ifmis-table
+      [columns]="binCardColumns"
+      [actions]="binCardActions"
+    ></lib-ifmis-table>
+  </div>
+</div>

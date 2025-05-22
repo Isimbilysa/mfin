@@ -11,7 +11,7 @@ import { IfmisLibsModule } from '@ifmis/ifmis-libs';
   imports: [
     CommonModule,
      RouterModule.forChild([
-          { path: '', component: DepartmentStockComponent },
+          { path: 'list', component: DepartmentStockComponent },
         ]),
         IfmisLibsModule,
   ]
