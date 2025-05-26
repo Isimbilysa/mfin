@@ -1,0 +1,59 @@
+<lib-ifmis-bread-crumb [items]="breadCrumbItems"></lib-ifmis-bread-crumb>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Bin Card Code'" [type]="'number'"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Bin Card Name'" [type]="'text'"></lib-ifmis-form-input>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Bin Card Alias Name'" [type]="'text'" [required]="true"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Warehouse'" [required]="true"></lib-ifmis-form-input>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Unit'" [required]="true"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Classification'" [required]="true"></lib-ifmis-form-input>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Expenditure Sub Item Name'" [type]="'text'"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Expenditure Sub Item Code'" [type]="'text'"></lib-ifmis-form-input>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Inventory Name'" [type]="'text'"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Inventory Code'" [type]="'text'"></lib-ifmis-form-input>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-6">
+      <lib-ifmis-form-input [label]="'Description'" [type]="'text'" [required]="true"></lib-ifmis-form-input>
+    </div>
+  </div>
+
+  <div class="form-actions mt-4">
+    <button class="btn btn-primary">SUBMIT</button>
+    <button class="btn btn-secondary ml-2">BACK</button>
+  </div>
+</div>

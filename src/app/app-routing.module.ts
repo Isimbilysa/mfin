@@ -15,7 +15,7 @@ export const routes: Routes = [
   },
   {
     path: '',
-    canActivate: [AuthGuard],
+    // canActivate: [AuthGuard],
     loadChildren: () =>
       import('./ifmis/layout/layout.module').then((m) => m.LayoutModule),
   },

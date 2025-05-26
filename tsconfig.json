@@ -1,9 +1,21 @@
 /* To learn more about this file see: https://angular.io/config/tsconfig. */
+// Ensure the required type definitions are installed
+// The required type definitions are installed and present in the following directories:
+// node_modules/@types/datatables.net
+// node_modules/@types/sass
 {
   "compileOnSave": false,
   "compilerOptions": {
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
+    "paths": {
+      "@ifmis/ifmis-angular-libs": ["node_modules/@ifmis/ifmis-angular-libs"]
+    },
+     "typeRoots": [
+      "node_modules/@types"
+    ],
+        "types": ["datatables.net", "sass"],
+
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "strictPropertyInitialization": false,

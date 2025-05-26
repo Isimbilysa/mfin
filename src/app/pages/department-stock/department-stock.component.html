@@ -1,0 +1,48 @@
+<lib-ifmis-bread-crumb [items]="departStockBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="row mt-4">
+  <div class="col-sm-6 col-lg-3 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-muted">Total Requisition</h6>
+        <h4 class="card-text">1,240</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-muted">Submitted Requisition</h6>
+        <h4 class="card-text text-danger">15</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-muted">Returned Requisition</h6>
+        <h4 class="card-text">8</h4>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-6 col-lg-3 mb-3">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h6 class="card-title text-muted">Fulfilled Requisition</h6>
+        <p class="card-text">May 21, 2025</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4>ALL STOCK REQUISITION</h4>
+    <lib-ifmis-search-input></lib-ifmis-search-input>
+    <lib-ifmis-table
+     [columns]="requisitionColumns"
+     [actions]="requisitionActions"
+    ></lib-ifmis-table>
+  </div>
+</div>

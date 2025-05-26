@@ -1,0 +1,11 @@
+<lib-ifmis-bread-crumb [items]="stockBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4>STOCK ITEM(S)</h4>
+    <lib-ifmis-search-input></lib-ifmis-search-input>
+    <lib-ifmis-table 
+    [columns]="stockColumns"
+    [actions]="stockActions"
+    ></lib-ifmis-table>
+  </div>
+</div>
