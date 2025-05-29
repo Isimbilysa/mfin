@@ -1,0 +1,13 @@
+<lib-ifmis-bread-crumb [items]="warehouseBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="d-flex justify-content-end">
+
+            <lib-ifmis-button [label]="'Add warehouse'" [buttonClass]="'btn btn-primary'"
+                (click)="onCreateWarehouse()"></lib-ifmis-button>
+        </div>
+        <h4>WAREHOUSE(s) LIST</h4>
+        <lib-ifmis-search-input></lib-ifmis-search-input>
+        <lib-ifmis-table [columns]="warehouseColumns" [actions]="warehouseActions"></lib-ifmis-table>
+    </div>
+</div>

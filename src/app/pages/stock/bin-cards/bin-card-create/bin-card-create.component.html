@@ -47,7 +47,7 @@
   </div>
 
   <div class="form-actions mt-4">
-    <button class="btn btn-primary">SUBMIT</button>
-    <button class="btn btn-secondary ml-2">BACK</button>
+   <lib-ifmis-button [label]="'Submit'" [buttonClass]="'btn btn-primary ml-2'"></lib-ifmis-button>
+   <lib-ifmis-button [label]="'Back'" [buttonClass]="'btn btn-secondary ml-2'" (click)="onBack()"></lib-ifmis-button>
   </div>
 </div>

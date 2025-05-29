@@ -1,0 +1,68 @@
+<lib-ifmis-bread-crumb [items]="stockBreadCrumbItems"></lib-ifmis-bread-crumb>
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h4>STOCK BIN CARD DOCUMENT(s)</h4>
+
+    <!-- Horizontal layout for search, 2 dropdowns, and a button -->
+    <div class="row g-3 align-items-center mb-3">
+      <!-- Search Input -->
+      <div class="col-md-auto">
+        <lib-ifmis-search-input></lib-ifmis-search-input>
+      </div>
+
+      <!-- First Dropdown -->
+      <div class="col-md-auto">
+        <lib-ifmis-searchable-dropdown
+          [items]="dropdownItems"
+          [displayProperty]="'name'"
+          [searchProperty]="'name'"
+          [placeholder]="'Select an item'"
+          [searchPlaceholder]="'Search...'"
+          [notFoundText]="'No results found'"
+          [loading]="isLoading"
+          [disabled]="isDisabled"
+          [hasMore]="hasMoreItems"
+          [onScrollDebounceTime]="300"
+          (selectionChange)="onSelectionChange($event)"
+          (dropdownOpened)="onDropdownOpened()"
+          (dropdownClosed)="onDropdownClosed()"
+          (loadMore)="onLoadMoreItems()"
+          (searchChanged)="onSearchTextChanged($event)">
+        </lib-ifmis-searchable-dropdown>
+      </div>
+
+      <!-- Second Dropdown -->
+      <div class="col-md-auto">
+        <lib-ifmis-searchable-dropdown
+          [items]="dropdownItems2"
+          [displayProperty]="'name'"
+          [searchProperty]="'name'"
+          [placeholder]="'Select another item'"
+          [searchPlaceholder]="'Search...'"
+          [notFoundText]="'No results found'"
+          [loading]="isLoading2"
+          [disabled]="isDisabled2"
+          [hasMore]="hasMoreItems2"
+          [onScrollDebounceTime]="300"
+          (selectionChange)="onSecondSelectionChange($event)"
+          (dropdownOpened)="onSecondDropdownOpened()"
+          (dropdownClosed)="onSecondDropdownClosed()"
+          (loadMore)="onLoadMoreItems2()"
+          (searchChanged)="onSecondSearchTextChanged($event)">
+        </lib-ifmis-searchable-dropdown>
+      </div>
+
+      <!-- Search Button -->
+      <div class="col-md-auto">
+        <lib-ifmis-button [label]="'Generate'" [buttonClass]="'btn-primary'"></lib-ifmis-button>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <lib-ifmis-table
+      [columns]="StockBinColumns"
+      [actions]="StockBinActions">
+    </lib-ifmis-table>
+  </div>
+</div>

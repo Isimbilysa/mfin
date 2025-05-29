@@ -20,6 +20,22 @@ const Routing: Routes = [
     path: 'stock',
     loadChildren: () => import('./stock/stock.module').then((m) => m.StockModule),
   },
+    {
+    path: 'warehouse',
+    loadChildren: () => import('./warehouse/warehouse.module').then((m) => m.WarehouseModule),
+  },
+    {
+    path: 'invoices',
+    loadChildren: () => import('./invoices/invoices.module').then((m) => m.InvoicesModule),
+  },
+    {
+    path: 'reports',
+    loadChildren: () => import('./reports/reports.module').then((m) => m.ReportsModule),
+  },
+   {
+    path: 'administrative',
+    loadChildren: () => import('./administrative/administrative.module').then((m) => m.AdministrativeModule),
+  },
   {
     path: '',
     redirectTo: '/dashboard',
