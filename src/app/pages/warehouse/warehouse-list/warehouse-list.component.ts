@@ -29,9 +29,27 @@ export class WarehouseListComponent {
     { field: 'status', header: 'Status' },
   ];
   warehouseActions: TableAction[] = [
-    { label: 'View', icon: 'fa fa-eye', action: 'View' },
+    { label: 'View details', icon: 'fa fa-eye', action: 'View' },
   ];
   onCreateWarehouse() {
     this.router.navigate(['warehouse/create']);
   }
+  onActionClicked(event: { action: string; item: any }) {
+    console.log('Action clicked:', event.action, 'on item:', event.item);
+    if (event.action === 'View') {
+      this.router.navigate(['/warehouse/details']);
+      console.log('Viewing warehouse details for:', event.item);
+    }
+  }
+  warehouseItems = [
+    {
+      warehouseName: 'Warehouse 1',
+      code: 'WH001',
+      description: 'Warehouse 1 Description',
+      storageCapacity: 1000,
+      type: 'Type 1',
+      location: 'Location 1',
+      status: 'Active',
+    },
+  ];
 }

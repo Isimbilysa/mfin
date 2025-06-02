@@ -4,9 +4,10 @@ import { RouterModule } from '@angular/router';
 import { WarehouseListComponent } from './warehouse-list/warehouse-list.component';
 import { IfmisLibsModule } from '@ifmis/ifmis-libs';
 import { WarehouseCreateComponent } from './warehouse-create/warehouse-create.component';
+import { WarehouseDetailsComponent } from './warehouse-details/warehouse-details.component';
 
 @NgModule({
-  declarations: [WarehouseListComponent, WarehouseCreateComponent],
+  declarations: [WarehouseListComponent, WarehouseCreateComponent, WarehouseDetailsComponent],
   imports: [
     CommonModule,
     RouterModule.forChild([
@@ -18,6 +19,10 @@ import { WarehouseCreateComponent } from './warehouse-create/warehouse-create.co
         path: 'create',
         component: WarehouseCreateComponent,
       },
+        {
+          path: 'details',
+          component: WarehouseDetailsComponent,
+        },
     ]),
     IfmisLibsModule,
   ],

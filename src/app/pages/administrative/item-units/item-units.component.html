@@ -1,0 +1,11 @@
+<lib-ifmis-bread-crumb [items]="itemUnitsBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-end">
+      <lib-ifmis-button [label]="'CREATE ITEM UNIT'" [buttonClass]="'btn btn-primary'" (click)="onCreateItemUnit()"
+        ></lib-ifmis-button>
+    </div>
+    <lib-ifmis-search-input></lib-ifmis-search-input>
+    <lib-ifmis-table [columns]="itemUnitsColumns" [actions]="itemUnitsActions"></lib-ifmis-table>
+  </div>
+</div>

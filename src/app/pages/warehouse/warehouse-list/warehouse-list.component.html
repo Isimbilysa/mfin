@@ -8,6 +8,7 @@
         </div>
         <h4>WAREHOUSE(s) LIST</h4>
         <lib-ifmis-search-input></lib-ifmis-search-input>
-        <lib-ifmis-table [columns]="warehouseColumns" [actions]="warehouseActions"></lib-ifmis-table>
+        <lib-ifmis-table [columns]="warehouseColumns" [actions]="warehouseActions"
+            (actionClicked)="onActionClicked($event)" [items]="warehouseItems"></lib-ifmis-table>
     </div>
 </div>

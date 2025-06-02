@@ -1,10 +1,12 @@
 <lib-ifmis-bread-crumb [items]="departmentBreadCrumb"></lib-ifmis-bread-crumb>
 <div class="card shadow-sm">
   <div class="card-body">
+    <div class="d-flex justify-content-end">
+      <lib-ifmis-button [label]="'CREATE'" [buttonClass]="'btn btn-primary'"
+        (click)="onCreateDepartment()"></lib-ifmis-button>
+    </div>
     <lib-ifmis-search-input></lib-ifmis-search-input>
-    <lib-ifmis-table
- [columns]="departmentColumns"
- [actions]="departmentActions"
-></lib-ifmis-table>
+    <lib-ifmis-table [columns]="departmentColumns" [actions]="departmentActions"
+      (actionClicked)="onActionClicked($event)" [items]="departmentItems" ></lib-ifmis-table>
   </div>
 </div>
