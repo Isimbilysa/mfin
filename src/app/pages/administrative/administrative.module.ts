@@ -9,6 +9,7 @@ import { ItemUnitsComponent } from './item-units/item-units.component';
 import { ItemsUnitsCreateComponent } from './item-units/items-units-create/items-units-create.component';
 import { CostCenterComponent } from './cost-center/cost-center.component';
 import { DepartmentDetailsComponent } from './department/department-details/department-details.component';
+import { AssignItemsComponent } from './cost-center/assign-items/assign-items.component';
 
 @NgModule({
   declarations: [
@@ -19,6 +20,7 @@ import { DepartmentDetailsComponent } from './department/department-details/depa
     ItemsUnitsCreateComponent,
     CostCenterComponent,
     DepartmentDetailsComponent,
+    AssignItemsComponent
   ],
   imports: [
     CommonModule,
@@ -30,6 +32,8 @@ import { DepartmentDetailsComponent } from './department/department-details/depa
       { path: 'item-units', component: ItemUnitsComponent },
       { path: 'item-units/create', component: ItemsUnitsCreateComponent },
       { path: 'cost-center', component: CostCenterComponent },
+      { path: 'cost-center/assign-items', component: AssignItemsComponent },
+
     ]),
     IfmisLibsModule,
   ],

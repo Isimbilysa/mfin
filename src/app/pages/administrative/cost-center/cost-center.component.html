@@ -5,6 +5,8 @@
     <lib-ifmis-table
  [columns]="costCenterColumns"
  [actions]="costCenterActions"
+ [items]="costCenters"
+ (actionClicked)="onActionClicked($event)"
 ></lib-ifmis-table>
   </div>
 </div>

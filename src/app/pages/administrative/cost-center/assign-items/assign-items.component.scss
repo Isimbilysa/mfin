@@ -1,0 +1,59 @@
+.role-selector-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 20px;
+  }
+  
+  .list-box {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 20px;
+    width: 300px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  
+  .role-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  .transfer-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  
+  .transfer-buttons button {
+    font-size: 20px;
+    padding: 10px;
+    cursor: pointer;
+  }
+  
+  .action-buttons {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 20px;
+  }
+  
+  button.save {
+    background-color: #004b77;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+  }
+  
+  button.cancel {
+    background: none;
+    border: none;
+    color: black;
+    cursor: pointer;
+  }
+  
