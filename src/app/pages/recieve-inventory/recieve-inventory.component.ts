@@ -23,7 +23,7 @@ export class RecieveInventoryComponent {
   ]
   deliveryNoteActions:TableAction[]=[
     {label:'Review',icon:'pi pi-eye',action:'Review'},
-    {label:'View',icon:'pi pi-eye',action:'view'},
+    {label:'View documents',icon:'pi pi-eye',action:'view documents'},
 
   ]
    onActionClicked(event: { action: string; item: any }) {
@@ -34,9 +34,9 @@ export class RecieveInventoryComponent {
       ]);
       console.log('Viewing department:', event.item);
     }
-    else if (event.action === 'view') {
+    else if (event.action === 'view documents') {
       this.route.navigate([
-        '/recieve-inventory/deliveryNote/details',
+        '/recieve-inventory/deliveryNote/delivery-docs',
       ]);
       console.log('Viewing delivery note:', event.item);
     }
