@@ -21,7 +21,6 @@ deliveryDocsBreadCrumb = [
     { name: 'Item C - 200 units', description: 'Description for Item C', price: 1000, status: 'Received' }
   ]
   deliveryDocsActions: TableAction[] = [
-    { label: 'View', icon: 'pi pi-eye', action: 'view' },
-    { label: 'Download', icon: 'pi pi-download', action: 'download' }
+    { label: 'View and Download', icon: 'pi pi-eye', action: 'view' },
   ];
 }

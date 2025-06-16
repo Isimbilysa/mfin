@@ -1,0 +1,12 @@
+<lib-ifmis-bread-crumb [items]="breadcrumbItems"></lib-ifmis-bread-crumb>
+<div class="card shadow-sm">
+  <div class="card-body">
+    <lib-ifmis-button [label]="'Add Legacy Stock'"></lib-ifmis-button>
+    <h4 class="fw-bold mb-3">Legacy Stock Item(s)</h4>
+    <lib-ifmis-search-input></lib-ifmis-search-input>
+    <lib-ifmis-table
+      [columns]="legacyStockColumns"
+      [actions]="legacyStockActions"
+      [items]="legacyStockItems"
+    ></lib-ifmis-table>
+  </div>

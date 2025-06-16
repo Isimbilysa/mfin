@@ -7,6 +7,8 @@ import { BinCardsComponent } from './bin-cards/bin-cards.component';
 import { BinCardCreateComponent } from './bin-cards/bin-card-create/bin-card-create.component';
 import { StockRegistrationComponent } from './stock-registration/stock-registration.component';
 import { StockRequisitionComponent } from './stock-requisition/stock-requisition.component';
+import { StockDetailsComponent } from './stock-details/stock-details.component';
+import { LegacyStockComponent } from './legacy-stock/legacy-stock.component';
 
 @NgModule({
   declarations: [
@@ -15,6 +17,8 @@ import { StockRequisitionComponent } from './stock-requisition/stock-requisition
     BinCardCreateComponent,
     StockRegistrationComponent,
     StockRequisitionComponent,
+    StockDetailsComponent,
+    LegacyStockComponent
   ],
   imports: [
     CommonModule,
@@ -22,6 +26,10 @@ import { StockRequisitionComponent } from './stock-requisition/stock-requisition
       {
         path: 'items',
         component: StockComponent,
+      },
+      {
+        path:'items/details',
+        component: StockDetailsComponent
       },
       {
         path: 'bin-cards',
@@ -39,6 +47,10 @@ import { StockRequisitionComponent } from './stock-requisition/stock-requisition
         path: 'stock-requisition',
         component: StockRequisitionComponent,
       },
+      {
+        path:'legacy-stock',
+        component: LegacyStockComponent
+      }
     ]),
     IfmisLibsModule,
   ],
