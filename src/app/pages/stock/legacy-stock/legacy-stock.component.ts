@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-legacy-stock',
@@ -6,7 +7,7 @@ import { Component } from '@angular/core';
   styleUrl: './legacy-stock.component.scss'
 })
 export class LegacyStockComponent {
-
+constructor(private router: Router) {}
   breadcrumbItems = [
     { label: 'Dashboard', url: '/' },
     { label: 'Legacy Stock', url: '/stock/legacy-stock' }
@@ -22,4 +23,7 @@ export class LegacyStockComponent {
   ];
   legacyStockActions = [
     { label: 'View', icon: 'pi pi-eye', action: 'view' },]
+    addLegacyStock(){
+      this.router.navigate(['/stock/legacy-stock/add']);
+    }
 }

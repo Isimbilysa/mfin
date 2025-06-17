@@ -9,6 +9,8 @@ import { StockRegistrationComponent } from './stock-registration/stock-registrat
 import { StockRequisitionComponent } from './stock-requisition/stock-requisition.component';
 import { StockDetailsComponent } from './stock-details/stock-details.component';
 import { LegacyStockComponent } from './legacy-stock/legacy-stock.component';
+import { StockRegistrationDetailsComponent } from './stock-registration/stock-registration-details/stock-registration-details.component';
+import { StockItemDetailsComponent } from './stock-registration/stock-item-details/stock-item-details.component';
 
 @NgModule({
   declarations: [
@@ -18,7 +20,9 @@ import { LegacyStockComponent } from './legacy-stock/legacy-stock.component';
     StockRegistrationComponent,
     StockRequisitionComponent,
     StockDetailsComponent,
-    LegacyStockComponent
+    LegacyStockComponent,
+    StockRegistrationDetailsComponent,
+    StockItemDetailsComponent,
   ],
   imports: [
     CommonModule,
@@ -42,6 +46,14 @@ import { LegacyStockComponent } from './legacy-stock/legacy-stock.component';
       {
         path: 'stock-registration',
         component: StockRegistrationComponent,
+      },
+      {
+        path: 'stock-registration/details',
+        component: StockRegistrationDetailsComponent,
+      },
+      {
+        path: 'stock-registration/details/item-details',
+        component: StockItemDetailsComponent
       },
       {
         path: 'stock-requisition',

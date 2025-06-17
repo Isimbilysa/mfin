@@ -3,6 +3,6 @@
     <div class="card-body">
         <h4>STOCK ITEM REGISTRATION</h4>
         <lib-ifmis-search-input></lib-ifmis-search-input>
-        <lib-ifmis-table [columns]="stockRegistrationColumns" [actions]="stockRegistrationActions"></lib-ifmis-table>
+        <lib-ifmis-table [columns]="stockRegistrationColumns" [actions]="stockRegistrationActions" [items]="stockRegistrationItems" (actionClicked)="onActionClicked($event)"></lib-ifmis-table>
     </div>
 </div>

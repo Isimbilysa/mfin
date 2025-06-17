@@ -1,0 +1,69 @@
+<lib-ifmis-bread-crumb [items]="stockItemDetailsBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="card flex-fill shadow-sm mt-3">
+  <div class="card-body">
+    <h4 class="fw-bold mb-3">Department Information</h4>
+    
+    <table class="table table-borderless">
+      <tbody>
+        <tr>
+          <th style="width: 180px;">Department Number:</th>
+          <td class="text-primary"></td>
+          <th style="width: 180px;">Cost Center Code:</th>
+          <td class="text-primary"></td>
+          <th style="width: 180px;">Email Address:</th>
+          <td class="text-primary"></td>
+        </tr>
+        <tr>
+          <th>Department Name:</th>
+          <td class="text-primary"></td>
+          <th>Head of Department / Unit:</th>
+          <td class="text-primary"></td>
+          <th>Description:</th>
+          <td class="text-primary"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card shadow-sm mt-3">
+  <div class="card-body">
+    <div class ="row">
+    <div class="col-md-4">
+      <lib-ifmis-form-input [label]="'Delivery Package Size'" [type]="'number'"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-4">
+      <lib-ifmis-form-input [label]="'Select warehouse'" [type]="'text'"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-4">
+      <lib-ifmis-form-input [label]="'Select unit of measure'" [type]="'text'" [required]="true"></lib-ifmis-form-input>
+    </div>
+  </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4">
+      <lib-ifmis-form-input [label]="'Bin Card'" [required]="true"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-4">
+      <lib-ifmis-form-input [label]="'Bin Card Name'" [required]="true"></lib-ifmis-form-input>
+    </div>
+    <div class="col-md-4">
+      <lib-ifmis-form-input [label]="'Bin Card Alias Name'" [required]="true"></lib-ifmis-form-input>
+    </div>
+  </div>
+
+
+  <!-- <div class="form-actions mt-4">
+   <lib-ifmis-button [label]="'Submit'" [buttonClass]="'btn btn-primary ml-2'"></lib-ifmis-button>
+   <lib-ifmis-button [label]="'Back'" [buttonClass]="'btn btn-secondary ml-2'" ></lib-ifmis-button>
+  </div> -->
+</div>
+<div class="card flex-fill shadow-sm mt-3">
+  <div class="card-body">
+    <h4 class="fw-bold mb-3">Stock Registration Items</h4>
+    <lib-ifmis-table
+      [columns]="stockItemsColumns"
+      [actions]="stockItemsActions"
+      [items]="stockItems"
+    ></lib-ifmis-table>
+  </div>
+</div>
