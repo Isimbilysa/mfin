@@ -28,7 +28,9 @@ export class LoginComponent implements OnInit, OnDestroy {
   principal: PrincipalDto | undefined;
   token: AccessTokenResponseDto | undefined;
   usernameExist: boolean = false;
-  serviceName : string | undefined = `${environment.applicationName}`
+  username: string | undefined;
+
+  serviceName: string = `${environment.applicationName}`
 
   defaultAuth: any = {
     username: '',
@@ -113,10 +115,14 @@ export class LoginComponent implements OnInit, OnDestroy {
     const loginSubscr = this.authService
       .login(this.f.username.value, this.f.password.value)
       .pipe(first())
-      .subscribe((user) => {
-        console.log("Final test: ", user)
-        if (user) {
-          this.showModal(user.dto, user.token)
+      .subscribe((token) => {
+        if (token) {
+          let uName:any=this.f.username;
+          if(token.resetPassword){
+            this.showResetPasswordModal(token);
+          }else{
+            this.showModal((uName as string), token)
+          }
           // this.router.navigate([this.returnUrl]);
         } else {
           this.hasError = true;
@@ -129,17 +135,27 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.unsubscribe.forEach((sb) => sb.unsubscribe());
   }
 
-  showModal(principal: PrincipalDto, token: AccessTokenResponseDto | undefined) {
+  showModal(username:string, token: AccessTokenResponseDto | undefined) {
     const modal = document.getElementById('otpModal');
     if (modal) {
-      this.principal = principal;
+      this.username = username;
       this.token = token;
       const modalInstance = new Modal(modal);
       modalInstance.show();
     }
   }
 
-  showSecurityTipModal(){
+
+  showResetPasswordModal(token: AccessTokenResponseDto | undefined) {
+    const modal = document.getElementById('resetPasswordModal');
+    if (modal) {
+      this.token = token;
+      const modalInstance = new Modal(modal);
+      modalInstance.show();
+    }
+  }
+
+  showSecurityTipModal() {
     const modal = document.getElementById('securityTipsModal');
     if (modal) {
       const modalInstance = new Modal(modal);
@@ -147,7 +163,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
   }
 
-  showPasswordRecoveryTipModal(){
+  showPasswordRecoveryTipModal() {
     const modal = document.getElementById('passwordRecoveryTipsModal');
     if (modal) {
       const modalInstance = new Modal(modal);
@@ -155,7 +171,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
   }
 
-  showForgotPasswordModal(){
+  showForgotPasswordModal() {
     const modal = document.getElementById('forgotPasswordModal');
     if (modal) {
       const modalInstance = new Modal(modal);
@@ -163,5 +179,8 @@ export class LoginComponent implements OnInit, OnDestroy {
     }
   }
 
-
+  isFieldInvalid(fieldName: string): boolean {
+    const field = this.loginForm.get(fieldName);
+    return field ? (field.invalid && (field.dirty || field.touched)) : false;
+  }
 }

@@ -37,10 +37,8 @@
       </span>
       <div class="overflow-hidden flex-grow-1">
         <input class="form-control bg-transparent" type="text" name="username" placeholder="username"
-          formControlName="username" autocomplete="off" [ngClass]="{
-          'is-invalid': loginForm.controls['username'].invalid,
-          'is-valid': loginForm.controls['username'].valid
-        }" />
+          formControlName="username" autocomplete="off"
+          [ngClass]="{ 'is-invalid': isFieldInvalid('username'),'is-valid': !isFieldInvalid('username')}" />
       </div>
     </div>
   </div>
@@ -59,10 +57,8 @@
       </span>
       <div class="overflow-hidden flex-grow-1">
         <input class="form-control bg-transparent" type="password" name="password" autocomplete="off"
-          placeholder="Password" formControlName="password" [ngClass]="{
-        'is-invalid': loginForm.controls['password'].invalid,
-        'is-valid': loginForm.controls['password'].valid
-      }" />
+          placeholder="Password" formControlName="password"
+          [ngClass]="{ 'is-invalid': isFieldInvalid('password'),'is-valid': !isFieldInvalid('password')}" />
       </div>
     </div>
   </div>
@@ -163,7 +159,7 @@
 <!--end::Form-->
 
 <ng-template #formError let-control="control" let-message="message" let-validation="validation">
-  <ng-container *ngIf="control.hasError(validation) && (control.dirty || control.touched)">
+  <ng-container *ngIf="control?.hasError(validation) && (control.dirty || control.touched)">
     <div class="fv-plugins-message-container">
       <span role="alert">
         {{ message }}
@@ -172,7 +168,7 @@
   </ng-container>
 </ng-template>
 
-<app-otp [principal]="principal" [token]="token"></app-otp>
+<app-otp [token]="token"></app-otp>
 
 <!-- Adding Security Tip App Module component -->
 <app-security-tips></app-security-tips>
@@ -181,3 +177,7 @@
 <app-password-recovery-tips></app-password-recovery-tips>
 
 <app-forgot-password></app-forgot-password>
+
+<app-reset-password [token]="token" ></app-reset-password>
+
+<app-alert #alert></app-alert>

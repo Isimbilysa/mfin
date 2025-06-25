@@ -18,6 +18,10 @@ import { UserPreferenceDto } from 'src/app/common/dto/user-preference-dto';
 import { UserCostCenterView } from 'src/app/common/view/user-cost-center-view';
 import { FiscalYearView } from 'src/app/common/view/fiscal-year-view';
 import { PasswordResetDto } from 'src/app/common/dto/password-reset-dto';
+import {GenerateOtpDto} from "../../../common/dto/generate-otp-dto";
+import { PasswordRecoveryTriggerDto } from 'src/app/common/dto/password-recovery-trigger-dto';
+import { ResetPasswordDto } from 'src/app/common/dto/reset-password-dto';
+import { EmployeeDto } from 'src/app/common/dto/employee-dto';
 
 export type UserType = UserPrincipalDto | undefined;
 
@@ -140,7 +144,7 @@ export class AuthService implements OnDestroy {
     this.unsubscribe.push(subscr);
   }
 
-  login(username: string, password: string): Observable<{ dto: PrincipalDto; token: AccessTokenResponseDto } | undefined> {
+  login(username: string, password: string): Observable< AccessTokenResponseDto  | undefined> {
     this.isLoadingSubject.next(true);
 
     return this.authHttpService.login(username, password).pipe(
@@ -153,14 +157,14 @@ export class AuthService implements OnDestroy {
         // console.log("Phase 1:1:", accessTokenResponseDto.accessToken);
         return accessTokenResponseDto;
       }),
-      switchMap((accessTokenResponseDto) =>
-        this.authHttpService.getPrincipalDto(username, accessTokenResponseDto.accessToken.toString()).pipe(
-          map((principalDto) => ({
-            dto: principalDto,
-            token: accessTokenResponseDto,
-          }))
-        )
-      ),
+      // switchMap((accessTokenResponseDto) =>
+      //   this.authHttpService.getPrincipalDto(username, accessTokenResponseDto.accessToken.toString()).pipe(
+      //     map((principalDto) => ({
+      //       dto: principalDto,
+      //       token: accessTokenResponseDto,
+      //     }))
+      //   )
+      // ),
       catchError((err) => {
         console.error('Error during login:', err);
         return of(undefined);
@@ -193,6 +197,38 @@ export class AuthService implements OnDestroy {
     });
   }
 
+  generateOtp(dto:GenerateOtpDto, token: string) {
+    this.authHttpService.generateOtp(dto, token).subscribe()
+  }
+
+  triggerPasswordRecovery(dto:PasswordRecoveryTriggerDto): Observable<Response| undefined> {
+    this.isLoadingSubject.next(true);
+    return this.authHttpService.triggerPasswordRecovery(dto).pipe(
+      map((response: Response) => {
+        return response;
+      }),
+      catchError((err) => {
+        console.error('Error during password recovery:', err);
+        return of(undefined);
+      }),
+      finalize(() => this.isLoadingSubject.next(false))
+    );
+  }
+
+  recoverPasswordRecovery(dto: ResetPasswordDto, token: string|undefined): Observable<Response| undefined> {
+    this.isLoadingSubject.next(true);
+    return this.authHttpService.recoverPasswordRecovery(dto, token).pipe(
+      map((response: Response) => {
+        return response;
+      }),
+      catchError((err) => {
+        console.error('Error during password recovery:', err);
+        return of(undefined);
+      }),
+      finalize(() => this.isLoadingSubject.next(false))
+    );
+  }
+
   getAndSendOtpViaEmail(principal: PrincipalDto, token: string) {
     this.authHttpService.generateVerificationCodeWithEmail(principal, token).subscribe();
   }
@@ -204,13 +240,11 @@ export class AuthService implements OnDestroy {
   submitVerificationCode(verificationDto: VerificationCodeDto, accessToken: AccessTokenResponseDto): Observable<UserType> {
     return this.authHttpService.submitVerificationCode(verificationDto, accessToken.accessToken.toString()).pipe(
       map((resp: Response) => {
-        console.log(resp);
-        const result = this.setAuthFromLocalStorage(accessToken);
+        const result = this.setAuthFromLocalStorage(resp.result);
         return result;
       }),
       switchMap(() => this.getUserByToken()),
       catchError((err) => {
-        console.error('err', err);
         return of(undefined);
       }),
       finalize(() => this.isLoadingSubject.next(false))
@@ -238,7 +272,7 @@ export class AuthService implements OnDestroy {
           return this.findUserPreference(user).pipe(
             map(() => user)
           );
-          
+
         } else {
           this.logout();
           return of(undefined);
@@ -249,7 +283,7 @@ export class AuthService implements OnDestroy {
   }
 
 
-  
+
   getPrincipalUserById(username: string): Observable<PrincipalDto | undefined> {
     const auth = this.getAuthFromLocalStorage();
 
@@ -284,6 +318,25 @@ export class AuthService implements OnDestroy {
       return true;
     }
     return false;
+  }
+
+  setPrincipalFromLocalStorage(principal: PrincipalDto) {
+    localStorage.setItem("currentPrincipal", JSON.stringify(principal));
+  }
+
+  getPrincipalFromLocalStorage(): PrincipalDto | undefined {
+    try {
+      const lsValue = localStorage.getItem("currentPrincipal");
+      console.log(lsValue,"LSVALUE");
+      if (!lsValue) {
+        return undefined;
+      }
+      const principalData = JSON.parse(lsValue);
+      return this.genericDeserializer.deserializeJson(principalData, PrincipalDto);
+    } catch (error) {
+      console.error(error);
+      return undefined;
+    }
   }
 
   private getAuthFromLocalStorage(): AccessTokenResponseDto | undefined {
@@ -390,11 +443,11 @@ export class AuthService implements OnDestroy {
 
   getAllActiveFiscalYear(): Observable<FiscalYearView[] | undefined> {
     const auth = this.getAuthFromLocalStorage();
-  
+
     if (!auth || !auth.accessToken) {
       return of(undefined);
     }
-  
+
     return this.principalService.getAllActiveFiscalYears(auth.accessToken.toString()).pipe(
       map((response: Response | undefined) => {
         if (!response || !response.result) {
@@ -410,14 +463,14 @@ export class AuthService implements OnDestroy {
       })
     );
   }
-  
+
   getAllCostCenterByUserId(userId: String): Observable<UserCostCenterView[] | undefined> {
     const auth = this.getAuthFromLocalStorage();
-  
+
     if (!auth || !auth.accessToken) {
       return of(undefined);
     }
-  
+
     return this.principalService.getCostCentersByUsedId(userId , auth.accessToken.toString()).pipe(
       map((response: Response | undefined) => {
         if (!response || !response.result) {
@@ -457,7 +510,40 @@ export class AuthService implements OnDestroy {
     }
     return this.authHttpService.recoverUserPassword(passwordReset , auth.accessToken.toString());
   }
-  
+
+  getPrincipalFromLdap(username: string): Observable<EmployeeDto | undefined> {
+
+    return this.authHttpService.getPrincipalFromLdap(username).pipe(
+      map(response => {
+        if (response && response.result) {
+          return this.genericDeserializer.deserializeJson(response.result, EmployeeDto);
+        } else {
+          return undefined;
+        }
+      }),
+      catchError(error => {
+        console.error('Error fetching Information:', error);
+        return of(undefined);
+      })
+    )
+  }
+
+  createPrincipal(principal: PrincipalDto): Observable<Response | undefined> {
+    return this.authHttpService.createPrincipalFromLdpView(principal).pipe(
+      map((response: Response | undefined) => {
+        if (response && response.result) {
+          return response;
+        } else {
+          return undefined;
+        }
+      }),
+      catchError((error) => {
+        console.error('Error creating principal:', error);
+        return of(undefined);
+      })
+    );
+  }
+
   ngOnDestroy() {
     this.unsubscribe.forEach((sb) => sb.unsubscribe());
   }

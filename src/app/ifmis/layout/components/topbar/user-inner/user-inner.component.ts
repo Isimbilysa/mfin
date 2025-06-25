@@ -1,5 +1,5 @@
 import { AfterViewInit, ChangeDetectorRef, Component, HostBinding, OnDestroy, OnInit, Renderer2, TemplateRef, ViewChild } from '@angular/core';
-import { BehaviorSubject, map, Observable, } from 'rxjs';
+import { BehaviorSubject, catchError, map, Observable, of, } from 'rxjs';
 import { AuthService, UserType } from '../../../../../modules/auth';
 import { NgForm, Validators } from '@angular/forms';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
@@ -17,6 +17,8 @@ import { environment } from 'src/environments/environment';
 import { EPreferenceType } from 'src/app/common/utils/epreference-type';
 import { PasswordResetDto } from 'src/app/common/dto/password-reset-dto';
 import { PrincipalService } from 'src/app/pages/profile/services/principal.service';
+import { ErrorExtractUtil } from 'src/app/common/utils/error-extract/error-extract-util';
+import { IUIAlert } from 'src/app/common/utils/alerts/i-ui-alert';
 
 @Component({
   selector: 'app-user-inner',
@@ -69,6 +71,7 @@ export class UserInnerComponent implements OnInit, AfterViewInit, OnDestroy {
   currentUserPreferences: UserPreferenceDto[] | undefined = [];
 
   currentUser: PrincipalDto = new PrincipalDto();
+  private errorExtractUtil: ErrorExtractUtil = new ErrorExtractUtil();
 
   constructor(
     private auth: AuthService,
@@ -76,6 +79,7 @@ export class UserInnerComponent implements OnInit, AfterViewInit, OnDestroy {
     private modalService: NgbModal,
     private cdr: ChangeDetectorRef,
     private systemService: SystemService,
+    private principalService: PrincipalService
   ) {
   }
 
@@ -112,19 +116,31 @@ export class UserInnerComponent implements OnInit, AfterViewInit, OnDestroy {
       },
     });
 
-    // if (!this.currentPreferenceFY){
-    //   this.allowedToCreatePreferenceFY = true;
-    //   console.log(this.currentPreferenceFY)
-    // }
 
-    // if (!this.currentPreferenceBA)
-    //   this.allowedToCreatePreferenceBA = true;
+    if (this.auth.currentUserValue && this.auth.currentUserAccessTokenValue) {
+      this.principalService.getCostCentersByUsedId(this.auth.currentUserValue?.username, this.auth.currentUserAccessTokenValue?.accessToken).subscribe(resp => {
+        this.budgetAgencyOptions = this.genericDeserializer.deserializeJsonArray(resp.result, UserCostCenterView);
+        this.cdr.detectChanges();
+      });
+    }
 
-    if (this.auth.currentUserBudgetAgenciesValue)
-      this.budgetAgencyOptions = this.auth.currentUserBudgetAgenciesValue;
+    if (this.auth.currentUserAccessTokenValue) {
+      this.principalService.getAllActiveFiscalYears(this.auth.currentUserAccessTokenValue?.accessToken).subscribe(resp => {
+        this.fiscalYearOptions = this.genericDeserializer.deserializeJsonArray(resp.result, FiscalYearView);
+        this.fiscalYearOptions.sort((a, b) =>
+          (b.name.toString() ?? '').localeCompare(a.name.toString() ?? '')
+        );
+        this.cdr.detectChanges();
+      });
+    }
 
-    if (this.auth.currentActiveFiscalYearValue)
-      this.fiscalYearOptions = this.auth.currentActiveFiscalYearValue;
+
+
+    // if (this.auth.currentActiveFiscalYearValue)
+    //   this.fiscalYearOptions = this.auth.currentActiveFiscalYearValue;
+
+
+
     this.cdr.detectChanges();
   }
 
