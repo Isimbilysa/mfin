@@ -1,16 +1,16 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { StockComponent } from './stock.component';
-import { IfmisLibsModule } from '@ifmis/ifmis-libs';
-import { BinCardsComponent } from './bin-cards/bin-cards.component';
+import { SharedModule } from 'src/app/ifmis/shared/shared.module';
 import { BinCardCreateComponent } from './bin-cards/bin-card-create/bin-card-create.component';
+import { BinCardsComponent } from './bin-cards/bin-cards.component';
+import { LegacyStockComponent } from './legacy-stock/legacy-stock.component';
+import { StockDetailsComponent } from './stock-details/stock-details.component';
+import { StockItemDetailsComponent } from './stock-registration/stock-item-details/stock-item-details.component';
+import { StockRegistrationDetailsComponent } from './stock-registration/stock-registration-details/stock-registration-details.component';
 import { StockRegistrationComponent } from './stock-registration/stock-registration.component';
 import { StockRequisitionComponent } from './stock-requisition/stock-requisition.component';
-import { StockDetailsComponent } from './stock-details/stock-details.component';
-import { LegacyStockComponent } from './legacy-stock/legacy-stock.component';
-import { StockRegistrationDetailsComponent } from './stock-registration/stock-registration-details/stock-registration-details.component';
-import { StockItemDetailsComponent } from './stock-registration/stock-item-details/stock-item-details.component';
+import { StockComponent } from './stock.component';
 
 @NgModule({
   declarations: [
@@ -32,7 +32,7 @@ import { StockItemDetailsComponent } from './stock-registration/stock-item-detai
         component: StockComponent,
       },
       {
-        path:'items/details',
+        path: 'items/details',
         component: StockDetailsComponent
       },
       {
@@ -60,11 +60,11 @@ import { StockItemDetailsComponent } from './stock-registration/stock-item-detai
         component: StockRequisitionComponent,
       },
       {
-        path:'legacy-stock',
+        path: 'legacy-stock',
         component: LegacyStockComponent
       }
     ]),
-    IfmisLibsModule,
+    SharedModule,
   ],
 })
-export class StockModule {}
+export class StockModule { }

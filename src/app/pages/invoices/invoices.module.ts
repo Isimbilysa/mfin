@@ -1,8 +1,8 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { SharedModule } from 'src/app/ifmis/shared/shared.module';
 import { InvoiceListComponent } from './invoice-list/invoice-list.component';
-import { IfmisLibsModule } from '@ifmis/ifmis-libs';
 
 
 
@@ -17,7 +17,7 @@ import { IfmisLibsModule } from '@ifmis/ifmis-libs';
        
       }
     ]),
-    IfmisLibsModule
+    SharedModule
   ]
 })
 export class InvoicesModule { }

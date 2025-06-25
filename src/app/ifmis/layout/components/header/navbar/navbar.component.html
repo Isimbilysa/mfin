@@ -47,10 +47,12 @@
   <!--begin::Menu wrapper-->
   <div class="cursor-pointer symbol" [ngClass]="userAvatarClass" data-ifmis-menu-trigger="{default: 'click'}"
     data-ifmis-menu-attach="parent" data-ifmis-menu-placement="bottom-end">
-    <img [ngClass]="userAvatarImageClass" src="./assets/media/avatars/blank.png" />
+    <img [ngClass]="userAvatarImageClass" [src]="isLoading ? imageSrc: imageSrc" />
   </div>
   <app-user-inner data-ifmis-menu='true'></app-user-inner>
   <!--end::Menu wrapper-->
 </div>
 <!--end::User menu-->
 <!--end::Header menu toggle-->
+
+<app-alert #alert></app-alert>

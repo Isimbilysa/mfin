@@ -1,15 +1,15 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { DepartmentComponent } from './department/department.component';
-import { IfmisLibsModule } from '@ifmis/ifmis-libs';
+import { SharedModule } from 'src/app/ifmis/shared/shared.module';
+import { AssignItemsComponent } from './cost-center/assign-items/assign-items.component';
+import { CostCenterComponent } from './cost-center/cost-center.component';
 import { DepartmentCreateComponent } from './department/department-create/department-create.component';
+import { DepartmentDetailsComponent } from './department/department-details/department-details.component';
+import { DepartmentComponent } from './department/department.component';
 import { EmployeeComponent } from './employee/employee.component';
 import { ItemUnitsComponent } from './item-units/item-units.component';
 import { ItemsUnitsCreateComponent } from './item-units/items-units-create/items-units-create.component';
-import { CostCenterComponent } from './cost-center/cost-center.component';
-import { DepartmentDetailsComponent } from './department/department-details/department-details.component';
-import { AssignItemsComponent } from './cost-center/assign-items/assign-items.component';
 
 @NgModule({
   declarations: [
@@ -35,7 +35,7 @@ import { AssignItemsComponent } from './cost-center/assign-items/assign-items.co
       { path: 'cost-center/assign-items', component: AssignItemsComponent },
 
     ]),
-    IfmisLibsModule,
+    SharedModule,
   ],
 })
 export class AdministrativeModule {}

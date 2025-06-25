@@ -5,17 +5,20 @@ import { ProfileRoutingModule } from './profile-routing.module';
 import { ProfileComponent } from './profile.component';
 import { SharedModule } from "../../ifmis/shared/shared.module";
 import { AlertModule } from 'src/app/shared/components/alert/alert.module';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 
 @NgModule({
   declarations: [
     ProfileComponent,
   ],
   imports: [
-    CommonModule,
+   CommonModule,
     ProfileRoutingModule,
     InlineSVGModule,
     SharedModule,
-    AlertModule
+    AlertModule,
+    FormsModule,
+    ReactiveFormsModule,
   ],
 })
-export class ProfileModule {}
+export class ProfileModule { }
