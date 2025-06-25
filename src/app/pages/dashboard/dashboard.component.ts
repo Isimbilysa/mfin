@@ -1,13 +1,8 @@
-import { HttpClient } from '@angular/common/http';
-import { ChangeDetectorRef, Component, OnInit, ViewChild } from '@angular/core';
-import { AccessTokenResponseDto } from 'src/app/common/dto/access-token-response-dto';
+import { Component, OnInit, ViewChild } from '@angular/core';
+import { BreadCrumbItem } from '@ifmis/ifmis-libs';
 import { UserCostCenterView } from 'src/app/common/view/user-cost-center-view';
-import { ModalConfig, ModalComponent, PageLink, PageInfoService } from 'src/app/ifmis/layout';
-import { AuthService } from 'src/app/modules/auth';
-import { LoaderService } from 'src/app/shared/service/loader.service';
-import { GenericDeserializer } from 'src/app/common/utils/generic-deserializer';
+import { ModalConfig, ModalComponent } from 'src/app/ifmis/layout';
 import { AlertComponent } from 'src/app/shared/components/alert/alert.component';
-import { CurrencyFormatterUtil } from 'src/app/common/utils/currency-formatter-util';
 
 @Component({
   selector: 'app-dashboard',
@@ -15,12 +10,9 @@ import { CurrencyFormatterUtil } from 'src/app/common/utils/currency-formatter-u
   styleUrls: ['./dashboard.component.scss'],
 })
 export class DashboardComponent implements OnInit {
-
-  private genericDeserializer: GenericDeserializer = new GenericDeserializer();
-
   isLoading = true;
   isFetchingValuerPerformanceLoading = true;
-  valuePerfomanceData : any
+  valuePerfomanceData: any
   userCostCenterView: UserCostCenterView | undefined;
 
   @ViewChild('alert') alert!: AlertComponent;
@@ -32,19 +24,8 @@ export class DashboardComponent implements OnInit {
   };
   @ViewChild('modal') private modalComponent: ModalComponent;
 
-  links: Array<PageLink> = [{
-        title: 'Dashboard',
-        path: '/',
-        isActive: true,
-      }];
 
-  constructor(
-    private http: HttpClient,
-    private currencyFormatter: CurrencyFormatterUtil,
-    private auth: AuthService,
-    private pageInfo: PageInfoService,
-    private cdr :ChangeDetectorRef
-  ) { }
+  constructor() { }
 
   async openModal() {
     return await this.modalComponent.open();
@@ -63,19 +44,20 @@ export class DashboardComponent implements OnInit {
     maintainAspectRatio: false
   };
 
+  /**
+   * The breadcrumb
+   */
+  breadcrumb: Array<BreadCrumbItem> = [
+    { label: 'Dashboard', url: '/' },
+    { label: 'Stock Management Service' },
+  ];
+
   ngOnInit() {
-    this.pageInfo.updateTitle('Dashboard');
-    this.pageInfo.updateBreadcrumbs(this.links);
 
-    this.valuePerfomanceData = undefined
-    this.userCostCenterView = this.auth.currentBudgetAgencyValue;
-    // console.log("check here :: user cost center view:: ", this.userCostCenterView)
-    this.fetchStatisticsData();
+
   }
 
-  fetchStatisticsData() {
-    this.isLoading = true;
-  }
+
 
   callNotificationAlert(alertType: string, alertMessage: string): void {
     setTimeout(() => {
@@ -98,9 +80,5 @@ export class DashboardComponent implements OnInit {
     var uniqueTextArray = Array.from(new Set(textArray));
     var text = uniqueTextArray.join('\n');
     return text;
-  }
-
-  currencyConverterRWF(amount: string | null | undefined | Number): string | null {
-    return this.currencyFormatter.formatToUi(Number(amount));
   }
 }
