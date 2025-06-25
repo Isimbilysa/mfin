@@ -10,4 +10,7 @@ export class BinCardCreateComponent {
 breadCrumbItems = [
   { label: 'Dashboard', url: '/' }, 
   { label: 'Create Bin Card', url: '/stock/bin-cards/create' },]
+  onBack() {
+    window.history.back();
+  }
 }

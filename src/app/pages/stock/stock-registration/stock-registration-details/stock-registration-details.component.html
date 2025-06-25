@@ -1,0 +1,44 @@
+<lib-ifmis-bread-crumb [items]="StockRegistrationBreadCrumb"></lib-ifmis-bread-crumb>
+<!-- Department Information Card -->
+<div class="card flex-fill shadow-sm mt-3">
+  <div class="card-body">
+    <h4 class="fw-bold mb-3">Department Information</h4>
+    
+    <table class="table table-borderless">
+      <tbody>
+      
+        <tr>
+          <th>Delivery Note Number:</th>
+          <td class="text-primary"></td>
+          <th>Supplier Name:</th>
+          <td class="text-primary"></td>
+          <th>Receipt Note Date:</th>
+          <td class="text-primary"></td>
+        </tr>
+          <tr>
+          <th style="width: 180px;">Delivery Date:</th>
+          <td class="text-primary"></td>
+          <th style="width: 180px;">Supplier TIN:</th>
+          <td class="text-primary"></td>
+          <th style="width: 180px;">Registration Status:</th>
+          <td class="text-primary"></td>
+        </tr>
+        <tr>
+          <th >Delivery Amount:</th>
+          <td class="text-primary"></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card flex-fill shadow-sm mt-3">
+  <div class="card-body">
+    <h4 class="fw-bold mb-3">Stock Registration Items</h4>
+    <lib-ifmis-table
+      [columns]="stockRegistrationColumns"
+      [actions]="stockRegistrationActions"
+      [items]="stockRegistrationItems"
+      (actionClicked)="onActionClicked($event)"
+    ></lib-ifmis-table>
+  </div>
+</div>

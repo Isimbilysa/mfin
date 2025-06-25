@@ -1,0 +1,42 @@
+<lib-ifmis-bread-crumb [items]="assignItemsBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="role-selector-container">
+  <div class="card card-body">
+    <h3 style="margin-bottom: 16px;">Available Roles</h3>
+    <div class="role-list">
+      <label *ngFor="let role of availableRoles">
+        <input
+          type="checkbox"
+          [checked]="selectedAvailable.includes(role)"
+          (change)="toggleSelection(role, 'available')"
+          style="width: 40px; border-left: solid hsl(0, 0%, 100%) 2px; background-color: #62a8d1 !important;"
+        />
+        {{ role }}
+      </label>
+    </div>
+  </div>
+
+  <div style="display: flex; flex-direction: column; gap: 4px; align-items: center; justify-items: center; height: 100%; margin-top: 16px;">
+    <button (click)="moveToAssigned()" class="btn btn-secondary"><i class="fas fa-arrow-right"></i></button>
+    <button (click)="moveToAvailable()" class="btn btn-secondary"><i class="fas fa-arrow-left"></i></button>
+  </div>
+
+  <div class="card card-body">
+    <h3 style="margin-bottom: 16px;">Assigned Roles</h3>
+    <div class="role-list">
+      <label *ngFor="let role of assignedRoles">
+        <input
+          type="checkbox"
+          [checked]="selectedAssigned.includes(role)"
+          (change)="toggleSelection(role, 'assigned')"
+          style="width: 40px; border-left: solid hsl(0, 0%, 100%) 2px; background-color: #62a8d1 !important;"
+        />
+        {{ role }}
+      </label>
+    </div>
+  </div>
+</div>
+
+<div class="action-buttons">
+  <button class="btn btn-primary" (click)="saveChanges()">SAVE</button>
+  <button class="btn btn-secondary" (click)="cancelChanges()">CANCEL</button>
+</div>

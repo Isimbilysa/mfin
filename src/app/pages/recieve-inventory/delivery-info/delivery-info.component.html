@@ -1,0 +1,37 @@
+<lib-ifmis-bread-crumb [items]="breadCrumbItems"></lib-ifmis-bread-crumb>
+<div class="card flex-fill shadow-sm mt-3">
+  <div class="card-body">
+    <h4 class="fw-bold mb-3">Delivery Note Details</h4>
+    
+    <table class="table table-borderless">
+      <tbody>
+        <tr>
+          <th style="width: 180px;">Delivery Note No:</th>
+          <td class="text-primary"></td>
+          <th style="width: 180px;">Supplier ID:</th>
+          <td class="text-primary"></td>
+          <th style="width: 180px;">Current stage:</th>
+          <td class="text-primary"></td>
+        </tr>
+        <tr>
+          <th>Purchase Order No:</th>
+          <td class="text-primary"></td>
+          <th>Delivery Amount:</th>
+          <td class="text-primary"></td>
+          <th>Status:</th>
+          <td class="text-primary"></td>
+        </tr>
+        <tr>
+          <th>Comment:</th>
+          <td class="text-primary"></td>    
+          </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="card flex-fill shadow-sm mt-3">
+  <div class="card-body">
+    <h4 class="fw-bold mb-3">Delivery Items</h4>
+    <lib-ifmis-table [columns]="deliveryInfoColumns"></lib-ifmis-table>
+  </div>
+</div>

@@ -1,1 +1,8 @@
-<p>stock-registration works!</p>
+<lib-ifmis-bread-crumb [items]="stockRegistrationBreadCrumb"></lib-ifmis-bread-crumb>
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4>STOCK ITEM REGISTRATION</h4>
+        <lib-ifmis-search-input></lib-ifmis-search-input>
+        <lib-ifmis-table [columns]="stockRegistrationColumns" [actions]="stockRegistrationActions" [items]="stockRegistrationItems" (actionClicked)="onActionClicked($event)"></lib-ifmis-table>
+    </div>
+</div>

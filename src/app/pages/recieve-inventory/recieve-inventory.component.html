@@ -5,6 +5,8 @@
     <lib-ifmis-table
  [columns]="deliveryNoteColumns"
  [actions]="deliveryNoteActions"
+ [items]="deliveryNotes"
+ (actionClicked)="onActionClicked($event)"
 ></lib-ifmis-table>
   </div>
 </div>
