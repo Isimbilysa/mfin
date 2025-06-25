@@ -6,6 +6,7 @@ import { ModalsModule } from 'src/app/ifmis/layout/core/modals/modals.module';
 import { NgChartsModule } from 'ng2-charts';
 import { SpinnerModule } from 'src/app/shared/components/spinner/spinner.module';
 import { AlertModule } from 'src/app/shared/components/alert/alert.module';
+import { SharedModule } from 'src/app/ifmis/shared/shared.module';
 @NgModule({
   declarations: [DashboardComponent],
   imports: [
@@ -19,6 +20,7 @@ import { AlertModule } from 'src/app/shared/components/alert/alert.module';
     ModalsModule,
     NgChartsModule,
     SpinnerModule,
+    SharedModule,
     AlertModule
   ],
 })

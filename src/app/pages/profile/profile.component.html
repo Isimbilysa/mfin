@@ -9,21 +9,10 @@
             <div class="col-12 col-lg-4">
                 <div class="card border" style="height: 100%; border-radius: 10px 0 0 10px;">
                     <div class="card-body text-center">
-                        <!-- Profile Picture with Edit Icon -->
-                        <div class="position-relative d-inline-block">
-                            <!-- Profile Picture -->
-                            <img alt="Profile Picture" src="./assets/media/avatars/blank.png" class="rounded-circle"
-                                style="width: 150px; height: 150px; object-fit: cover; border: 2px solid #ddd;" />
-                            <!-- Edit Icon -->
-                            <button type="button" class="btn-light btn-sm position-absolute bottom-0 translate-middle"
-                                style="border-radius: 50%; margin-left: -15px;">
-                                <i class="ki-duotone ki-pencil fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                            </button>
-                        </div>
-
+                        <!-- Profile Picture -->
+                        <lib-ifmis-image-preview [imageSrc]=" imageSrc" [isLoading]="isLoading"
+                            (imageUploaded)="onImageUploaded($event)"></lib-ifmis-image-preview>
+                        <!-- End of Profile Picture -->
                         <!-- User Name -->
                         <div class="mt-4">
                             <p class="card-text badge badge-light user-names px-3 py-2">
@@ -34,18 +23,8 @@
                         <!-- Signature -->
                         <div class="symbol mt-3">
                             <div class="row">
-                                <div class="col-sm-12 mb-2 position-relative d-inline-block">
-                                    <img alt="Signature" [src]="userSignatureImage" class="user-signature"
-                                        style="max-width: 100px;" />
-                                    <button type="button"
-                                        class="btn-light btn-sm position-absolute bottom-0 translate-middle"
-                                        style="border-radius: 50%; margin-left: -5px;">
-                                        <i class="ki-duotone ki-pencil fs-2">
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                    </button>
-                                </div>
+                                <lib-ifmis-signature-preview [imageSrc]="userSignatureImage" [isLoading]="loadSignature"
+                                    (imageUploaded)="onSignatureImageUploaded($event)"></lib-ifmis-signature-preview>
                                 <div class="col-sm-12">
                                     <span>Signature</span>
                                 </div>
@@ -205,7 +184,10 @@
             <div class="tab-content">
                 <div class="tab-pane fade show active" id="digital_certificate_pane_1" role="tabpanel">
                     <div>
-                        <button *ngIf="isUploadCertificateAllowed()" class="btn btn-primary mb-1" style="float: right;" >
+                        <input type="file" #fileInput id="wizard-picture" style="display: none !important;"
+                            (change)="onFileSelected($event)" />
+                        <button (click)="fileInput.click()" *ngIf="isUploadCertificateAllowed()"
+                            class="btn btn-primary mb-1" style="float: right;">
                             <span>Upload Certificate</span>
                         </button>
                     </div>
@@ -224,7 +206,7 @@
                                     Status
                                 </th>
                                 <th
-                                    style="border-left: solid #fff 2px ; background-color: #62a8d1 !important; text-align: center;">
+                                    style="border-left: solid #fff 2px ; background-color: #62a8d1 !important; text-align: center; width: 250px;">
                                     Actions
                                 </th>
                             </tr>
@@ -238,16 +220,21 @@
                                 <td style="text-align: center;">{{i+1}}</td>
                                 <td>{{certificate.certificateName}}</td>
                                 <td>{{ localDateFormatter(certificate.certificateExpiredDate)}}</td>
-                                <td>{{certificate.isActive()? 'True' : 'False' }}</td>
-                                <td>
+                                <td>{{certificate.entityState}}</td>
+                                <td style="text-align: center;">
                                     <div>
-                                        <button *ngIf="!certificate.isActive()" class='btn btn-primary'
-                                            style="float: right;" type='button' (click)="activateCertificate(certificate)">
+                                        <button *ngIf="!certificate.isActive()" class='btn btn-primary' type='button'
+                                            (click)="activateCertificate(certificate)">
                                             Activate
                                         </button>
                                         <button *ngIf="certificate.isActive()" class='btn btn-danger'
-                                            style="float: right;" type='button' (click)="deactivateCertificate(certificate)">
+                                            style="float: right;" type='button'
+                                            (click)="deactivateCertificate(certificate)">
                                             Deactivate
+                                        </button>
+                                        <button *ngIf="!certificate.isActive()" class='btn btn-danger' type='button'
+                                            (click)="removeCertificate(certificate)">
+                                            Remove
                                         </button>
                                     </div>
                                 </td>
@@ -260,4 +247,53 @@
     </div>
 </div>
 
-<app-alert #alert></app-alert>
+<div class="modal fade high-zindex-modal" id="certificateSignModal" tabindex="-1" aria-labelledby="certificateSignModal"
+    style="z-index: 1060; margin-top: 250px;" aria-hidden="true">
+    <form #myForm="ngForm" (ngSubmit)="onSubmit($event, myForm)">
+        <div class="modal-dialog modal-dialog-centered certificate-sign-custom-modal">
+            <div class="modal-content">
+                <div class="modal-header d-flex justify-content-between align-items-center"
+                    style="padding: 0.75rem 0.75rem">
+                    <h2 class="modal-title" id="certificateSignModal" style="flex-grow: 1; text-align: center;">
+                        Signature User
+                        Password
+                    </h2>
+                </div>
+                <div class="modal-body" style="padding: 0.75rem 1.75rem;">
+                    <div class="row">
+                        <div class="col-lg-12 mb-7">
+                            <div class="row">
+                                <label class="required fs-6 mb-2">Certificate Password</label>
+                            </div>
+                            <div class="row">
+                                <input type="password" class="form-control form-control-solid" name="sourceOfFund"
+                                    [(ngModel)]="signDigitalCertificateDto.certificatePassword"
+                                    #certificatePassword="ngModel" required />
+                                <div *ngIf="myForm.submitted && myForm.invalid"
+                                    class="fv-plugins-message-container fv-plugins-message-container--enabled invalid-feedback">
+                                    <div *ngIf="certificatePassword.errors?.['required']">Certificate Password is
+                                        required</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer document-modal-footer">
+                    <button type="submit" class="btn btn-primary">
+                        <span class="indicator-label">
+                            Sign
+                        </span>
+                    </button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal"
+                        (click)="disposeCertificateModal()">
+                        <span class="indicator-label">
+                            Close
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<app-alert #alert ></app-alert>

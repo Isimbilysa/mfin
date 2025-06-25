@@ -20,7 +20,7 @@ import { UserPreferenceDto } from "./user-preference-dto";
  */
 
 export class PrincipalDto extends AbstractEntityDto {
-    userId: String;
+ userId: String;
     firstName: String;
     lastName: String;
     phoneNumber: String;
@@ -33,7 +33,7 @@ export class PrincipalDto extends AbstractEntityDto {
     cellNumber: String;
     position: String;
     institution: String;
-    userImage: Blob;
+    userImage: string;
     certificateContent: String;
     otpRequired: boolean;
     verificationCodeRequired: boolean;

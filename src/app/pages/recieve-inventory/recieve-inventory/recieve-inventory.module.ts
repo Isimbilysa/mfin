@@ -1,11 +1,11 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RecieveInventoryComponent } from '../recieve-inventory.component';
+import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { IfmisLibsModule } from '@ifmis/ifmis-libs';
-import { ReceiptNotesComponent } from '../receipt-notes/receipt-notes.component';
-import { DeliveryInfoComponent } from '../delivery-info/delivery-info.component';
+import { SharedModule } from 'src/app/ifmis/shared/shared.module';
 import { DeliveryDocsComponent } from '../delivery-docs/delivery-docs.component';
+import { DeliveryInfoComponent } from '../delivery-info/delivery-info.component';
+import { ReceiptNotesComponent } from '../receipt-notes/receipt-notes.component';
+import { RecieveInventoryComponent } from '../recieve-inventory.component';
 
 @NgModule({
   declarations: [RecieveInventoryComponent, ReceiptNotesComponent, DeliveryInfoComponent, DeliveryDocsComponent],
@@ -17,7 +17,7 @@ import { DeliveryDocsComponent } from '../delivery-docs/delivery-docs.component'
       {path:'deliveryNote/delivery-info', component: DeliveryInfoComponent},
       {path:'deliveryNote/delivery-docs', component: DeliveryDocsComponent},
     ]),
-    IfmisLibsModule,
+    SharedModule,
   ]
 })
 export class RecieveInventoryModule { }

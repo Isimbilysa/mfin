@@ -1,8 +1,8 @@
-import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { SharedModule } from 'src/app/ifmis/shared/shared.module';
 import { StockBinCardsComponent } from './stock-bin-cards/stock-bin-cards.component';
-import { IfmisLibsModule } from '@ifmis/ifmis-libs';
 
 
 
@@ -16,7 +16,7 @@ import { IfmisLibsModule } from '@ifmis/ifmis-libs';
         component: StockBinCardsComponent,
       }
     ]),
-    IfmisLibsModule
+    SharedModule,
   ]
 })
 export class ReportsModule { }

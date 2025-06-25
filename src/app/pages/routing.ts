@@ -6,7 +6,7 @@ const Routing: Routes = [
     loadChildren: () => import('./dashboard/dashboard.module').then((m) => m.DashboardModule),
   },
   {
-    path: 'crafted/pages/profile',
+    path: 'account/profile',
     loadChildren: () => import('./profile/profile.module').then((m) => m.ProfileModule),
   },
     {

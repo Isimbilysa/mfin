@@ -25,6 +25,7 @@ import { SidebarMenuComponent } from './components/sidebar/sidebar-menu/sidebar-
 import { NavbarComponent } from './components/header/navbar/navbar.component';
 import { ClassicComponent } from './components/toolbar/classic/classic.component';
 import {SharedModule} from "../shared/shared.module";
+import { AlertModule } from 'src/app/shared/components/alert/alert.module';
 
 const routes: Routes = [
   {
@@ -60,7 +61,8 @@ const routes: Routes = [
     ExtrasModule,
     ModalsModule,
     NgbTooltipModule,
-    SharedModule
+    SharedModule,
+    AlertModule
   ],
   exports: [RouterModule],
 })
