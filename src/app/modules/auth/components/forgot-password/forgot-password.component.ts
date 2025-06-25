@@ -1,25 +1,28 @@
 
 /********************************************************************************
  * Copyright MINECOFIN 2024
- * 
+ *
  * Ministry of Finance Kigali Rwanda
  *
  * All Rights reserved.
  *
  ********************************************************************************/
 
-import { ChangeDetectorRef, Component, Input } from '@angular/core';
+import {ChangeDetectorRef, Component, Input, ViewChild} from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { first, Observable, Subscription } from 'rxjs';
-import { PrincipalDto } from 'src/app/common/dto/principal-dto';
-import { AuthService } from '../../services/auth.service';
-import { ActivatedRoute, Router } from '@angular/router';
-import { AccessTokenResponseDto } from 'src/app/common/dto/access-token-response-dto';
+import {Modal} from "bootstrap";
+import {PrincipalDto} from "../../../../common/dto/principal-dto";
+import {AccessTokenResponseDto} from "../../../../common/dto/access-token-response-dto";
+import {AuthService} from "../../services/auth.service";
+import {ActivatedRoute, Router} from "@angular/router";
+import {IUIAlert} from "../../../../common/utils/alerts/i-ui-alert";
+import {AlertComponent} from "../../../../shared/components/alert/alert.component";
 
 /**
  * The Class ForgotPasswordComponent.
- * 
- * @author Jeremie Ukundwa Tuyisenge
+ *
+ * @author Ndahigeze Yesse Jean Lini
  * @version 1.0
  */
 
@@ -30,12 +33,14 @@ import { AccessTokenResponseDto } from 'src/app/common/dto/access-token-response
 })
 export class ForgotPasswordComponent {
 
-  recoveryOption: string
+  recoveryOption: string= '';
   infoMessage: string
   errorMessage: string
-  
+
   phoneNumber: string | undefined;
   usernameExist: boolean = false;
+
+  @ViewChild('alert') alert!: AlertComponent;
 
   isEmailVerificationSelected: boolean = true;
 
@@ -45,7 +50,8 @@ export class ForgotPasswordComponent {
   defaultAuth: any = {
     username: '',
     email: '',
-    phoneNumber: ''
+    phoneNumber: '',
+    verificationOption:''
   };
 
   forgotPasswordForm: FormGroup;
@@ -91,37 +97,63 @@ export class ForgotPasswordComponent {
       ],
       email: [
         this.defaultAuth.email,
-        Validators.compose([
-          Validators.required,
-          Validators.email
-        ]),
+        Validators.compose([]),
       ],
       phoneNumber: [
         this.defaultAuth.phoneNumber,
+        Validators.compose([]),
+      ],
+      verificationOption:[
+        this.defaultAuth.verificationOption,
         Validators.compose([
           Validators.required,
-          Validators.minLength(3),
-          Validators.maxLength(320),
         ]),
-      ],
+      ]
     });
   }
 
 
   submit() {
-      this.hasError = false;
+        if(this){
+          console.log(this.forgotPasswordForm.value);
+          this.hasError = false;
+        }
+        console.log();
 
-      if (this.recoveryOption === 'sms' && this.principal?.phoneNumber && this.token) {
+        const passwordRecoveryTriggerDto = {
+          username: this.f.username.value,
+          phoneNumber: this.f.phoneNumber?.value,
+          email: this.f.email?.value,
+          notificationChannel:this.f.verificationOption.value=== 'sms' ? 'SMS' : 'EMAIL'
+        };
+        let currentInstance=this;
 
-        this.authService.getAndSendOtpViaSms(this.principal, this.token.accessToken.toString());
-        this.infoMessage = "The verification code was sent to your phone number: " + this.principal?.phoneNumber;
-        
-      }
-  
-      if (this.recoveryOption === 'email' && this.principal?.emailAddress && this.token) {
-        this.authService.getAndSendOtpViaEmail(this.principal, this.token.accessToken.toString());
-        this.infoMessage = "The verification code was sent to your email address: " + this.principal?.emailAddress
-      }
+        this.authService
+        .triggerPasswordRecovery(passwordRecoveryTriggerDto)
+        .pipe(first())
+        .subscribe((response) => {
+          if (response) {
+              if (this.f.verificationOption.value == 'sms' ) {
+                this.infoMessage = "The verification code was sent to your phone number: " + passwordRecoveryTriggerDto.phoneNumber;
+              }
+              if (this.f.verificationOption.value == 'email') {
+                this.infoMessage = "The verification code was sent to your email address: " + passwordRecoveryTriggerDto.email;
+              }
+            this.forgotPasswordForm.reset();
+            this.callNotificationAlert(IUIAlert.SUCCESS, this.infoMessage);
+            this.hideResetPasswordModal()
+            this.router.navigate(['/auth/login']);
+          } else {
+            this.hasError = true;
+            if(this.f.verificationOption.value == 'sms' ){
+              this.errorMessage="Username or Phone Number does not exist";
+            }
+            if(this.f.verificationOption.value == 'email' ){
+              this.errorMessage="Username or Email does not exist";
+            }
+
+          }
+        });
 
       // const loginSubscr = this.authService
       //   .login(this.f.username.value, this.f.password.value)
@@ -137,7 +169,7 @@ export class ForgotPasswordComponent {
       //   });
       // this.unsubscribe.push(loginSubscr);
     }
-  
+
     ngOnDestroy() {
       this.unsubscribe.forEach((sb) => sb.unsubscribe());
     }
@@ -146,9 +178,33 @@ export class ForgotPasswordComponent {
       if (this.recoveryOption === 'sms') {
         this.isEmailVerificationSelected = false;
       }
-  
+
       if (this.recoveryOption === 'email') {
         this.isEmailVerificationSelected = true;
       }
     }
+
+
+
+  hideResetPasswordModal() {
+    const modal = document.getElementById('forgotPasswordModal');
+    const modalBackdrop = document.getElementsByClassName('modal-backdrop')[0];
+    if (modal) {
+      const modalInstance = new Modal(modal);
+      modal?.classList.remove('show');
+      modal.style.display = 'none';
+      modalInstance.hide();
+      modalBackdrop.remove();
+    }
+  }
+
+
+  callNotificationAlert(alertType: string, alertMessage: string): void {
+    setTimeout(() => {
+      this.alert.alertType = alertType;
+      this.alert.message = alertMessage;
+      this.alert.show();
+    });
+  }
+
 }

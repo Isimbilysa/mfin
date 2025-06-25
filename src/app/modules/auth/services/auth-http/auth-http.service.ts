@@ -10,10 +10,15 @@ import { PrincipalDto } from 'src/app/common/dto/principal-dto';
 import { VerificationCodeDto } from 'src/app/common/dto/verification-code-dto';
 import { GenericDeserializer } from 'src/app/common/utils/generic-deserializer';
 import { PasswordResetDto } from 'src/app/common/dto/password-reset-dto';
+import {GenerateOtpDto} from "../../../../common/dto/generate-otp-dto";
+import { PasswordRecoveryTriggerDto } from 'src/app/common/dto/password-recovery-trigger-dto';
+import { ResetPasswordDto } from 'src/app/common/dto/reset-password-dto';
 
 
 const API_AUTH_URL = `${environment.authServerApi}/auth`;
 const API_AUTH_USERS_URL = `${environment.authServerApi}/users`;
+
+const DOMAIN_API_URL_PRINCIPAL = `${environment.domainApi}/principals`;
 
 @Injectable({
   providedIn: 'root',
@@ -66,6 +71,25 @@ export class AuthHTTPService {
     return this.http.post<Response>(`${API_AUTH_USERS_URL}/generateVerificationCodeWithEmail`, dto);
   }
 
+  triggerPasswordRecovery(dto:PasswordRecoveryTriggerDto){
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+      })
+    };
+    return this.http.post<Response>(`${API_AUTH_USERS_URL}/triggerPasswordRecovery`, dto , httpOptions);
+  }
+
+  recoverPasswordRecovery(dto: ResetPasswordDto, token: string|undefined): Observable<Response> {
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${token}`,
+      })
+    };
+    return this.http.post<Response>(`${API_AUTH_USERS_URL}/recoverUserPassword`, dto , httpOptions);
+  }
+
   generateVerificationCodeWithSMS(principal: PrincipalDto, token: string): Observable<Response> {
     const httpOptions = {
       headers: new HttpHeaders({
@@ -84,6 +108,18 @@ export class AuthHTTPService {
       })
     };
     return this.http.post<Response>(`${API_AUTH_USERS_URL}/submitVerificationCode`, verification, httpOptions);
+  }
+
+
+  generateOtp(dto: GenerateOtpDto, token:string):Observable<Response>{
+    const httpOptions = {
+      headers: new HttpHeaders({
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      })
+    };
+    console.log(`${API_AUTH_USERS_URL}/generateOtp`)
+    return this.http.post<Response>(`${API_AUTH_USERS_URL}/generateOtp`, dto , httpOptions);
   }
 
   getUserByToken(token: String): Observable<UserPrincipalDto> {
@@ -127,23 +163,22 @@ export class AuthHTTPService {
     return this.http.post<Response>(`${API_AUTH_USERS_URL}/recoverUserPassword`,passwordReset, httpOptions);
   }
 
-  // getPrincipalDto(username: String, token: String): Observable<PrincipalDto> {
-  //   const httpOptions = {
-  //     headers: new HttpHeaders({
-  //       'Authorization': `Bearer ${token}`,
-  //       'Content-Type': 'application/json',
-  //     })
-  //   };
-  //   let response : Response;
-  //   this.http.get<Response>(`${API_AUTH_USERS_URL}/username/${username}`, httpOptions)
-  //   .pipe()
-  //   .subscribe((resp : Response) => {
-  //     response = resp
-  //     const principal : PrincipalDto  = this.genericDeserializer.deserializeJson(response.result, PrincipalDto);
-  //     return undefined;
-  //   })
+   getPrincipalFromLdap(username: string): Observable<Response> {
+     const httpOptions = {
+       headers: new HttpHeaders({
+         'Content-Type': 'application/json',
+       })
+     };
+     return this.http.get<Response>(`${DOMAIN_API_URL_PRINCIPAL}/${username}`, httpOptions);
+   }
 
-  //   return new Observable();
-  // }
+   createPrincipalFromLdpView(principal: PrincipalDto): Observable<Response> {
+      const httpOptions = {
+        headers: new HttpHeaders({
+          'Content-Type': 'application/json',
+        })
+      };
+      return this.http.post<Response>(`${API_AUTH_USERS_URL}/createEmployeePrincipalAccount`, principal, httpOptions);
+   }
 
 }

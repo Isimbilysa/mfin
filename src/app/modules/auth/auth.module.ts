@@ -11,7 +11,8 @@ import { OTPComponent } from './components/otp/otp.component';
 import { SecurityTipsComponent } from './components/security-tips/security-tips.component';
 import { PasswordRecoveryTipsComponent } from './components/password-recovery-tips/password-recovery-tips.component';
 import { ForgotPasswordComponent } from './components/forgot-password/forgot-password.component';
-
+import { ResetPasswordComponent } from './components/reset-password/reset-password.component';
+import { AlertModule } from 'src/app/shared/components/alert/alert.module';
 @NgModule({
   declarations: [
     LoginComponent,
@@ -20,7 +21,9 @@ import { ForgotPasswordComponent } from './components/forgot-password/forgot-pas
     AuthComponent,
     OTPComponent,
     SecurityTipsComponent,
-    PasswordRecoveryTipsComponent
+    PasswordRecoveryTipsComponent,
+    ResetPasswordComponent,
+    // SignUpComponent
   ],
   imports: [
     CommonModule,
@@ -29,6 +32,7 @@ import { ForgotPasswordComponent } from './components/forgot-password/forgot-pas
     FormsModule,
     ReactiveFormsModule,
     HttpClientModule,
+    AlertModule
   ],
 })
 export class AuthModule {}
