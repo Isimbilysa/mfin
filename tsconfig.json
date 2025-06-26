@@ -9,13 +9,17 @@
     "baseUrl": "./",
     "outDir": "./dist/out-tsc",
     "paths": {
-      "@ifmis/ifmis-angular-libs": ["node_modules/@ifmis/ifmis-angular-libs"]
+      "@ifmis/ifmis-libs": [
+        "node_modules/@ifmis/ifmis-libs"
+      ]
     },
-     "typeRoots": [
+    "typeRoots": [
       "node_modules/@types"
     ],
-        "types": ["datatables.net", "sass"],
-
+    "types": [
+      "datatables.net",
+      "sass"
+    ],
     "forceConsistentCasingInFileNames": true,
     "strict": true,
     "strictPropertyInitialization": false,
