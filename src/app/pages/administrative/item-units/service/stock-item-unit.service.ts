@@ -3,9 +3,10 @@ import { Injectable } from '@angular/core';
 import { AuthService } from 'src/app/modules/auth';
 import { BaseService } from 'src/app/services/base.service';
 import { StockItemUnitDto } from '../model/stock-item-unit-dto';
-import { PaginatedDataResponse, SearchCriteria, TypesenseCriteria } from '@ifmis/ifmis-libs';
+import { PaginatedDataResponse, ResponseModel, SearchCriteria, TypesenseCriteria } from '@ifmis/ifmis-libs';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { AssignCostCenterUnitRequestDto } from '../model/assign-cost-center-unit-request-dto';
 
 const API_STOCK_ITEMS_UNITS_URL = `${environment.stockManagementApi}/stock/itemunit`;
 /**
@@ -27,5 +28,12 @@ export class StockItemUnitService  extends BaseService{
  }
  typesense(criteria: TypesenseCriteria): Observable<PaginatedDataResponse<StockItemUnitDto>> {
    return this.http.post<PaginatedDataResponse<StockItemUnitDto>>(`${API_STOCK_ITEMS_UNITS_URL}/typeSense`, criteria, this.httpOptions); 
+ }
+
+ findAllByCostCenterCode(itemUnit:StockItemUnitDto): Observable<ResponseModel<Array<StockItemUnitDto>>> {
+   return this.http.post<ResponseModel<Array<StockItemUnitDto>>>(`${API_STOCK_ITEMS_UNITS_URL}/findAllByCostCenterCode`, itemUnit, this.httpOptions);
+ }
+ assignCostCenterUnits(assignCostUnitRequestDto: AssignCostCenterUnitRequestDto): Observable<ResponseModel<any>> {
+   return this.http.post<ResponseModel<any>>(`${API_STOCK_ITEMS_UNITS_URL}/assignCostCenterItemUnits`, assignCostUnitRequestDto, this.httpOptions);
  }
 }

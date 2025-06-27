@@ -1,42 +1,47 @@
-<lib-ifmis-bread-crumb [items]="assignItemsBreadCrumb"></lib-ifmis-bread-crumb>
-<div class="role-selector-container">
-  <div class="card card-body">
-    <h3 style="margin-bottom: 16px;">Available Roles</h3>
-    <div class="role-list">
-      <label *ngFor="let role of availableRoles">
-        <input
-          type="checkbox"
-          [checked]="selectedAvailable.includes(role)"
-          (change)="toggleSelection(role, 'available')"
-          style="width: 40px; border-left: solid hsl(0, 0%, 100%) 2px; background-color: #62a8d1 !important;"
-        />
-        {{ role }}
-      </label>
+<!-- The breadcrumb  -->
+<lib-ifmis-bread-crumb [items]="breadcrumbs"></lib-ifmis-bread-crumb>
+<!-- End of breadcrumb -->
+
+<div class="card">
+  <div class="card-body">
+    <!--   The loading indicator -->
+    <lib-ifmis-loading-spinner *ngIf="loadingUnits"></lib-ifmis-loading-spinner>
+    <!--  End of loading indicator -->
+    <div *ngIf="selectedRecord.id!=null && !(isLoading && loadingUnits)">
+      <div class="col-md-12">
+        <div class="d-flex fw-bold">
+          <p><strong>Cost Center:</strong> {{ selectedRecord.name }}</p>&nbsp;&nbsp;&nbsp;
+          <p><strong>Cost Center Code:</strong> {{ selectedRecord.code }}</p>
+        </div>
+
+      </div>
     </div>
-  </div>
+    <div *ngIf="selectedRecord.id!=null && !(isLoading && loadingUnits)">
 
-  <div style="display: flex; flex-direction: column; gap: 4px; align-items: center; justify-items: center; height: 100%; margin-top: 16px;">
-    <button (click)="moveToAssigned()" class="btn btn-secondary"><i class="fas fa-arrow-right"></i></button>
-    <button (click)="moveToAvailable()" class="btn btn-secondary"><i class="fas fa-arrow-left"></i></button>
-  </div>
+      <lib-ifmis-dual-list-assignment [availableItems]="paginatedAvailableUnits"
+        [assignedItems]="paginatedAssignedUnits" [columns]="columns" availableTitle="Available Item Units"
+        assignedTitle="Assigned Item Units" [availableTotalSize]="totalSize" [leftTbloading]="loadUnits"
+        [rightTbloading]="isLoading" [assignedTotalSize]="assignedTotalSize" [pageSize]="pageSize"
+        [availableActivePage]="activePage" [assignedActivePage]="assignedActivePage"
+        (itemAssigned)="onItemUnitAssigned($event)" (itemRemoved)="onItemUnitRemoved($event)"
+        (allItemsAssigned)="onAllItemUnitsAssigned()" (allItemsRemoved)="onAllItemUnitsRemoved()"
+        (availableSearch)="onAvailableSearch($event)" (assignedSearch)="onAssignedSearch($event)"
+        (availablePageChange)="onAvailablePageChange($event)" [searchDebounceTime]="1000"
+        (assignedPageChange)="onAssignedPageChange($event)"></lib-ifmis-dual-list-assignment>
+    </div>
 
-  <div class="card card-body">
-    <h3 style="margin-bottom: 16px;">Assigned Roles</h3>
-    <div class="role-list">
-      <label *ngFor="let role of assignedRoles">
-        <input
-          type="checkbox"
-          [checked]="selectedAssigned.includes(role)"
-          (change)="toggleSelection(role, 'assigned')"
-          style="width: 40px; border-left: solid hsl(0, 0%, 100%) 2px; background-color: #62a8d1 !important;"
-        />
-        {{ role }}
-      </label>
+
+    <div class="flex-center pt-6" style="border-top: 1px solid var(--bs-card-border-color);">
+
+      <lib-ifmis-button [label]="'Back'" [iconClass]="'ki-duotone ki-black-left fs-2'"
+        [buttonClass]="'btn btn-secondary me-3'" (buttonClick)="backToList()" [backButton]="true"></lib-ifmis-button>
+
+      <lib-ifmis-loading-button [label]="'Submit'" [buttonClass]="'btn btn-primary me-3'" [loading]="submitted"
+        [disabled]="submitted==true ||moved ==false" (buttonClick)="onSubmit()">
+      </lib-ifmis-loading-button>
+
     </div>
   </div>
 </div>
 
-<div class="action-buttons">
-  <button class="btn btn-primary" (click)="saveChanges()">SAVE</button>
-  <button class="btn btn-secondary" (click)="cancelChanges()">CANCEL</button>
-</div>
+<app-alert #alert></app-alert>
