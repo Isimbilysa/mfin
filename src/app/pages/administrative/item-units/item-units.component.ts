@@ -27,7 +27,7 @@ export class ItemUnitsComponent  extends ViewHelperComponent {/**
     { header: 'Name', field: 'name', type: IfmisColumnTypes.TEXT},
     { header: 'Description', field: 'description', type: IfmisColumnTypes.TEXT},
     { header: 'Item per unit', field: 'itemsPerUnit', type: IfmisColumnTypes.NUMBER},
-    { header: 'Master Data', field: 'masterData', type: IfmisColumnTypes.BOOLEAN},
+    { header: 'Master Data', field: 'masterData', type: IfmisColumnTypes.BOOLEAN,getter: (item: StockItemUnitDto) => item.masterData ? 'Yes' : 'No' },
   ];
   actions: TableAction[] = [
     { label: 'Edit Unit', icon: 'ki-duotone ki-pencil', action: IfmisActions.EDIT, iconColorClass: 'text-primary' },
@@ -81,8 +81,7 @@ export class ItemUnitsComponent  extends ViewHelperComponent {/**
       { name: StockItemUnitDto.Fields.code },
       { name: StockItemUnitDto.Fields.name },
       { name: StockItemUnitDto.Fields.description },
-      { name: StockItemUnitDto.Fields.itemsPerUnit },
-      { name: StockItemUnitDto.Fields.masterData },
+      { name: StockItemUnitDto.Fields.itemsPerUnit }
     ];
 
     this.typesenseCriteria = { fields: this.fields, value: this.searchKeyWord };
