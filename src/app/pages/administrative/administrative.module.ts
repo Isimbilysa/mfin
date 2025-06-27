@@ -31,8 +31,8 @@ import { ItemsUnitsCreateComponent } from './item-units/items-units-create/items
       { path: 'employee', component: EmployeeComponent },
       { path: 'item-units', component: ItemUnitsComponent },
       { path: 'item-units/create', component: ItemsUnitsCreateComponent },
-      { path: 'cost-center', component: CostCenterComponent },
-      { path: 'cost-center/assign-items', component: AssignItemsComponent },
+      { path: 'cost-centers', component: CostCenterComponent },
+      { path: 'cost-centers/assign-items-units', component: AssignItemsComponent },
 
     ]),
     SharedModule,

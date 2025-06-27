@@ -10,7 +10,7 @@ export const environment = {
   isMockEnabled: true,
   backendApplicationService : 'StockManagementService',
   apiUrl: 'api',
-  stockManagementApi: 'http://192.168.3.171:8097/api/v1',
+  stockManagementApi: 'http://192.168.3.171:8092/api/v1',
   domainApi: 'http://192.168.3.171:8084/api/v1',
   authServerApi: 'http://192.168.3.171:8081/api/v1'
 };
