@@ -1,8 +1,12 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { AccessTokenResponseDto } from 'src/app/common/dto/access-token-response-dto';
-import { AuthService } from 'src/app/modules/auth';
-
+import { AccessTokenResponseDto } from '../common/dto/access-token-response-dto';
+import { AuthService } from '../modules/auth';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+/**
+ * @author Emmanuel SIBORUREMA
+ * @version 1.0.0
+ * @description This class serves as a
+ */
 @Injectable({
   providedIn: 'root'
 })

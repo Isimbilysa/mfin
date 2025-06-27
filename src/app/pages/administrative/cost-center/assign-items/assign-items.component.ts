@@ -8,8 +8,8 @@ import { Component } from '@angular/core';
 export class AssignItemsComponent {
   assignItemsBreadCrumb = [
     { label: 'Dashboard', url: '/dashboard/' },
-    { label: 'Cost Center', url: '/administrative/cost-center' },
-    { label: 'Assign Items', url: '/administrative/cost-center/assign-items' }
+    { label: 'Cost Center', url: '/administrative/cost-centers' },
+    { label: 'Assign Items', url: '/administrative/cost-centers/assign-items' }
   ];
 cancelChanges() {
 throw new Error('Method not implemented.');

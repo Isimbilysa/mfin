@@ -1,13 +1,13 @@
-import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { AuthService } from 'src/app/modules/auth';
-import { PrincipalDto } from 'src/app/common/dto/principal-dto';
+import { Injectable } from '@angular/core';
+import { ResponseModel } from '@ifmis/ifmis-libs';
 import { Observable } from 'rxjs';
-import { IfmisLibsModule, ResponseModel } from '@ifmis/ifmis-libs';
-import { environment } from 'src/environments/environment';
 import { SignDigitalCertificateDto } from 'src/app/common/dto/document/sign-digital-certificate-dto';
 import { PrincipalCertificateDto } from 'src/app/common/dto/principal-certificate-dto';
-import { BaseService } from './base.service';
+import { PrincipalDto } from 'src/app/common/dto/principal-dto';
+import { AuthService } from 'src/app/modules/auth';
+import { BaseService } from 'src/app/services/base.service';
+import { environment } from 'src/environments/environment';
 
 const API_AUTH_USERS_URL = `${environment.authServerApi}/users`;
 /**

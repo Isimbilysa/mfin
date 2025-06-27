@@ -1,0 +1,31 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { AuthService } from 'src/app/modules/auth';
+import { BaseService } from 'src/app/services/base.service';
+import { StockItemUnitDto } from '../model/stock-item-unit-dto';
+import { PaginatedDataResponse, SearchCriteria, TypesenseCriteria } from '@ifmis/ifmis-libs';
+import { Observable } from 'rxjs';
+import { environment } from 'src/environments/environment';
+
+const API_STOCK_ITEMS_UNITS_URL = `${environment.stockManagementApi}/stock/itemunit`;
+/**
+ * @author Emmanuel SIBORUREMA
+ * @version 1.0.0
+ * @description This class serves as a
+ */
+@Injectable({
+  providedIn: 'root'
+})
+export class StockItemUnitService  extends BaseService{
+
+   constructor(http: HttpClient, auth: AuthService) {
+     super(http, auth);
+   }
+ 
+ search(criteria:SearchCriteria):Observable<PaginatedDataResponse<StockItemUnitDto>>{
+   return this.http.post<PaginatedDataResponse<StockItemUnitDto>>(`${API_STOCK_ITEMS_UNITS_URL}/search`, criteria, this.httpOptions);
+ }
+ typesense(criteria: TypesenseCriteria): Observable<PaginatedDataResponse<StockItemUnitDto>> {
+   return this.http.post<PaginatedDataResponse<StockItemUnitDto>>(`${API_STOCK_ITEMS_UNITS_URL}/typeSense`, criteria, this.httpOptions); 
+ }
+}
