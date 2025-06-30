@@ -9,6 +9,7 @@ import { StockItemUnitService } from '../../item-units/service/stock-item-unit.s
 import { take } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
 import { IUIAlert } from 'src/app/common/utils/alerts/i-ui-alert';
+import { CostCenterDto } from '../model/cost-center-dto';
 
 @Component({
   selector: 'app-assign-items',
@@ -23,24 +24,28 @@ export class AssignItemsComponent extends ViewHelperComponent {
     { label: 'Dashboard', url: '/' },
     { label: 'Administrative', url: '/administrative/cost-centers' },
     { label: 'Cost Centers', url: '/administrative/cost-centers' },
-    { label: 'Assign Item Units to Cost Center' }
+    { label: 'Cost Centers Item Units Assignment' }
   ];
 
   /**
      * The table columns
      */
   columns: TableColumn[] = [
-    { header: 'Code', field: 'costCenterCode' },
-    { header: 'Name', field: 'costCenter' },
+    { header: 'Code', field: 'code' },
+    { header: 'Name', field: 'name' },
   ];
   /**
    * The stock item unit dto
    */
-  selectedRecord: StockItemUnitDto = new StockItemUnitDto();
+  selectedRecord: CostCenterDto = new CostCenterDto();
   /**
    * The cost unit request dto
    */
   assignCostUnitRequestDto: AssignCostCenterUnitRequestDto = new AssignCostCenterUnitRequestDto();
+  /**
+   * The stockItemUnitCostCenter
+   */
+  stockItemUnitCostCenter = new StockItemUnitCostCenterDto();
 
   /**
    * The assigned items unit
@@ -107,14 +112,13 @@ export class AssignItemsComponent extends ViewHelperComponent {
   }
   loadCostCenterUnits(): void {
     if (this.selectedRecord.id) {
-      console.log('Selected Record:', this.selectedRecord);
+      this.stockItemUnitCostCenter.costCenterCode = this.selectedRecord.costCenterCode;
       this.isLoading = true;
-      this.stockItemUnitService
-        .findAllByCostCenterCode(this.selectedRecord)
+      this.stockItemUnitService.findAllByCostCenterCode(this.stockItemUnitCostCenter)
         .pipe(take(1))
         .subscribe({
           next: (response) => {
-            this.costCenterUnits = response.result;
+            this.costCenterUnits = response.result.map(cu => cu.itemUnit);
             this.assignedTotalSize = this.costCenterUnits.length;
           },
           complete: () => {
@@ -136,7 +140,7 @@ export class AssignItemsComponent extends ViewHelperComponent {
       this.availableUnits = [];
       this.assignedUnits = [...this.costCenterUnits];
       this.rightTableModel = [...this.assignedUnits];
-      this.assignedItemsUnit = this.assignedItemsUnit.concat(this.assignedUnits.map(u => ({ costCenterCode: this.selectedRecord.code, itemUnit: u })));
+      this.assignedItemsUnit = this.assignedItemsUnit.concat(this.assignedUnits.map(u => ({ costCenterCode: this.selectedRecord.costCenterCode, itemUnit: u })));
       this.assignedTotalSize = this.assignedUnits.length;
       this.paginatedAssignedUnits = this.getPaginatedData(this.assignedUnits, this.assignedActivePage);
 
@@ -156,7 +160,7 @@ export class AssignItemsComponent extends ViewHelperComponent {
 
     this.assignedUnits.push(unit);
     this.rightTableModel.push(unit);
-    this.assignedItemsUnit.push({ itemUnit: unit, costCenterCode: this.selectedRecord.code });
+    this.assignedItemsUnit.push({ itemUnit: unit, costCenterCode: this.selectedRecord.costCenterCode });
 
     this.paginatedAssignedUnits.push(unit);
 
@@ -193,7 +197,7 @@ export class AssignItemsComponent extends ViewHelperComponent {
 
     this.assignedUnits = [...this.assignedUnits, ...this.availableUnits];
     this.rightTableModel = [...this.rightTableModel, ...this.availableUnits];
-    this.availableUnits.forEach(u => this.assignedItemsUnit.push({ itemUnit: u, costCenterCode: this.selectedRecord.code }));
+    this.availableUnits.forEach(u => this.assignedItemsUnit.push({ itemUnit: u, costCenterCode: this.selectedRecord.costCenterCode }));
 
     this.availableUnits = [];
     this.paginatedAvailableUnits = [];
@@ -209,7 +213,7 @@ export class AssignItemsComponent extends ViewHelperComponent {
     this.availableUnits = [...this.availableUnits, ...this.assignedUnits];
     this.assignedItemsUnit = []
     const remainCostCentersUnits = this.rightTableModel.filter(p => !this.assignedUnits.map(ap => ap.code).includes(p.code));
-    remainCostCentersUnits.forEach(u => { this.assignedItemsUnit.push({ itemUnit: u, costCenterCode: this.selectedRecord.code }) });
+    remainCostCentersUnits.forEach(u => { this.assignedItemsUnit.push({ itemUnit: u, costCenterCode: this.selectedRecord.costCenterCode }) });
     this.rightTableModel = remainCostCentersUnits;
     this.totalSize = this.availableUnits.length;
     this.assignedTotalSize = remainCostCentersUnits.length;
@@ -248,14 +252,14 @@ export class AssignItemsComponent extends ViewHelperComponent {
     } else {
       this.assignedUnits = this.rightTableModel;
       this.assignedTotalSize = this.assignedUnits.length;
-      this.paginatedAssignedUnits= this.getPaginatedData(this.assignedUnits, this.assignedActivePage);
+      this.paginatedAssignedUnits = this.getPaginatedData(this.assignedUnits, this.assignedActivePage);
     }
     this.cdr.detectChanges();
   }
 
   onAvailablePageChange(activePage: any): void {
     this.activePage = activePage;
-    this.paginatedAvailableUnits= this.getPaginatedData(this.availableUnits, this.activePage);
+    this.paginatedAvailableUnits = this.getPaginatedData(this.availableUnits, this.activePage);
     this.cdr.detectChanges();
   }
 
@@ -269,7 +273,7 @@ export class AssignItemsComponent extends ViewHelperComponent {
     this.moved = false;
     this.submitted = true;
 
-    this.assignCostUnitRequestDto = { unitCostCenters: this.assignedItemsUnit, costCenterCode: this.selectedRecord.code };
+    this.assignCostUnitRequestDto = { unitCostCenters: this.assignedItemsUnit, costCenterCode: this.selectedRecord.costCenterCode };
     this.stockItemUnitService.assignCostCenterUnits(this.assignCostUnitRequestDto).pipe(take(1)).subscribe({
       next: (response) => {
         this.responseMessage = response.message;
