@@ -12,7 +12,7 @@ export const environment = {
   apiUrl: 'api',
   stockManagementApi: 'http://localhost:8092/api/v1',
   // domainApi: 'http://localhost:8086/api/v1',
-  // authServerApi: 'http://localhost:8081/api/v1'
+  authServerApi: 'http://localhost:8081/api/v1',
   domainApi: 'http://192.168.3.171:8084/api/v1',
-  authServerApi: 'http://192.168.3.171:8081/api/v1'
+  // authServerApi: 'http://192.168.3.171:8081/api/v1'
 };

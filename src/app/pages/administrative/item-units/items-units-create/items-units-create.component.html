@@ -1,35 +1,58 @@
-<lib-ifmis-bread-crumb [items]="breadCrumbItems"></lib-ifmis-bread-crumb>
+<lib-ifmis-bread-crumb [items]="breadcrumbs"></lib-ifmis-bread-crumb>
 
-<div class="card shadow-sm">
-    <div class="card-body">
-        <h4>STOCK ITEM UNIT CREATION</h4>
-  <div class="row">
-    <div class="col-md-4">
-      <lib-ifmis-form-input [label]="'Item unit Code'" [type]="'number'"></lib-ifmis-form-input>
-    </div>
-    <div class="col-md-4">
-      <lib-ifmis-form-input [label]="'Item Name'" [type]="'text'"></lib-ifmis-form-input>
-    </div>
-    <div class="col-md-4">
-      <lib-ifmis-form-input [label]="'Item per unit'" [type]="'text'"></lib-ifmis-form-input>
-    </div>
-  </div>
+<div class="card">
+  <div class="card-body">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <div class="row">
+        <!-- Left Column -->
+        <div class="col-md-4">
 
-  <div class="row">
-    <div class="col-md-4 m-3">
-        <h5>Is this considered master data?</h5>
-      <input type="radio"> yes
-        <input type="radio"> no
-    </div>
-  </div>
-  <div class="row">
-    <div class="col-md-4">
-      <lib-ifmis-form-input [label]="'Description'" [type]="'text'" [required]="true"></lib-ifmis-form-input>
-    </div>
-  </div>
+          <lib-ifmis-form-input id="code" label="Item Unit Code" type="text" [required]="true"
+            [isDisabled]="selectedRecord.id!=null" [isInvalid]="isFieldInvalid('code')"
+            [(ngModel)]="selectedRecord.code" errorMessage="Unit code is required" formControlName="code">
+          </lib-ifmis-form-input>
 
-  <div class="form-actions mt-4">
-   <lib-ifmis-button [label]="'Submit'" [buttonClass]="'btn btn-primary ml-2'"></lib-ifmis-button>
-   <lib-ifmis-button [label]="'Back'" [buttonClass]="'btn btn-secondary ml-2'" (click)="onBack()"></lib-ifmis-button>
+          <lib-ifmis-form-input id="name" label="Item Unit Name" type="text" [required]="true"
+            [(ngModel)]="selectedRecord.name" [isInvalid]="isFieldInvalid('name')"
+            errorMessage="Item unit name is required" formControlName="name">
+          </lib-ifmis-form-input>
+
+          <lib-ifmis-form-input id="itemsPerUnit" label="Item Per Unit" type="number" [required]="true"
+            [(ngModel)]="selectedRecord.itemsPerUnit" [isInvalid]="isFieldInvalid('itemsPerUnit')"
+            errorMessage="Item per unit is required" formControlName="itemsPerUnit">
+          </lib-ifmis-form-input>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-md-8">
+
+          <lib-ifmis-radio-button [options]="masterDataOptions" name="masterData" label="Is this considered master data?"
+            [required]="true" formControlName="masterData" [(ngModel)]="selectedRecord.masterData"
+            [isInvalid]="isFieldInvalid('masterData')" errorMessage="Master data field is required">
+          </lib-ifmis-radio-button>
+
+        <div class="mt-4">
+            <lib-ifmis-form-input id="description" label="Item Unit Description" type="textarea"
+            [isInvalid]="isFieldInvalid('description')" [required]="true" [(ngModel)]="selectedRecord.description"
+            errorMessage="Description is required" formControlName="description">
+          </lib-ifmis-form-input>
+        </div>
+
+        </div>
+      </div>
+
+      <div class="flex-center pt-6" style="border-top: 1px solid var(--bs-card-border-color);">
+
+        <lib-ifmis-button [label]="'Back'" [iconClass]="'ki-duotone ki-black-left fs-2'"
+          [buttonClass]="'btn btn-secondary me-3'" (buttonClick)="onBack()" [backButton]="true"></lib-ifmis-button>
+
+        <lib-ifmis-loading-button [label]="'Submit'" [type]="'submit'" [buttonClass]="'btn btn-primary me-3'"
+          [loading]="isLoading" [disabled]="form.invalid||isLoading"> </lib-ifmis-loading-button>
+      </div>
+    </form>
+
   </div>
 </div>
+
+<app-alert #alert></app-alert>

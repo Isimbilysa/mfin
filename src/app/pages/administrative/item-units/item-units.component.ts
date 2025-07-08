@@ -137,6 +137,6 @@ export class ItemUnitsComponent  extends ViewHelperComponent {/**
     }
   }
   addNew(): void {
-    this.router.navigate(['/administrative/items-units/addNew']);
+    this.router.navigate(['/administrative/item-units/create']);
   }
 }

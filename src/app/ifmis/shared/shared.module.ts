@@ -1,19 +1,19 @@
-import {NgModule} from '@angular/core';
-import {KeeniconComponent} from './keenicon/keenicon.component';
-import {CommonModule} from "@angular/common";
+import { CommonModule } from "@angular/common";
+import { NgModule } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { IfmisLibsModule } from '@ifmis/ifmis-libs';
-import { Alert } from 'bootstrap';
 import { AlertModule } from 'src/app/shared/components/alert/alert.module';
+import { KeeniconComponent } from './keenicon/keenicon.component';
 
 @NgModule({
   declarations: [
     KeeniconComponent
   ],
   imports: [
-    CommonModule,IfmisLibsModule
+    CommonModule,IfmisLibsModule,FormsModule,ReactiveFormsModule
   ],
   exports: [
-    KeeniconComponent,IfmisLibsModule,AlertModule
+    KeeniconComponent,IfmisLibsModule,AlertModule,FormsModule,ReactiveFormsModule
   ]
 })
 export class SharedModule {

@@ -10,7 +10,6 @@ import { DepartmentComponent } from './department/department.component';
 import { EmployeeComponent } from './employee/employee.component';
 import { ItemUnitsComponent } from './item-units/item-units.component';
 import { ItemsUnitsCreateComponent } from './item-units/items-units-create/items-units-create.component';
-
 @NgModule({
   declarations: [
     DepartmentComponent,
@@ -20,7 +19,7 @@ import { ItemsUnitsCreateComponent } from './item-units/items-units-create/items
     ItemsUnitsCreateComponent,
     CostCenterComponent,
     DepartmentDetailsComponent,
-    AssignItemsComponent
+    AssignItemsComponent,
   ],
   imports: [
     CommonModule,
