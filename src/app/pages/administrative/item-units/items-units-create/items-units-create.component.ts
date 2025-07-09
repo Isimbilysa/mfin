@@ -5,6 +5,9 @@ import { StockItemUnitService } from '../service/stock-item-unit.service';
 import { Router } from '@angular/router';
 import { FormBuilder, Validators } from '@angular/forms';
 import { DropDownItem } from '@ifmis/ifmis-libs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { IUIAlert } from 'src/app/common/utils/alerts/i-ui-alert';
+import { take } from 'rxjs';
 
 @Component({
   selector: 'app-items-units-create',
@@ -47,7 +50,7 @@ export class ItemsUnitsCreateComponent extends ViewHelperComponent {
   }
 
   onBack() {
-    window.history.back();
+    this.router.navigate(['/administrative/item-units']);
   }
 
   isFieldInvalid(fieldName: string): boolean {
@@ -60,6 +63,50 @@ export class ItemsUnitsCreateComponent extends ViewHelperComponent {
       this.form.markAllAsTouched();
       return;
     }
-    console.log('Form submitted:', this.selectedRecord);
+    if (this.selectedRecord.id) {
+      this.updateItemUnit();
+    } else {
+      this.createItemUnit();
+    }
+  }
+
+  createItemUnit(): void {
+    this.isLoading = true;
+
+    this.stockItemUnitService.createItemUnit(this.selectedRecord).pipe(take(1)).subscribe({
+      next: (response) => {
+        this.responseMessage = response.message;
+      },
+      complete: () => {
+        this.isLoading = false;
+        this.router.navigate(['/administrative/item-units'], { state: { success: this.responseMessage } });
+      },
+      error: (error: HttpErrorResponse) => {
+        this.isLoading = false;
+        this.cdr.detectChanges();
+        this.callNotificationAlert(IUIAlert.DANGER, error.error.message);
+        console.error('Error creating item unit:', error);
+      },
+    });
+  }
+
+  updateItemUnit(): void {
+    this.isLoading = true;
+
+    this.stockItemUnitService.updateItemUnit(this.selectedRecord).pipe(take(1)).subscribe({
+      next: (response) => {
+        this.responseMessage = response.message;
+      },
+      complete: () => {
+        this.isLoading = false;
+        this.router.navigate(['/administrative/item-units'], { state: { success: this.responseMessage } });
+      },
+      error: (error: HttpErrorResponse) => {
+        this.isLoading = false;
+        this.cdr.detectChanges();
+        this.callNotificationAlert(IUIAlert.DANGER, error.error.message);
+        console.error('Error updating item unit:', error);
+      },
+    });
   }
 }

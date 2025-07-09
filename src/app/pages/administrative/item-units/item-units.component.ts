@@ -129,7 +129,7 @@ export class ItemUnitsComponent  extends ViewHelperComponent {/**
   onActionClicked(event: { action: string, item: StockItemUnitDto }): void {
     switch (event.action) {
       case  IfmisActions.EDIT:
-        this.router.navigate(['/administrative/items-units/edit'], { state: { selectedRecord: event.item } });
+        this.router.navigate(['/administrative/item-units/create'], { state: { selectedRecord: event.item } });
         break;
       default:
         break;

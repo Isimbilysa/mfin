@@ -18,23 +18,30 @@ const API_STOCK_ITEMS_UNITS_URL = `${environment.stockManagementApi}/stock/itemu
 @Injectable({
   providedIn: 'root'
 })
-export class StockItemUnitService  extends BaseService{
+export class StockItemUnitService extends BaseService {
 
-   constructor(http: HttpClient, auth: AuthService) {
-     super(http, auth);
-   }
- 
- search(criteria:SearchCriteria):Observable<PaginatedDataResponse<StockItemUnitDto>>{
-   return this.http.post<PaginatedDataResponse<StockItemUnitDto>>(`${API_STOCK_ITEMS_UNITS_URL}/search`, criteria, this.httpOptions);
- }
- typesense(criteria: TypesenseCriteria): Observable<PaginatedDataResponse<StockItemUnitDto>> {
-   return this.http.post<PaginatedDataResponse<StockItemUnitDto>>(`${API_STOCK_ITEMS_UNITS_URL}/typeSense`, criteria, this.httpOptions); 
- }
+  constructor(http: HttpClient, auth: AuthService) {
+    super(http, auth);
+  }
 
- findAllByCostCenterCode(stockItemUnitCostCenter:StockItemUnitCostCenterDto): Observable<ResponseModel<Array<StockItemUnitCostCenterDto>>> {
-   return this.http.post<ResponseModel<Array<StockItemUnitCostCenterDto>>>(`${API_STOCK_ITEMS_UNITS_URL}/findAllByCostCenterCode`, stockItemUnitCostCenter, this.httpOptions);
- }
- assignCostCenterUnits(assignCostUnitRequestDto: AssignCostCenterUnitRequestDto): Observable<ResponseModel<any>> {
-   return this.http.post<ResponseModel<any>>(`${API_STOCK_ITEMS_UNITS_URL}/assignCostCenterItemUnits`, assignCostUnitRequestDto, this.httpOptions);
- }
+  search(criteria: SearchCriteria): Observable<PaginatedDataResponse<StockItemUnitDto>> {
+    return this.http.post<PaginatedDataResponse<StockItemUnitDto>>(`${API_STOCK_ITEMS_UNITS_URL}/search`, criteria, this.httpOptions);
+  }
+  typesense(criteria: TypesenseCriteria): Observable<PaginatedDataResponse<StockItemUnitDto>> {
+    return this.http.post<PaginatedDataResponse<StockItemUnitDto>>(`${API_STOCK_ITEMS_UNITS_URL}/typeSense`, criteria, this.httpOptions);
+  }
+
+  findAllByCostCenterCode(stockItemUnitCostCenter: StockItemUnitCostCenterDto): Observable<ResponseModel<Array<StockItemUnitCostCenterDto>>> {
+    return this.http.post<ResponseModel<Array<StockItemUnitCostCenterDto>>>(`${API_STOCK_ITEMS_UNITS_URL}/findAllByCostCenterCode`, stockItemUnitCostCenter, this.httpOptions);
+  }
+  assignCostCenterUnits(assignCostUnitRequestDto: AssignCostCenterUnitRequestDto): Observable<ResponseModel<any>> {
+    return this.http.post<ResponseModel<any>>(`${API_STOCK_ITEMS_UNITS_URL}/assignCostCenterItemUnits`, assignCostUnitRequestDto, this.httpOptions);
+  }
+
+  createItemUnit(stockItemUnit: StockItemUnitDto): Observable<ResponseModel<any>> {
+    return this.http.post<ResponseModel<any>>(`${API_STOCK_ITEMS_UNITS_URL}/createItemUnit`, stockItemUnit, this.httpOptions);
+  }
+  updateItemUnit(stockItemUnit: StockItemUnitDto): Observable<ResponseModel<any>> {
+    return this.http.post<ResponseModel<any>>(`${API_STOCK_ITEMS_UNITS_URL}/updateItemUnit`, stockItemUnit, this.httpOptions);
+  }
 }
