@@ -1,48 +1,138 @@
-import { Component } from '@angular/core';
+import { ChangeDetectorRef, Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { TableAction, TableColumn } from '@ifmis/ifmis-libs';
+import { IfmisActions, IfmisConstants, IfmisPipeConstants, TableAction, TableColumn } from '@ifmis/ifmis-libs';
+import { ViewHelperComponent } from 'src/app/shared/components/helper/view-helper.component';
+import { DepartmentService } from './service/department.service';
+import { DepartmentDto } from './model/department-dto';
+import { IUIAlert } from 'src/app/common/utils/alerts/i-ui-alert';
+import { take } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
   selector: 'app-department',
   templateUrl: './department.component.html',
   styleUrl: './department.component.scss',
 })
-export class DepartmentComponent {
-  constructor(private route: Router) {}
+export class DepartmentComponent extends ViewHelperComponent {
+
 
   // Breadcrumb for the department page
-  departmentBreadCrumb = [
+  breadcrumbs = [
     { label: 'Dashboard', url: '/dashboard/' },
     { label: 'Departments', url: '/administrative/department' },
   ];
-  departmentColumns: TableColumn[] = [
+  columns: TableColumn[] = [
+    { field: 'departmentNumber', header: 'Department Number' },
     { field: 'departmentName', header: 'Department Name' },
-    { field: 'code', header: 'Code' },
-    { field: 'description', header: 'Description' },
-    { field: 'status', header: 'Status' },
+    { field: 'departmentHeaderUserId', header: 'Department Head' },
+    { field: 'createdAt', header: 'Created Date', pipe: IfmisPipeConstants.DATE, pipeFormat: IfmisConstants.DATE_TIME_FORMAT },
   ];
-  departmentActions: TableAction[] = [
+  actions: TableAction[] = [
     { label: 'View details', icon: 'fa fa-eye', action: 'view details' },
   ];
-  onCreateDepartment() {
-    console.log('Create Department button clicked');
-    this.route.navigate(['/administrative/department/create']);
+
+  departments: DepartmentDto[] = [];
+
+  constructor(private router: Router, private departmentService: DepartmentService, private cdr: ChangeDetectorRef) {
+    super();
   }
-  onActionClicked(event: { action: string; item: any }) {
-    console.log('Action clicked:', event.action, 'view details', event.item);
-    if (event.action === 'view details') {
-      this.route.navigate([
-        '/administrative/department/details',
-      ]);
-      console.log('Viewing department:', event.item);
+
+  checkNotificationAlert(): void {
+    const navigation = this.router.getCurrentNavigation();
+    if (navigation?.extras.state) {
+      this.responseMessage = navigation?.extras.state?.['success'];
+      this.callNotificationAlert(IUIAlert.SUCCESS, this.responseMessage);
     }
   }
-  departmentItems = [
-    {
-      departmentName: 'Human Resources',
-      code: 'HR001',
-      description: 'Handles employee relations',
-      status: 'Active',
-    },
-  ];
+  ngOnInit(): void {
+    this.loadDepartmentsData();
+  }
+
+  loadDepartmentsData(): void {
+    this.isLoading = true;
+    this.departmentService
+      .search(this.criteria)
+      .pipe(take(1))
+      .subscribe({
+        next: (response) => {
+          this.departments = response.result.content;
+          this.totalSize = response.result.totalElements;
+          this.totalPages = response.result.totalPages;
+        },
+        complete: () => {
+          this.isLoading = false;
+          this.cdr.detectChanges();
+
+        },
+
+        error: (error: Error) => {
+          this.callNotificationAlert(IUIAlert.DANGER, error.message);
+          console.error('Error fetching departments', error);
+        },
+      });
+  }
+  searchFilter(event: Event): void {
+    const searchKeyWord = (event.target as HTMLInputElement).value;
+    this.searchKeyWord = searchKeyWord;
+    this.fields = [
+      { name: DepartmentDto.Fields.departmentNumber },
+      { name: DepartmentDto.Fields.departmentName },
+      { name: DepartmentDto.Fields.departmentHeaderUserId },
+    ];
+
+    this.typesenseCriteria = { fields: this.fields, value: this.searchKeyWord };
+
+    this.typesenseSearchData();
+  }
+
+  handleOnActivePageChange(activePage: any): void {
+    this.activePage = activePage;
+    this.initSearchCriteria();
+    this.loadDepartmentsData();
+    this.cdr.detectChanges();
+  }
+
+  initSearchCriteria(): void {
+
+    this.criteria = { pageNum: this.activePage!, pageSize: this.pageSize! };
+
+  }
+
+  typesenseSearchData(): void {
+    this.isLoading = true;
+    this.departmentService
+      .typesense(this.enhanceTypesenseCriteria)
+      .pipe(take(1))
+      .subscribe({
+        next: (response) => {
+          this.departments = response.result.content;
+          this.totalSize = response.result.totalElements;
+          this.totalPages = response.result.totalPages;
+        },
+        complete: () => {
+          this.isLoading = false;
+          this.cdr.detectChanges();
+        },
+        error: (error: HttpErrorResponse) => {
+          this.callNotificationAlert(IUIAlert.DANGER, error.error.message);
+          console.error('Error fetching departments', error);
+        },
+      });
+  }
+
+
+
+  onActionClicked(event: { action: string, item: DepartmentDto }): void {
+    switch (event.action) {
+      case IfmisActions.EDIT:
+        this.router.navigate(['/administrative/departments/create'], { state: { selectedRecord: event.item } });
+        break;
+      default:
+        break;
+
+    }
+  }
+  addNew(): void {
+    this.router.navigate(['/administrative/departments/create']);
+  }
 }

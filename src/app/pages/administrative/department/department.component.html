@@ -1,12 +1,42 @@
-<lib-ifmis-bread-crumb [items]="departmentBreadCrumb"></lib-ifmis-bread-crumb>
-<div class="card shadow-sm">
-  <div class="card-body">
-    <div class="d-flex justify-content-end">
-      <lib-ifmis-button [label]="'CREATE'" [buttonClass]="'btn btn-primary'"
-        (click)="onCreateDepartment()"></lib-ifmis-button>
+<!-- The breadcrumbs -->
+<lib-ifmis-bread-crumb [items]="breadcrumbs"></lib-ifmis-bread-crumb>
+<div class="card">
+  <div class="card-header border-0 pt-6">
+    <!--begin::Card title-->
+    <div class="card-title">
+      <!--begin::Search-->
+      <lib-ifmis-search-input (actionEvent)="searchFilter($event)" [debounceTime]="1000"
+        [placeholder]="'Search by Number, Name or Head'"></lib-ifmis-search-input>
+      <!--end::Search-->
     </div>
-    <lib-ifmis-search-input></lib-ifmis-search-input>
-    <lib-ifmis-table [columns]="departmentColumns" [actions]="departmentActions"
-      (actionClicked)="onActionClicked($event)" [items]="departmentItems" ></lib-ifmis-table>
+    <!--begin::Card toolbar-->
+    <div class="card-toolbar">
+      <!--begin::Toolbar-->
+      <div class="d-flex justify-content-end">
+        <!--begin::Create expropriation-->
+        <button type="button" class="btn btn-primary" (click)="addNew()">
+          <span style="cursor: pointer; display: flex; align-items: center;">
+            <i class="ki-duotone ki-plus-square text-white fs-2">
+              <span class="path1"></span>
+              <span class="path2"></span>
+            </i>
+            <span style="margin-left: 3px;"> Add New</span>
+          </span>
+        </button>
+        <!--end::Add expropriation-->
+      </div>
+      <!--end::Toolbar-->
+    </div>
+    <!--end::Card toolbar-->
+  </div>
+  <div class="card-body pt-0">
+    <!--  Begin table -->
+    <lib-ifmis-table [loading]="isLoading" [columns]="columns" [items]="departments" [totalSize]="totalSize"
+      (pageChange)="handleOnActivePageChange($event)" (actionClicked)="onActionClicked($event)" [actions]="actions"
+      [activePage]="activePage" [pageSize]="pageSize"></lib-ifmis-table>
+    <!--  End table -->
   </div>
 </div>
+
+
+<app-alert #alert></app-alert>
