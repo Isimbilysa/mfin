@@ -7,7 +7,12 @@ import { DepartmentDto } from './model/department-dto';
 import { IUIAlert } from 'src/app/common/utils/alerts/i-ui-alert';
 import { take } from 'rxjs';
 import { HttpErrorResponse } from '@angular/common/http';
-
+/**
+ * @author Emmanuel SIBORUREMA
+ * @version 1.0.0
+ * @description This component handles the display and management of departments in the administrative module.
+ * It extends the ViewHelperComponent to leverage common functionalities like loading states and notifications.
+ */
 @Component({
   selector: 'app-department',
   templateUrl: './department.component.html',
