@@ -62,7 +62,8 @@ import { StockComponent } from './stock.component';
       {
         path: 'legacy-stock',
         component: LegacyStockComponent
-      }
+      },
+    
     ]),
     SharedModule,
   ],

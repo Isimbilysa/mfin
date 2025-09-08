@@ -12,7 +12,7 @@ import { AuthService } from './modules/auth/services/auth.service';
 import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
 import { BsDropdownModule } from 'ngx-bootstrap/dropdown';
 import { NgxExtendedPdfViewerModule } from 'ngx-extended-pdf-viewer';
-// #fake-end#
+
 
 function appInitializer(authService: AuthService) {
   return () => {

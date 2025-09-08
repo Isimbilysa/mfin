@@ -39,7 +39,14 @@
 <div class="card shadow-sm">
   <div class="card-body">
     <h4>ALL STOCK REQUISITION</h4>
-    <lib-ifmis-search-input></lib-ifmis-search-input>
+   <div class="d-flex justify-content-between align-items-center mb-3">
+      <lib-ifmis-search-input class="flex-grow-1 me-3"></lib-ifmis-search-input>
+      <lib-ifmis-button 
+        [label]="'CREATE STOCK REQUISITION'" 
+        [buttonClass]="'btn btn-primary'"
+        (click)="onCreateRequisition()">
+      </lib-ifmis-button>
+    </div>
     <lib-ifmis-table
      [columns]="requisitionColumns"
      [actions]="requisitionActions"

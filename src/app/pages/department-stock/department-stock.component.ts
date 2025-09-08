@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { TableAction, TableColumn } from '@ifmis/ifmis-libs';
 
 @Component({
@@ -16,8 +17,14 @@ requisitionColumns: TableColumn[]=[
   {header:"Requisition Number", field:"requisitionNumber"},
   {header:"Department", field:"requisitionNumber"},
     {header:"Status", field:"requisitionNumber"},
+    
+
 ]
 requisitionActions: TableAction[]=[
   {label:"View", action:"view"},
 ]
+constructor(private router: Router) {}
+onCreateRequisition(){
+  this.router.navigate(['/department-stock/stores-requisition-create'])
+}
 }

@@ -1,0 +1,98 @@
+<lib-ifmis-bread-crumb [items]="breadCrumbItems"></lib-ifmis-bread-crumb>
+<div class="container-fluid">
+  <!-- USER INFORMATION SECTION -->
+  <div class="form-section">
+    <h5>USER INFORMATION SECTION</h5>
+    <div class="row">
+      <div class="col-md-6">
+        <lib-ifmis-form-input 
+          [label]="'Preferred Delivery Date'" 
+          [type]="'date'" 
+          [required]="true">
+        </lib-ifmis-form-input>
+      </div>
+      <div class="col-md-6">
+        <lib-ifmis-form-input 
+          [label]="'Delivery Location'" 
+          [type]="'text'" 
+          [required]="true">
+        </lib-ifmis-form-input>
+      </div>
+    </div>
+    <div class="row mt-2">
+      <div class="col-md-12">
+        <lib-ifmis-form-input 
+          [label]="'Purpose'" 
+          [type]="'textarea'" 
+          [required]="true">
+        </lib-ifmis-form-input>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOCK ITEM REQUEST SECTION -->
+  <div class="form-section">
+    <h5>STOCK ITEM REQUEST SECTION</h5>
+  </div>
+    <div class="row">
+      <div class="col-md-9">
+        <lib-ifmis-form-input 
+          [label]="'Item Name'" 
+          [type]="'select'" 
+          [options]="itemOptions">
+        </lib-ifmis-form-input>
+      </div>
+      <div class="col-md-6">
+        <lib-ifmis-form-input 
+          [label]="'Quantity'" 
+          [type]="'number'">
+        </lib-ifmis-form-input>
+      </div>
+    </div>
+    <div class="row mt-3">
+      <div class="col-md-10">
+        <lib-ifmis-form-input 
+          [label]="'Description / Specification'" 
+          [type]="'textarea'">
+        </lib-ifmis-form-input>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">&nbsp;</label>
+        <div>
+          <lib-ifmis-button 
+            [label]="'ADD'" 
+            [buttonClass]="'btn btn-primary'" 
+            (click)="onAddItem()">
+          </lib-ifmis-button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STOCK ITEM REQUEST(S) TABLE SECTION -->
+  <div class="table-section">
+    <h5>STOCK ITEM REQUEST(S) TABLE SECTION</h5>
+    <lib-ifmis-table
+      [columns]="requestColumns"
+      [actions]="requestActions"
+      [items]="requestItems"
+      (actionClicked)="onActionClicked($event)">
+    </lib-ifmis-table>
+  </div>
+
+  <!-- Form Actions -->
+  <div class="form-actions mt-4">
+    <div class="d-flex justify-content-between">
+      <lib-ifmis-button 
+        [label]="'SUBMIT'" 
+        [buttonClass]="'btn btn-primary'" 
+        (click)="onSubmit()">
+      </lib-ifmis-button>
+      <lib-ifmis-button 
+        [label]="'BACK'" 
+        [buttonClass]="'btn btn-dark'" 
+        (click)="onBack()">
+      </lib-ifmis-button>
+    </div>
+  </div>
+</div>

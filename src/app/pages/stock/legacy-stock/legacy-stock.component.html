@@ -1,15 +1,42 @@
 <lib-ifmis-bread-crumb [items]="breadcrumbItems"></lib-ifmis-bread-crumb>
 <div class="card shadow-sm">
   <div class="card-body">
-      <div class="d-flex justify-content-end">
+    <!-- Action Buttons Section -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <!-- Back Button (only show when viewing stock details) -->
+      <div>
+        <lib-ifmis-button 
+          *ngIf="showStockDetails"
+          [label]="'← Back to Legacy Stock'" 
+          [buttonClass]="'btn-secondary'" 
+          (buttonClick)="goBackToList()">
+        </lib-ifmis-button>
+      </div>
+      
+      <!-- Create Button -->
+      <div>
+        <lib-ifmis-button 
+          [label]="showStockDetails ? 'CREATE LEGACY STOCK' : 'Create Legacy Stock'" 
+          [buttonClass]="'btn-primary'" 
+          (buttonClick)="addLegacyStock()">
+        </lib-ifmis-button>
+      </div>
+    </div>
 
-    <lib-ifmis-button [label]="'Create Legacy Stock'" [buttonClass]="'btn-primary'" (buttonClick)="addLegacyStock()"></lib-ifmis-button>
-  </div>
-    <h4 class="fw-bold mb-3">Legacy Stock Item(s)</h4>
+    <!-- Page Title -->
+    <h4 class="fw-bold mb-3">
+      {{ showStockDetails ? 'Stock Items Details' : 'Legacy Stock Item(s)' }}
+    </h4>
+
+    <!-- Search Input -->
     <lib-ifmis-search-input></lib-ifmis-search-input>
+
+    <!-- Dynamic Table -->
     <lib-ifmis-table
-      [columns]="legacyStockColumns"
-      [actions]="legacyStockActions"
-      [items]="legacyStockItems"
-    ></lib-ifmis-table>
+      [columns]="getCurrentColumns()"
+      [actions]="getCurrentActions()"
+      [items]="getCurrentItems()"
+      (actionClicked)="onActionClicked($event)">
+    </lib-ifmis-table>
   </div>
+</div>
