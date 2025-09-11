@@ -1,116 +1,51 @@
-import { Component } from '@angular/core';
-import { Router } from '@angular/router';
-import { TableColumn } from '@ifmis/ifmis-libs';
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Observable, Subject, takeUntil } from 'rxjs';
+import { LegacyStockService, ViewState } from './services/legacy-stock.service';
 
 @Component({
   selector: 'app-legacy-stock',
   templateUrl: './legacy-stock.component.html',
-  styleUrl: './legacy-stock.component.scss'
+  styleUrls: ['./legacy-stock.component.scss']
 })
-export class LegacyStockComponent {
-  constructor(private router: Router) {}
+export class LegacyStockComponent implements OnInit, OnDestroy {
   
+  currentView$: Observable<ViewState>;
+  ViewState = ViewState; // Expose enum to template
+  
+  private destroy$ = new Subject<void>();
+
+  // Breadcrumb configuration
   breadcrumbItems = [
     { label: 'Dashboard', url: '/' },
+    { label: 'Stock Bin Cards Management', url: '/stock' },
     { label: 'Legacy Stock', url: '/stock/legacy-stock' }
   ];
-  
-  // Toggle to show legacy stock items or stock details
-  showStockDetails = false;
-  
-  // Original legacy stock columns
-  legacyStockColumns = [
-    { header: 'Created at', field: 'createdAt' },
-    { header: 'Status', field: 'status' },
-  ];
-  
-  // Stock items detail columns (from your image)
-  stockItemsColumns: TableColumn[] = [
-    { header: 'S/N', field: 'serialNumber' },
-    { header: 'Code', field: 'code' },
-    { header: 'Bin Card Name', field: 'binCardName' },
-    { header: 'Classification', field: 'classification' },
-    { header: 'Expenditure Name', field: 'expenditureName' },
-    { header: 'Inventory Name', field: 'inventoryName' },
-    { header: 'QTY', field: 'quantity' },
-    { header: 'Unit', field: 'unit' }
-  ];
-  
-  legacyStockItems = [
-    { createdAt: '2023-10-01', status: 'InActive' },
-    { createdAt: '2023-10-02', status: 'Inactive' },
-    { createdAt: '2023-10-03', status: 'Active' }
-  ];
-  
-  // Stock items data (from your image)
-  stockItems = [
-    {
-      serialNumber: 1,
-      code: '1500000000/C/PAIR/0001',
-      binCardName: 'CHAMOISETTE',
-      classification: 'Cleaning cloths or wipes',
-      expenditureName: 'Stationery and Printing Consumables',
-      inventoryName: 'Materials and Supplies',
-      quantity: 0.0,
-      unit: 'Pair'
-    },
-    {
-      serialNumber: 2,
-      code: '1500000000/BUC/PC/0001',
-      binCardName: 'BUCKET',
-      classification: 'General purpose cleaning kits',
-      expenditureName: 'Cleaning and Maintenance of Premises consumables',
-      inventoryName: 'Materials and Supplies',
-      quantity: 4.0,
-      unit: 'Piece'
-    },
-    {
-      serialNumber: 3,
-      code: '1500000000/TB/PAIR/0001',
-      binCardName: 'Toilet brush',
-      classification: 'Toilet brush and toilet brush',
-      expenditureName: 'Cleaning and Maintenance of Premises consumables',
-      inventoryName: 'Materials and Supplies',
-      quantity: 12.0,
-      unit: 'Pair'
-    }
-  ];
-  
-  legacyStockActions = [
-    { label: 'View', icon: 'pi pi-eye', action: 'view' }
+
+  documentManagementBreadcrumb = [
+    { label: 'Dashboard', url: '/' },
+    { label: 'Bin Card Management', url: '/stock' },
+    { label: 'Bin Card List', url: '/stock/legacy-stock' },
+    { label: 'Stock Legacy Batch Documents', url: '' }
   ];
 
-  addLegacyStock() {
-    this.router.navigate(['/stock/legacy-stock/add']);
+  constructor(private legacyStockService: LegacyStockService) {
+    this.currentView$ = this.legacyStockService.currentView$;
   }
 
-  // Handle action clicks - toggle view when "View" is clicked
-  onActionClicked(event: { action: string; item: any }) {
-    console.log('Action clicked:', event.action, event.item);
-    
-    if (event.action === 'view') {
-      this.showStockDetails = true;
-      console.log('Viewing stock details for:', event.item);
-    }
+  ngOnInit(): void {
+    // Initialize with list view
+    this.legacyStockService.setCurrentView(ViewState.LIST);
   }
 
-  // Method to go back to legacy stock list
-  goBackToList() {
-    this.showStockDetails = false;
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
-  // Get current columns based on view mode
-  getCurrentColumns() {
-    return this.showStockDetails ? this.stockItemsColumns : this.legacyStockColumns;
-  }
-
-  // Get current items based on view mode - fix type issue
-  getCurrentItems(): any[] {
-    return this.showStockDetails ? this.stockItems : this.legacyStockItems;
-  }
-
-  // Get current actions based on view mode
-  getCurrentActions() {
-    return this.showStockDetails ? [] : this.legacyStockActions;
+  getCurrentBreadcrumb(): any[] {
+    const currentView = this.legacyStockService.getCurrentView();
+    return currentView === ViewState.DOCUMENT_MANAGEMENT 
+      ? this.documentManagementBreadcrumb 
+      : this.breadcrumbItems;
   }
 }

@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { ManageDocumentComponent } from './stock/legacy-stock/components/manage-document/manage-document.component';
 
 const Routing: Routes = [
   {
@@ -45,6 +46,8 @@ const Routing: Routes = [
     path: '**',
     redirectTo: 'error/404',
   },
+  { path: 'legacy-stock/manage-document/:id', component: ManageDocumentComponent }
+  
 ];
 
 export { Routing };

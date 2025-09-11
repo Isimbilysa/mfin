@@ -1,0 +1,161 @@
+<!-- Page Header -->
+<div class="page-header mb-4">
+  <h3 class="fw-bold text-primary">Upload Bin Card Legacy Stock</h3>
+</div>
+
+<!-- Warehouse -->
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <div class="row g-3">
+      <!-- Left Column -->
+      <div class="col-md-6">
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label fw-semibold">Warehouse:</span>
+            <span class="info-value text-primary fw-bold">{{ warehouseInfo.warehouse }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label fw-semibold">Warehouse Location:</span>
+            <span class="info-value">{{ warehouseInfo.location }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label fw-semibold">Unit Of Measure:</span>
+            <span class="info-value">{{ warehouseInfo.unitOfMeasure }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label fw-semibold">Bin Card Quantity:</span>
+            <span class="info-value">{{ warehouseInfo.binCard }}</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Column -->
+      <div class="col-md-6">
+        <div class="info-grid">
+          <div class="info-item">
+            <span class="info-label fw-semibold">Bin Card Code:</span>
+            <span class="info-value">{{ warehouseInfo.binCardCode }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label fw-semibold">Bin Card Name:</span>
+            <span class="info-value">{{ warehouseInfo.binCardName }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label fw-semibold">Item Unit:</span>
+            <span class="info-value">{{ warehouseInfo.itemUnit }}</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label fw-semibold">Total Item QTY:</span>
+            <span class="info-value">{{ warehouseInfo.totalItemQTY }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body">
+    <h5 class="fw-bold mb-3">Upload Items</h5>
+    
+    <lib-ifmis-table
+      [columns]="columns"
+      [actions]="actions"
+      [items]="items">
+    </lib-ifmis-table>
+    
+
+    <div class="d-flex justify-content-center mt-3">
+      <nav aria-label="Table pagination">
+        <ul class="pagination pagination-sm">
+          <li class="page-item disabled">
+            <a class="page-link" href="#" aria-label="Previous">
+              <span aria-hidden="true">&laquo;</span>
+            </a>
+          </li>
+          <li class="page-item active">
+            <a class="page-link" href="#">1</a>
+          </li>
+          <li class="page-item">
+            <a class="page-link" href="#" aria-label="Next">
+              <span aria-hidden="true">&raquo;</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</div>
+
+
+<div class="card shadow-sm mb-4">
+  <div class="card-body text-center">
+    <div class="no-documents-state py-4" *ngIf="uploadedFiles.length === 0">
+      <i class="fas fa-file-alt fa-3x text-muted mb-3"></i>
+      <h5 class="text-muted mb-2">NO DOCUMENTS</h5>
+      <p class="text-muted">Upload supporting documents for this legacy stock batch</p>
+      
+      
+      <div class="upload-area border-2 border-dashed border-secondary rounded p-4 mt-3" 
+           style="background-color: #f8f9fa;"
+           (click)="triggerFileInput()">
+        <input 
+          #fileInput
+          type="file" 
+          class="d-none" 
+          multiple 
+          accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+          (change)="onFileUpload($event)">
+        <button class="btn btn-outline-primary" type="button">
+          <i class="fas fa-upload me-2"></i>Choose Files
+        </button>
+        <p class="text-muted mt-2 mb-0">
+          <small>Supported formats: PDF, DOC, DOCX, XLS, XLSX, JPG, PNG</small>
+        </p>
+      </div>
+    </div>
+
+    <div *ngIf="uploadedFiles.length > 0">
+      <h5 class="text-success mb-3">
+        <i class="fas fa-check-circle me-2"></i>
+        Uploaded Documents ({{ uploadedFiles.length }})
+      </h5>
+      <ul class="list-group">
+        <li class="list-group-item d-flex justify-content-between align-items-center" 
+            *ngFor="let file of uploadedFiles">
+          <div>
+            <i class="fas fa-file me-2"></i>
+            {{ file.name }}
+            <small class="text-muted">({{ formatFileSize(file.size) }})</small>
+          </div>
+          <button class="btn btn-sm btn-outline-danger" 
+                  (click)="removeFile(file)">
+            <i class="fas fa-trash"></i>
+          </button>
+        </li>
+      </ul>
+      <button class="btn btn-outline-primary mt-3" (click)="triggerFileInput()">
+        <i class="fas fa-plus me-2"></i>Add More Files
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div class="d-flex justify-content-end gap-2 mb-4">
+  <lib-ifmis-button 
+    [label]="'SUBMIT'" 
+    [buttonClass]="'btn-primary'" 
+    (buttonClick)="onSubmit()">
+  </lib-ifmis-button>
+  
+  <lib-ifmis-button 
+    [label]="'CANCEL'" 
+    [buttonClass]="'btn-dark'" 
+    (buttonClick)="onCancel()">
+  </lib-ifmis-button>
+</div>
+
+
+

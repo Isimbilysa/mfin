@@ -1,42 +1,32 @@
-<lib-ifmis-bread-crumb [items]="breadcrumbItems"></lib-ifmis-bread-crumb>
-<div class="card shadow-sm">
-  <div class="card-body">
-    <!-- Action Buttons Section -->
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <!-- Back Button (only show when viewing stock details) -->
-      <div>
-        <lib-ifmis-button 
-          *ngIf="showStockDetails"
-          [label]="'← Back to Legacy Stock'" 
-          [buttonClass]="'btn-secondary'" 
-          (buttonClick)="goBackToList()">
-        </lib-ifmis-button>
-      </div>
-      
-      <!-- Create Button -->
-      <div>
-        <lib-ifmis-button 
-          [label]="showStockDetails ? 'CREATE LEGACY STOCK' : 'Create Legacy Stock'" 
-          [buttonClass]="'btn-primary'" 
-          (buttonClick)="addLegacyStock()">
-        </lib-ifmis-button>
-      </div>
-    </div>
+<!-- Dynamic Breadcrumb -->
+<lib-ifmis-bread-crumb [items]="getCurrentBreadcrumb()"></lib-ifmis-bread-crumb>
 
-    <!-- Page Title -->
-    <h4 class="fw-bold mb-3">
-      {{ showStockDetails ? 'Stock Items Details' : 'Legacy Stock Item(s)' }}
-    </h4>
+<!-- Dynamic View Container -->
+<div class="legacy-stock-container">
+  
+  <!-- Legacy Stock List View -->
+  <app-legacy-stock-list 
+    *ngIf="(currentView$ | async) === ViewState.LIST">
+  </app-legacy-stock-list>
 
-    <!-- Search Input -->
-    <lib-ifmis-search-input></lib-ifmis-search-input>
+  <!-- Item Selection View -->
+  <app-item-selection 
+    *ngIf="(currentView$ | async) === ViewState.ITEM_SELECTION">
+  </app-item-selection>
 
-    <!-- Dynamic Table -->
-    <lib-ifmis-table
-      [columns]="getCurrentColumns()"
-      [actions]="getCurrentActions()"
-      [items]="getCurrentItems()"
-      (actionClicked)="onActionClicked($event)">
-    </lib-ifmis-table>
-  </div>
+  <!-- Batch Creation View -->
+  <app-batch-creation 
+    *ngIf="(currentView$ | async) === ViewState.BATCH_CREATION">
+  </app-batch-creation>
+
+  <!-- Document Upload View -->
+  <app-document-upload 
+    *ngIf="(currentView$ | async) === ViewState.DOCUMENT_UPLOAD">
+  </app-document-upload>
+
+  <!-- Document Management View -->
+  <app-document-management 
+    *ngIf="(currentView$ | async) === ViewState.DOCUMENT_MANAGEMENT">
+  </app-document-management>
+
 </div>
