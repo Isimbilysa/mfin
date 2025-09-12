@@ -1,152 +1,69 @@
-<div class="page-header mb-4">
-  <div class="d-flex justify-content-between align-items-center">
-    <div>
-      <h3 class="fw-bold text-primary mb-1">Batch Creation</h3>
-      <p class="text-muted mb-0">Manage your created batches and upload supporting documents</p>
+<!-- Legacy Batch Information -->
+<div class="container-fluid mb-4">
+  <div class="batch-info-section">
+    <h4 class="section-title">Legacy Batch Information</h4>
+    <div class="info-content">
+      <div class="info-item">
+        <span class="info-label">Status:</span>
+        <span class="status-badge status-created">{{ batchInfo.status }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Created Date:</span>
+        <span class="info-value">{{ batchInfo.createdDate }}</span>
+      </div>
     </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container-fluid">
+  <!-- Search and Action Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Search Input -->
+    <div class="search-section">
+      <lib-ifmis-search-input></lib-ifmis-search-input>
+    </div>
+
+    <!-- Action Buttons -->
     <div class="d-flex gap-2">
-      <button class="btn btn-outline-secondary btn-sm" 
-              (click)="refreshBatchItems()" 
-              [disabled]="isLoading">
-        <i class="fas fa-sync-alt me-1" [class.fa-spin]="isLoading"></i>
-        Refresh
-      </button>
-      <button class="btn btn-outline-primary btn-sm" 
-              (click)="exportBatchItems()"
-              [disabled]="batchItems.length === 0">
-        <i class="fas fa-download me-1"></i>
-        Export
-      </button>
+      <lib-ifmis-button 
+        [label]="'SUBMIT'" 
+        [buttonClass]="'btn-primary'" 
+        (buttonClick)="onSubmit()">
+      </lib-ifmis-button>
+      
+      <lib-ifmis-button 
+        [label]="'🗙 CANCEL'" 
+        [buttonClass]="'btn-danger'" 
+        (buttonClick)="onCancel()">
+      </lib-ifmis-button>
+      
+      <lib-ifmis-button 
+        [label]="'↑ SUPPORTING DOCUMENT'" 
+        [buttonClass]="'btn-primary'" 
+        (buttonClick)="onSupportingDocument()">
+      </lib-ifmis-button>
     </div>
   </div>
-</div>
 
-<!-- Batch Summary Cards -->
-<div class="row mb-4" *ngIf="batchItems.length > 0">
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm h-100">
-      <div class="card-body text-center">
-        <i class="fas fa-boxes fa-2x text-primary mb-2"></i>
-        <h5 class="card-title mb-1">{{ getBatchSummary().total }}</h5>
-        <p class="card-text text-muted small">Total Batches</p>
-      </div>
-    </div>
+  <!-- Batch Items Table -->
+  <div class="table-container mb-3">
+    <lib-ifmis-table
+      [columns]="columns"
+      [actions]="actions"
+      [items]="batchItems || []"
+      (actionClicked)="onActionClicked($event)">
+    </lib-ifmis-table>
   </div>
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm h-100">
-      <div class="card-body text-center">
-        <i class="fas fa-clock fa-2x text-warning mb-2"></i>
-        <h5 class="card-title mb-1">{{ getBatchSummary().pending }}</h5>
-        <p class="card-text text-muted small">Pending</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm h-100">
-      <div class="card-body text-center">
-        <i class="fas fa-spinner fa-2x text-info mb-2"></i>
-        <h5 class="card-title mb-1">{{ getBatchSummary().inProgress }}</h5>
-        <p class="card-text text-muted small">In Progress</p>
-      </div>
-    </div>
-  </div>
-  <div class="col-md-3">
-    <div class="card border-0 shadow-sm h-100">
-      <div class="card-body text-center">
-        <i class="fas fa-check-circle fa-2x text-success mb-2"></i>
-        <h5 class="card-title mb-1">{{ getBatchSummary().completed }}</h5>
-        <p class="card-text text-muted small">Completed</p>
-      </div>
-    </div>
-  </div>
-</div>
 
-<!-- Main Batch Table -->
-<div class="card shadow-sm mb-4">
-  <div class="card-header bg-light">
-    <div class="d-flex justify-content-between align-items-center">
-      <h5 class="mb-0 fw-bold">
-        <i class="fas fa-list me-2"></i>Batch Items
-      </h5>
-      <div *ngIf="batchItems.length > 0" class="text-muted small">
-        Total Value: <strong class="text-primary">{{ getTotalValue() | currency:'USD':'symbol':'1.2-2' }}</strong>
-      </div>
-    </div>
-  </div>
-  
-  <div class="card-body">
-    <!-- Loading State -->
-    <div *ngIf="isLoading" class="text-center py-4">
-      <div class="spinner-border text-primary" role="status">
-        <span class="visually-hidden">Loading...</span>
-      </div>
-      <p class="text-muted mt-2">Loading batch items...</p>
-    </div>
-
-    <!-- Table with Data -->
-    <div *ngIf="!isLoading && batchItems.length > 0">
-      <lib-ifmis-table
-        [columns]="tableColumns"
-        [actions]="actions"
-        [items]="batchItems"
-        (actionClick)="onActionClick($event)"
-        [loading]="isLoading"
-        [sortable]="true"
-        [searchable]="true"
-        [exportable]="true">
-      </lib-ifmis-table>
-    </div>
+   
+  <div class="d-flex justify-content-between">
+   
     
-    <!-- Empty State -->
-    <div *ngIf="!isLoading && batchItems.length === 0" class="text-center py-5">
-      <div class="empty-state">
-        <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
-        <h5 class="text-muted mb-2">No Batch Items Found</h5>
-        <p class="text-muted mb-4">
-          You haven't created any batches yet. Please go back to item selection to create your first batch.
-        </p>
-        <button class="btn btn-primary" (click)="goBackToItemSelection()">
-          <i class="fas fa-arrow-left me-2"></i>Back to Item Selection
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- Action Buttons -->
-<div class="d-flex justify-content-between align-items-center">
-  <div class="d-flex gap-2">
-    <lib-ifmis-button 
-      [label]="'Back to Item Selection'" 
-      [buttonClass]="'btn-outline-secondary'" 
-      [icon]="'fas fa-arrow-left'"
-      (buttonClick)="goBackToItemSelection()">
+    <lib-ifmis-button  
+      [label]="'<-BACK'" 
+      [buttonClass]="'btn-dark'" 
+      (buttonClick)="onBack()">
     </lib-ifmis-button>
   </div>
-  
-  <div class="d-flex gap-2">
-    <lib-ifmis-button 
-      [label]="'Create New Batch'" 
-      [buttonClass]="'btn-success'" 
-      [icon]="'fas fa-plus'"
-      (buttonClick)="createNewBatch()">
-    </lib-ifmis-button>
-    
-    <lib-ifmis-button 
-      [label]="'View All Documents'" 
-      [buttonClass]="'btn-info'" 
-      [icon]="'fas fa-folder'"
-      [disabled]="batchItems.length === 0"
-      (buttonClick)="legacyStockService.navigateToDocumentManagement()">
-    </lib-ifmis-button>
-  </div>
-</div>
-
-<!-- Debug Information (remove in production) -->
-<div class="mt-4 p-3 bg-light rounded" *ngIf="false">
-  <h6 class="fw-bold">Debug Information</h6>
-  <small class="text-muted">
-    <strong>Batch Items Count:</strong> {{ batchItems.length }}<br>
-    <strong>Current Items:</strong> {{ batchItems | json }}
-  </small>
 </div>

@@ -1,9 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { Observable, Subject, takeUntil } from 'rxjs';
+import { Subject, takeUntil } from 'rxjs';
 import { TableColumn } from '@ifmis/ifmis-libs';
-import { LegacyStockService, BatchItem } from '../../services/legacy-stock.service';
-// Add the following import or definition for ViewState if it exists elsewhere
-import { ViewState } from '../../services/legacy-stock.service';
+import { LegacyStockService, BatchItem, ViewState } from '../../services/legacy-stock.service';
 
 @Component({
   selector: 'app-batch-creation',
@@ -28,7 +26,12 @@ export class BatchCreationComponent implements OnInit, OnDestroy {
     { label: 'Manage', icon: 'fas fa-cog', action: 'manage' }
   ];
 
-  batchItems$: Observable<BatchItem[]>;
+  batchItems: BatchItem[] = [];
+  isLoading = false;
+  
+  get tableColumns(): TableColumn[] {
+    return this.columns;
+  }
   
   batchInfo = {
     status: 'CREATED',
@@ -37,21 +40,131 @@ export class BatchCreationComponent implements OnInit, OnDestroy {
 
   private destroy$ = new Subject<void>();
 
-  constructor(private legacyStockService: LegacyStockService) {
-    this.batchItems$ = this.legacyStockService.batchItems$;
-  }
+  constructor(private legacyStockService: LegacyStockService) {}
 
-  ngOnInit(): void {}
+  ngOnInit(): void {
+    this.loadBatchItems();
+  }
 
   ngOnDestroy(): void {
     this.destroy$.next();
     this.destroy$.complete();
   }
 
-  onSubmit(p): void {
+  private loadBatchItems(): void {
+    this.isLoading = true;
+    this.legacyStockService.batchItems$
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: (items) => {
+          this.batchItems = items || [];
+          this.isLoading = false;
+        },
+        error: (error) => {
+          console.error('Error loading batch items:', error);
+          this.batchItems = [];
+          this.isLoading = false;
+        }
+      });
+  }
+
+  refreshBatchItems(): void {
+    this.loadBatchItems();
+  }
+
+  exportBatchItems(): void {
+    if (this.batchItems.length === 0) {
+      alert('No batch items to export.');
+      return;
+    }
+    
+    const headers = this.columns.map(col => col.header).join(',');
+    const rows = this.batchItems.map(item => 
+      this.columns.map(col => item[col.field as keyof BatchItem] || '').join(',')
+    );
+    const csvContent = [headers, ...rows].join('\n');
+    
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `batch-items-${new Date().toISOString().split('T')[0]}.csv`;
+    link.click();
+    window.URL.revokeObjectURL(url);
+  }
+
+  getBatchSummary(): { total: number; pending: number; inProgress: number; completed: number } {
+    const summary = {
+      total: this.batchItems.length,
+      pending: 0,
+      inProgress: 0,
+      completed: 0
+    };
+
+    this.batchItems.forEach(item => {
+      switch (item.status?.toUpperCase()) {
+        case 'PENDING':
+          summary.pending++;
+          break;
+        case 'IN_PROGRESS':
+        case 'PROCESSING':
+          summary.inProgress++;
+          break;
+        case 'COMPLETED':
+        case 'FINISHED':
+          summary.completed++;
+          break;
+      }
+    });
+
+    return summary;
+  }
+
+  getTotalValue(): number {
+    return this.batchItems.reduce((total, item) => {
+      const value = typeof item.value === 'number' ? item.value : 0;
+      return total + value;
+    }, 0);
+  }
+
+  goBackToItemSelection(): void {
+    this.legacyStockService.setCurrentView(ViewState.ITEM_SELECTION);
+  }
+
+  createNewBatch(): void {
+    if (confirm('Create a new batch? This will clear current selections.')) {
+      this.legacyStockService.createNewBatch();
+    }
+  }
+
+  navigateToDocumentManagement(): void {
+    this.legacyStockService.navigateToDocumentManagement();
+  }
+
+  // Fixed event handler
+  onActionClick(event: any): void {
+    if (event && typeof event === 'object') {
+      if (event.action && event.item) {
+        this.onActionClicked(event);
+      } else if (event.detail && event.detail.action && event.detail.item) {
+        this.onActionClicked(event.detail);
+      } else {
+        console.log('Unknown event format:', event);
+      }
+    }
+  }
+
+  onSubmit(): void {
+    if (this.batchItems.length === 0) {
+      alert('No items in batch to submit.');
+      return;
+    }
+
     if (this.legacyStockService.submitBatch()) {
       alert('Legacy batch submitted successfully!');
       this.legacyStockService.navigateToList();
+    } else {
+      alert('Failed to submit batch. Please try again.');
     }
   }
 
@@ -66,16 +179,36 @@ export class BatchCreationComponent implements OnInit, OnDestroy {
   }
 
   onActionClicked(event: { action: string; item: BatchItem }): void {
-    if (event.action === 'manage') {
-      this.legacyStockService.navigateToDocumentManagement();
+    switch (event.action) {
+      case 'manage':
+        this.legacyStockService.navigateToDocumentManagement();
+        break;
+      case 'edit':
+        this.editBatchItem(event.item);
+        break;
+      case 'delete':
+        this.deleteBatchItem(event.item);
+        break;
+      default:
+        console.log('Unknown action:', event.action);
+    }
+  }
+
+  private editBatchItem(item: BatchItem): void {
+    this.legacyStockService.editBatchItem(item);
+  }
+
+  private deleteBatchItem(item: BatchItem): void {
+    if (confirm(`Are you sure you want to remove "${item.binCardName}" from this batch?`)) {
+      this.legacyStockService.removeBatchItem(item);
     }
   }
 
   onBack(): void {
     this.legacyStockService.navigateToList();
   }
-  // Add this method to your batch-creation.component.ts
-onBackToItemSelection(): void {
-  this.legacyStockService.setCurrentView(ViewState.ITEM_SELECTION);
-}
+
+  onBackToItemSelection(): void {
+    this.legacyStockService.setCurrentView(ViewState.ITEM_SELECTION);
+  }
 }
