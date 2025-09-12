@@ -1,0 +1,69 @@
+<!-- Legacy Batch Information -->
+<div class="container-fluid mb-4">
+  <div class="batch-info-section">
+    <h4 class="section-title">Legacy Batch Information</h4>
+    <div class="info-content">
+      <div class="info-item">
+        <span class="info-label">Status:</span>
+        <span class="status-badge status-created">{{ batchInfo.status }}</span>
+      </div>
+      <div class="info-item">
+        <span class="info-label">Created Date:</span>
+        <span class="info-value">{{ batchInfo.createdDate }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container-fluid">
+  <!-- Search and Action Buttons -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Search Input -->
+    <div class="search-section">
+      <lib-ifmis-search-input></lib-ifmis-search-input>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="d-flex gap-2">
+      <lib-ifmis-button 
+        [label]="'SUBMIT'" 
+        [buttonClass]="'btn-primary'" 
+        (buttonClick)="onSubmit()">
+      </lib-ifmis-button>
+      
+      <lib-ifmis-button 
+        [label]="'🗙 CANCEL'" 
+        [buttonClass]="'btn-danger'" 
+        (buttonClick)="onCancel()">
+      </lib-ifmis-button>
+      
+      <lib-ifmis-button 
+        [label]="'↑ SUPPORTING DOCUMENT'" 
+        [buttonClass]="'btn-primary'" 
+        (buttonClick)="onSupportingDocument()">
+      </lib-ifmis-button>
+    </div>
+  </div>
+
+  <!-- Batch Items Table -->
+  <div class="table-container mb-3">
+    <lib-ifmis-table
+      [columns]="columns"
+      [actions]="actions"
+      [items]="batchItems || []"
+      (actionClicked)="onActionClicked($event)">
+    </lib-ifmis-table>
+  </div>
+
+   
+  <div class="d-flex justify-content-between">
+   
+    
+    <lib-ifmis-button  
+      [label]="'<-BACK'" 
+      [buttonClass]="'btn-dark'" 
+      (buttonClick)="onBack()">
+    </lib-ifmis-button>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <!-- Action Buttons Section -->
+    <div class="d-flex justify-content-end align-items-center mb-3">
+      <lib-ifmis-button 
+        [label]="'Create Legacy Stock Batch'" 
+        [buttonClass]="'btn-primary'" 
+        (buttonClick)="onCreateBatch()">
+      </lib-ifmis-button>
+    </div>
+
+    <!-- Page Title -->
+    <h4 class="fw-bold mb-3">Legacy Stock Item(s)</h4>
+
+    <!-- Search Input -->
+    <lib-ifmis-search-input></lib-ifmis-search-input>
+
+    <!-- Dynamic Table -->
+    <lib-ifmis-multi-select-table
+      [columns]="columns"
+      [actions]="actions"
+      [items]="items"
+      (actionClicked)="onActionClicked($event)">
+    </lib-ifmis-multi-select-table >
+    <div class="d-flex justify-content-end align-items-center mb-3">
+      <lib-ifmis-button 
+        [label]="'BACK'" 
+        [buttonClass]="'btn-dark'" 
+        (buttonClick)="onBack()">
+      </lib-ifmis-button>
+  </div>
+</div>
